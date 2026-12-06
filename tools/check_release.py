@@ -32,6 +32,23 @@ INTERNAL = {"launch-kit.md", "validation.md", "claude-submission.md"}
 MANIFEST = "docs/_data/generated-manifest.txt"
 PREVIEWS = {f"docs/{name}" for name in (
     "preview-home.png", "preview-morning.png", "preview-meeting.png", "preview-handoff.png")}
+LISTING_NAMES = ("daily-plan.png", "meeting-next-steps.png", "skill-catalog.png")
+LISTING_PNGS = {f"{folder}/{name}" for folder in ("assets/listings", "docs/listings") for name in LISTING_NAMES}
+LONG_DESCRIPTION = (
+    "Plan your law firm's day, turn meeting notes into accountable next steps, review team commitments, "
+    "and document repeatable processes. Includes 23 workflows plus guided setup. Start with supplied notes "
+    "or use tools you have already authorized in your AI workspace. This skills-only package does not connect "
+    "your email or case-management system. Financial workflows include optional Node.js helpers; script execution "
+    "depends on the host. Independent verification needs a separately authorized reviewer and approved evidence packet. "
+    "Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services. "
+    "Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it."
+)
+DIRECTORY_URLS = {
+    "websiteURL": "https://lawfirmskills.com/",
+    "supportURL": "https://lawfirmskills.com/support.html",
+    "privacyPolicyURL": "https://lawfirmskills.com/privacy.html",
+    "termsOfServiceURL": "https://lawfirmskills.com/terms.html",
+}
 TOOLS = {"check_release.py", "build_release.py", "test_release.py", "build-site.mjs"}
 EVAL_CASES = tuple(f"{skill}-{kind}-{letter}" for skill in
                    ("morning", "meeting", "follow-up", "playbook", "decide")
@@ -54,6 +71,7 @@ EXTRAS = {
 
 def expected_files():
     result = set(ROOT_FILES)
+    result.update(f"assets/listings/{name}" for name in LISTING_NAMES)
     result.update("docs/" + name for name in DOCS)
     result.update("internal/" + name for name in INTERNAL)
     result.update("tools/" + name for name in TOOLS)
@@ -114,12 +132,25 @@ def check(root=ROOT):
         path = root / item
         if path.is_symlink() or not path.resolve().is_relative_to(root):
             continue
-        if item == "assets/icon.png" or item in PREVIEWS:
+        if item.endswith(".png"):
             body = path.read_bytes()
-            expected_size = (512, 512) if item == "assets/icon.png" else (1200, 630)
-            if (body[:8] != b"\x89PNG\r\n\x1a\n" or len(body) < 33
-                    or struct.unpack(">II", body[16:24]) != expected_size):
-                errors.append(f"invalid PNG {expected_size[0]}x{expected_size[1]}: {item}")
+            if body[:8] != b"\x89PNG\r\n\x1a\n" or len(body) < 33:
+                errors.append(f"invalid PNG: {item}")
+                continue
+            width, height = struct.unpack(">II", body[16:24])
+            if item.endswith("icon.png"):
+                if (width, height) != (512, 512):
+                    errors.append(f"invalid PNG 512x512: {item}")
+            elif item in PREVIEWS:
+                if (width, height) != (1200, 630):
+                    errors.append(f"invalid PNG 1200x630: {item}")
+            elif item in LISTING_PNGS:
+                if len(body) > 256 * 1024:
+                    errors.append(f"listing image over 256 KiB: {item}")
+                if width < 600 or height < 400:
+                    errors.append(f"listing image too small: {item}")
+            else:
+                errors.append(f"unclassified PNG: {item}")
             continue
         try:
             text = path.read_text(encoding="utf-8")
@@ -192,6 +223,18 @@ def check(root=ROOT):
         for value in (interface["composerIcon"], interface["logo"], plugin["extensions"]["com.openai"]["onboardingSkill"]):
             if value.removeprefix("./") not in expected:
                 errors.append("plugin references an unpackaged file")
+        if plugin.get("homepage") != "https://lawfirmskills.com/":
+            errors.append("plugin homepage must be https://lawfirmskills.com/")
+        for field, url in DIRECTORY_URLS.items():
+            if interface.get(field) != url:
+                errors.append(f"OpenAI directory URL must be {url}: {field}")
+        if interface.get("longDescription") != LONG_DESCRIPTION:
+            errors.append("OpenAI longDescription does not match the directory text")
+        if interface.get("screenshots") != [f"./assets/listings/{name}" for name in LISTING_NAMES]:
+            errors.append("OpenAI screenshots must be the three packaged listing images")
+        for value in interface.get("screenshots") or []:
+            if not isinstance(value, str) or value.removeprefix("./") not in expected:
+                errors.append("plugin screenshot is not a packaged file")
         groupings = json.loads((root / "skills.sh.json").read_text())["groupings"]
         grouped = [skill for group in groupings for skill in group["skills"]]
         if len(grouped) != len(SKILLS) or set(grouped) != set(SKILLS):

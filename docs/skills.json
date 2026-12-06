@@ -5,6 +5,12 @@
   "updated": "2026-12-06",
   "packageDocumented": "2026-11-20",
   "homepage": "https://lawfirmskills.com/",
+  "icon": "https://lawfirmskills.com/icon.png",
+  "screenshots": [
+    "https://lawfirmskills.com/listings/daily-plan.png",
+    "https://lawfirmskills.com/listings/meeting-next-steps.png",
+    "https://lawfirmskills.com/listings/skill-catalog.png"
+  ],
   "repository": "https://github.com/sammollaei/law-firm-skills",
   "install": {
     "library": "npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill '*' --agent claude-code codex --copy",
@@ -148,7 +154,7 @@
       "name": "verify",
       "category": "manage",
       "title": "Check a claim against the record",
-      "description": "Check completed work against explicit claims and primary evidence, then seek a fresh independent Claude or Codex review of an approved evidence packet. Report passed, blocked, unverified, or unavailable without treating a success response as outcome proof.",
+      "description": "Check completed work against explicit claims and primary evidence, then seek a fresh, independent review by a separately authorized AI reviewer of an approved evidence packet. Report passed, blocked, unverified, or unavailable without treating a success response as outcome proof.",
       "page": "https://lawfirmskills.com/verify.html",
       "markdown": "https://lawfirmskills.com/verify.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/verify/SKILL.md",

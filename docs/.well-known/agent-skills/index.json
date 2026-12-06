@@ -151,9 +151,9 @@
     {
       "name": "verify",
       "type": "skill-md",
-      "description": "Check completed work against explicit claims and primary evidence, then seek a fresh independent Claude or Codex review of an approved evidence packet. Report passed, blocked, unverified, or unavailable without treating a success response as outcome proof.",
+      "description": "Check completed work against explicit claims and primary evidence, then seek a fresh, independent review by a separately authorized AI reviewer of an approved evidence packet. Report passed, blocked, unverified, or unavailable without treating a success response as outcome proof.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/verify/SKILL.md",
-      "digest": "sha256:0c95d0ba0690287a4f7329f46f90f957386f5890639ce6f9fca8f1591fb402ba"
+      "digest": "sha256:40641ac816f11095b47ece561dc8eecef9da5bdab7387d52a0f4e719b3875f8f"
     },
     {
       "name": "watch",

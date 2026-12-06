@@ -1,6 +1,6 @@
 # Check a claim against the record
 
-Check completed work against explicit claims and primary evidence, then seek a fresh independent Claude or Codex review of an approved evidence packet. Report passed, blocked, unverified, or unavailable without treating a success response as outcome proof.
+Check completed work against explicit claims and primary evidence, then seek a fresh, independent review by a separately authorized AI reviewer of an approved evidence packet. Report passed, blocked, unverified, or unavailable without treating a success response as outcome proof.
 
 Maintained by Sam Mollaei. Version 0.5.0. Package notes dated November 20, 2026.
 

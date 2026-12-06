@@ -25,6 +25,7 @@ Updated December 6, 2026
 # Privacy and data handling
 
 This notice describes Law Firm Skills, the open-source collection published by Sam Mollaei, and this project website.
+Law Firm Skills is intended for lawyers, law firm owners and their staff and is not intended for people under 18.
 Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.
 Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.
 

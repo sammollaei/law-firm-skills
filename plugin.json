@@ -22,7 +22,7 @@
       "interface": {
         "displayName": "Law Firm Skills",
         "shortDescription": "Daily law firm workflows",
-        "longDescription": "Plan your law firm's day, turn meeting notes into accountable next steps, review team commitments, and document repeatable processes. Includes 23 workflows plus guided setup. Start with supplied notes or use tools you have already authorized in your AI workspace. This skills-only package does not connect your email or case-management system. Financial workflows include optional Node.js helpers; script execution depends on the host. Independent verification needs a separately authorized reviewer and approved evidence packet.",
+        "longDescription": "Plan your law firm's day, turn meeting notes into accountable next steps, review team commitments, and document repeatable processes. Includes 23 workflows plus guided setup. Start with supplied notes or use tools you have already authorized in your AI workspace. This skills-only package does not connect your email or case-management system. Financial workflows include optional Node.js helpers; script execution depends on the host. Independent verification needs a separately authorized reviewer and approved evidence packet. Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services. Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.",
         "developerName": "Sam Mollaei",
         "category": "Productivity",
         "capabilities": [
@@ -43,7 +43,12 @@
         ],
         "brandColor": "#153C43",
         "composerIcon": "./assets/icon.png",
-        "logo": "./assets/icon.png"
+        "logo": "./assets/icon.png",
+        "screenshots": [
+          "./assets/listings/daily-plan.png",
+          "./assets/listings/meeting-next-steps.png",
+          "./assets/listings/skill-catalog.png"
+        ]
       },
       "onboardingSkill": "./skills/setup/SKILL.md",
       "publication": {

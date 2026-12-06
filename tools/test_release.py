@@ -34,10 +34,23 @@ class ReleaseTests(unittest.TestCase):
             with zipfile.ZipFile(first / f'law-firm-skills-plugin-{VERSION}.zip') as archive:
                 names = set(archive.namelist())
                 self.assertIn('plugin.json', names)
+                self.assertIn('README.md', names)
                 self.assertIn('skills/setup/SKILL.md', names)
+                self.assertIn('assets/listings/daily-plan.png', names)
+                readme = archive.read('README.md').decode('utf-8')
+                self.assertIn("Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.", readme)
+                self.assertIn("Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.", readme)
                 self.assertFalse(any(n.startswith(('docs/', 'evals/', 'tools/', 'law-firm-skills/')) for n in names))
                 self.assertNotIn('.claude-plugin/marketplace.json', names)
+                scripts = sorted(name for name in names if name.endswith(('.mjs', '.py', '.sh', '.exe', '.bin')))
+                self.assertEqual(scripts, [
+                    'skills/profit-plan/scripts/calculate.mjs',
+                    'skills/profit-plan/scripts/calculate.test.mjs',
+                    'skills/scale-plan/scripts/calculate.mjs',
+                    'skills/scale-plan/scripts/calculate.test.mjs',
+                ])
                 for name in names:
+                    self.assertLessEqual(archive.getinfo(name).file_size, 256 * 1024, name)
                     self.assertIn(name, expected_files())
                     self.assertEqual(archive.read(name), (ROOT / name).read_bytes())
             for skill in SKILLS:

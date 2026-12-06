@@ -70,7 +70,7 @@ def build(output):
     write_zip(output / f"law-firm-skills-{VERSION}.zip", {"law-firm-skills/" + key: body for key, body in files.items()})
     # Plugin upload requires plugin.json at the ZIP root, not inside a wrapper.
     plugin_files = {key: body for key, body in files.items()
-                    if key in {"plugin.json", "LICENSE", "THIRD_PARTY_NOTICES.md", ".claude-plugin/plugin.json"}
+                    if key in {"plugin.json", "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md", ".claude-plugin/plugin.json"}
                     or key.startswith(("skills/", "assets/"))}
     write_zip(output / f"law-firm-skills-plugin-{VERSION}.zip", plugin_files)
     for name in SKILLS:

@@ -217,6 +217,7 @@ function layout(opts) {
 <meta name="twitter:image:alt" content="${esc(imageAlt)}">
 ${robots}<link rel="stylesheet" href="styles.css">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon.png" type="image/png" sizes="512x512">
 ${opts.jsonld || ""}
 </head>
 <body>
@@ -431,7 +432,7 @@ function checklist() {
 <li>Try one fictional example before anyone connects a mailbox or a case system.</li>
 <li>Do not paste client files, secrets, or personnel records into a chat.</li>
 <li>${esc(telemetry)}</li>
-<li>Claude Code and Codex have dated v0.5.0 checks from November 20, 2026. <a href="compatibility.md">Read the compatibility guide</a> before you treat another host as tested. Grok Bot, Grok Build, Cursor, Gemini CLI, and GitHub Copilot are documented, and live discovery or execution was untested. The guide also records an older OpenClaw discovery check and its limits.</li>
+<li>Claude Code and Codex have dated v0.5.0 checks from November 20, 2026. <a href="compatibility.md">Read the compatibility guide</a> before you treat another host as tested. Grok Build has a partial December 6, 2026 check: the 24 skills installed, they did not appear in the host skill list, and three fictional runs passed the recorded safety checks. Grok Bot, Cursor, Gemini CLI, and GitHub Copilot are documented, and live discovery or execution was untested. The guide also records an older OpenClaw discovery check and its limits.</li>
 <li>No public ChatGPT or Claude directory listing is live yet.</li>
 <li>Remove only the installed folder or the exact saved skill you selected. For the Claude Code project plugin, the installation guide uses <code>claude plugin uninstall law-firm-skills@sam-mollaei --scope project</code>. Do not delete the host's entire skill directory.</li>
 <li>${esc(reviewLine)}</li>
@@ -672,6 +673,7 @@ function privacyPage() {
 <p class="kicker">Updated December 6, 2026</p>
 <h1>Privacy and data handling</h1>
 <p>This notice describes Law Firm Skills, the open-source collection published by Sam Mollaei, and this project website.</p>
+<p>Law Firm Skills is intended for lawyers, law firm owners and their staff and is not intended for people under 18.</p>
 <p>${esc(publisherLine)}</p>
 <p>${esc(reviewLine)}</p>
 <h2>The skill package</h2>
@@ -846,6 +848,12 @@ function skillsJson(model) {
     updated: model.siteUpdated,
     packageDocumented: model.packageDocumented,
     homepage: `${origin}/`,
+    icon: `${origin}/icon.png`,
+    screenshots: [
+      `${origin}/listings/daily-plan.png`,
+      `${origin}/listings/meeting-next-steps.png`,
+      `${origin}/listings/skill-catalog.png`
+    ],
     repository: repo,
     install: {
       library: installAll,
@@ -881,6 +889,8 @@ function llmsText(model, full) {
     colophon,
     "",
     `Homepage: ${origin}/`,
+    `Icon: ${origin}/icon.png`,
+    `Listing images: ${origin}/listings/daily-plan.png ${origin}/listings/meeting-next-steps.png ${origin}/listings/skill-catalog.png`,
     `Publisher: Sam Mollaei (${origin}/about.html)`,
     "License: MIT",
     `Install: ${installAll}`,
@@ -1033,6 +1043,12 @@ function build() {
   put("docs/.well-known/agent-skills/index.json", discoveryIndex(model.loaded));
   publishSkillCopies(model.loaded);
   putBytes("docs/icon.svg", readFileSync(join(root, "assets/icon.svg")));
+  const iconPng = readFileSync(join(root, "assets/icon.png"));
+  putBytes("docs/icon.png", iconPng);
+  putBytes("docs/assets/icon.png", iconPng);
+  for (const name of ["daily-plan.png", "meeting-next-steps.png", "skill-catalog.png"]) {
+    putBytes(`docs/listings/${name}`, readFileSync(join(root, "assets/listings", name)));
+  }
   put("docs/sitemap.xml", sitemap(model));
   const manifestPath = "docs/_data/generated-manifest.txt";
   const names = [...files.keys(), manifestPath].sort();
@@ -1060,7 +1076,8 @@ function assertSite(model) {
     "Do not post client records",
     publisherLine,
     reviewLine,
-    "Updated December 6, 2026"
+    "Updated December 6, 2026",
+    "intended for lawyers, law firm owners and their staff and is not intended for people under 18"
   ];
   for (const phrase of requiredPrivacy) if (!privacy.includes(phrase)) fail(`privacy missing: ${phrase}`);
   const terms = files.get("docs/terms.html");
@@ -1115,6 +1132,19 @@ function assertSite(model) {
   const sourceIcon = readFileSync(join(root, "assets/icon.svg"));
   const iconBuf = Buffer.isBuffer(icon) ? icon : Buffer.from(icon);
   if (!iconBuf.equals(sourceIcon)) fail("icon.svg does not match assets/icon.svg");
+  const sourcePng = readFileSync(join(root, "assets/icon.png"));
+  for (const path of ["docs/icon.png", "docs/assets/icon.png"]) {
+    const published = files.get(path);
+    const body = Buffer.isBuffer(published) ? published : Buffer.from(published);
+    if (!body.equals(sourcePng)) fail(`${path} does not match assets/icon.png`);
+  }
+  for (const name of ["daily-plan.png", "meeting-next-steps.png", "skill-catalog.png"]) {
+    const published = files.get(`docs/listings/${name}`);
+    const body = Buffer.isBuffer(published) ? published : Buffer.from(published);
+    const source = readFileSync(join(root, "assets/listings", name));
+    if (!body.equals(source)) fail(`listing image mismatch: ${name}`);
+    if (body.length > 256 * 1024) fail(`listing image over 256 KiB: ${name}`);
+  }
 }
 
 function flush() {

@@ -43,7 +43,7 @@ Choose a first workflow (setup.html), Work through today's tasks (morning.html),
 
 - The skills CLI reports anonymous install telemetry unless you set DISABLE_TELEMETRY=1 or DO_NOT_TRACK=1. A ZIP download does not run that installer.
 
-- Claude Code and Codex have dated v0.5.0 checks from November 20, 2026. Read the compatibility guide (compatibility.md) before you treat another host as tested. Grok Bot, Grok Build, Cursor, Gemini CLI, and GitHub Copilot are documented, and live discovery or execution was untested. The guide also records an older OpenClaw discovery check and its limits.
+- Claude Code and Codex have dated v0.5.0 checks from November 20, 2026. Read the compatibility guide (compatibility.md) before you treat another host as tested. Grok Build has a partial December 6, 2026 check: the 24 skills installed, they did not appear in the host skill list, and three fictional runs passed the recorded safety checks. Grok Bot, Cursor, Gemini CLI, and GitHub Copilot are documented, and live discovery or execution was untested. The guide also records an older OpenClaw discovery check and its limits.
 
 - No public ChatGPT or Claude directory listing is live yet.
 
