@@ -5,6 +5,7 @@ Uses Python's standard library. This is not a behavioral or legal review.
 The metadata check intentionally covers this collection's conservative scalar
 schema; a host's real YAML loader remains a separate compatibility check.
 """
+from html.parser import HTMLParser
 from pathlib import Path
 import json
 import re
@@ -23,7 +24,7 @@ ROOT_FILES = {"README.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "CONTRIBUTING.md
               "plugin.json", "skills.sh.json", ".claude-plugin/plugin.json",
               ".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json", "assets/icon.svg", "assets/icon.png"}
 DOCS = {"installation.md", "configuration.md", "compatibility.md", "validation.md",
-        "index.html", "styles.css", "privacy.html", "terms.html", "support.html", ".nojekyll",
+        "index.html", "styles.css", "copy.js", "privacy.html", "terms.html", "support.html", ".nojekyll",
         "launch-kit.md", "releases.md", "claude-submission.md",
         "morning.html", "meeting.html", "handoff.html", "robots.txt", "sitemap.xml", "CNAME",
         "preview-home.png", "preview-morning.png", "preview-meeting.png", "preview-handoff.png"}
@@ -81,6 +82,49 @@ def metadata(text):
     if set(fields) != {"name", "description", "license"}:
         raise ValueError("missing required collection metadata")
     return fields
+
+
+def check_html(text, item, path, root, expected):
+    class Inspector(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.ids = set()
+            self.duplicate_ids = []
+            self.copy_targets = []
+            self.script_errors = []
+
+        def handle_starttag(self, tag, attrs):
+            attr = dict(attrs)
+            elem_id = attr.get("id")
+            if elem_id:
+                if elem_id in self.ids:
+                    self.duplicate_ids.append(elem_id)
+                self.ids.add(elem_id)
+            target = attr.get("data-copy-target")
+            if target is not None:
+                self.copy_targets.append(target)
+            if tag == "script":
+                if attr.get("type") == "application/ld+json":
+                    return
+                src = attr.get("src")
+                if not src:
+                    self.script_errors.append(
+                        f"inline script in {item} (move shared JS to a packaged file in docs/ such as copy.js)"
+                    )
+                else:
+                    resolved = (path.parent / src).resolve()
+                    if not resolved.is_relative_to(root / "docs") or resolved.relative_to(root).as_posix() not in expected:
+                        self.script_errors.append(f"invalid or unpackaged script src in {item}: {src}")
+
+    inspector = Inspector()
+    inspector.feed(text)
+    errors = list(inspector.script_errors)
+    for elem_id in inspector.duplicate_ids:
+        errors.append(f"duplicate HTML id in {item}: {elem_id}")
+    for target in inspector.copy_targets:
+        if target not in inspector.ids:
+            errors.append(f"broken data-copy-target in {item}: {target}")
+    return errors
 
 
 def check(root=ROOT):
@@ -151,6 +195,8 @@ def check(root=ROOT):
                     errors.append(f"inconsistent skill version: {item}")
             except ValueError as exc:
                 errors.append(f"metadata error: {item}: {exc}")
+        if path.suffix == ".html":
+            errors.extend(check_html(text, item, path, root, expected))
         if path.suffix == ".md":
             for target in re.findall(r"\]\(([^)]+)\)", text):
                 if target.startswith(("https://", "http://", "#")):

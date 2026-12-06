@@ -49,6 +49,28 @@ class ReleaseTests(unittest.TestCase):
             for name, digest in manifest['artifacts'].items():
                 self.assertEqual(hashlib.sha256((first / name).read_bytes()).hexdigest(), digest)
 
+    def test_inline_html_script_duplicate_id_and_broken_copy_target_are_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            for name in expected_files():
+                dest = target / name
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / name, dest)
+            page = target / 'docs/handoff.html'
+            page.write_text(
+                page.read_text(encoding='utf-8').replace(
+                    '<script src="copy.js"></script>',
+                    '<button data-copy-target="missing-box"></button><div id="main"></div><script>alert(1)</script>',
+                ),
+                encoding='utf-8',
+            )
+            errors = check(target)
+            self.assertEqual(errors, [
+                'inline script in docs/handoff.html (move shared JS to a packaged file in docs/ such as copy.js)',
+                'duplicate HTML id in docs/handoff.html: main',
+                'broken data-copy-target in docs/handoff.html: missing-box',
+            ])
+
     def test_output_inside_source_or_existing_directory_is_refused(self):
         with self.assertRaises(ValueError):
             build_release.build(ROOT / 'dist')
