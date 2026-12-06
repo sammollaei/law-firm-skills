@@ -9,6 +9,7 @@ docs/.well-known/agent-skills/follow-up/SKILL.md
 docs/.well-known/agent-skills/friday/SKILL.md
 docs/.well-known/agent-skills/handoff/SKILL.md
 docs/.well-known/agent-skills/index.json
+docs/.well-known/agent-skills/law-firm-setup/SKILL.md
 docs/.well-known/agent-skills/learn-from-the-best/SKILL.md
 docs/.well-known/agent-skills/link-review/SKILL.md
 docs/.well-known/agent-skills/meeting-prep/SKILL.md
@@ -61,6 +62,8 @@ docs/icon.png
 docs/icon.svg
 docs/index.html
 docs/index.md
+docs/law-firm-setup.html
+docs/law-firm-setup.md
 docs/learn-from-the-best.html
 docs/learn-from-the-best.md
 docs/link-review.html

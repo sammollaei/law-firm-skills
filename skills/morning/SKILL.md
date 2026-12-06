@@ -118,3 +118,6 @@ If no connectors are available, review supplied exports and identify what
 cannot be checked live. Never describe a partial review as an all-clear.
 Keep client records and working notes in the user's approved private location,
 outside this skill and any public repository.
+
+Include this line on every recommendation, plan, assessment, or other deliverable:
+Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.

@@ -19,7 +19,7 @@ If you use Claude Code, run these inside Claude Code:
 /plugin install law-firm-skills@sam-mollaei
 ```
 
-Restart, then try `/law-firm-skills:setup`. For Codex and individual skills, use
+Restart, then try `/law-firm-skills:law-firm-setup`. For Codex and individual skills, use
 the [installation guide](../docs/installation.md). The collection does not connect
 your accounts; you choose what notes or authorized tools it can use.
 

@@ -18,3 +18,6 @@ For each finding give the expected behavior, observed failure, evidence and prac
 Repair only a demonstrated defect with one unambiguous expected result, a small reversible change inside the authorized scope and a check of the effect. Preserve concurrent work. Hold deletions, access changes, production changes, legal wording and business policy for explicit approval. If the evidence is ambiguous, propose the exact next check.
 
 Re-run the failing check, then the relevant baseline. Report verified repairs with before/after evidence, outstanding decisions in priority order, and what you could not inspect. Keep edits separate from deployment. Never report a proposed fix as applied.
+
+Include this line on every recommendation, plan, assessment, or other deliverable:
+Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.

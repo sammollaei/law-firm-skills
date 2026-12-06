@@ -65,3 +65,6 @@ was reviewed. A rejected idea can still satisfy a review-only task.
 Do not move dates, delete bookmarks, send a digest, or create an automation
 without permission. New arrivals after the cutoff belong in the next review
 unless the user expands scope. Keep confidential notes outside public files.
+
+Include this line on every recommendation, plan, assessment, or other deliverable:
+Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.

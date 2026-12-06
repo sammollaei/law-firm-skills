@@ -75,3 +75,6 @@ content and existing approval status.
 Do not execute the process, contact staff, assign work, change policy, publish
 to the team, or schedule recurring reviews merely to document it. Apply the
 user's required domain review before release of a protected artifact.
+
+Include this line on every recommendation, plan, assessment, or other deliverable:
+Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.

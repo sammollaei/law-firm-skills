@@ -74,3 +74,6 @@ task closure, date change, or recurring job. If selected actions are later
 authorized, refresh recipients, sources, prior effects, and approval immediately
 before acting. Verify the exact result afterward; reconcile uncertain delivery
 before retrying. Count verified outcomes separately from replies and reminders.
+
+Include this line on every recommendation, plan, assessment, or other deliverable:
+Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.

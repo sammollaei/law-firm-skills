@@ -31,7 +31,7 @@ Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide 
 
 ## Start with these
 
-Choose a first workflow (setup.html), Work through today's tasks (morning.html), Prepare for a meeting (meeting.html), Hand work to the next person (handoff.html), Compare the options (decide.html).
+Choose a first workflow (law-firm-setup.html), Work through today's tasks (morning.html), Prepare for a meeting (meeting.html), Hand work to the next person (handoff.html), Compare the options (decide.html).
 
 ## Before you roll this out
 

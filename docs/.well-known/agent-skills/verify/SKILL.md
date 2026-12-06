@@ -104,3 +104,6 @@ review. A previous pass does not cover changed material. After two rounds with
 the same unresolved finding and no new evidence, explain the remaining issue
 to the user instead of looping. Preserve required legal, personnel, security,
 and release approvals; this workflow is not a legal opinion or certification.
+
+Include this line on every recommendation, plan, assessment, or other deliverable:
+Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.

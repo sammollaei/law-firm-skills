@@ -1,6 +1,6 @@
 # Law Firm Skills
 
-> Free, open-source AI skills for lawyers and law firm owners. 23 workflows plus a setup skill. Release v0.5.3.
+> Free, open-source AI skills for lawyers and law firm owners. 23 workflows plus the law-firm-setup skill. Release v0.5.3.
 
 Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.
 
@@ -34,7 +34,7 @@ The file .well-known/agent-skills/index.json supports the draft Agent Skills dis
 
 ## Skills
 
-- [setup](https://lawfirmskills.com/setup.html): Help a lawyer, law firm owner, or practice manager get started with Law Firm Skills. Choose a first workflow, show a fictional result, and explain supplied-data and already-connected-tool modes. Use when installing this collection or asking how to start; not for unrelated software setup. [markdown](https://lawfirmskills.com/setup.md) [skill](https://lawfirmskills.com/.well-known/agent-skills/setup/SKILL.md)
+- [law-firm-setup](https://lawfirmskills.com/law-firm-setup.html): Help a lawyer, law firm owner, or practice manager get started with Law Firm Skills. Choose a first workflow, show a fictional result, and explain supplied-data and already-connected-tool modes. Use when installing this collection or asking how to start. The skill name is law-firm-setup, not a generic setup skill. [markdown](https://lawfirmskills.com/law-firm-setup.md) [skill](https://lawfirmskills.com/.well-known/agent-skills/law-firm-setup/SKILL.md)
 - [morning](https://lawfirmskills.com/morning.html): Review a law firm owner's inbox, messages, calendar, tasks, and operating metrics; complete already-authorized work, verify results, and brief the owner on decisions and gaps. Use for a morning catch-up or daily operating review. [markdown](https://lawfirmskills.com/morning.md) [skill](https://lawfirmskills.com/.well-known/agent-skills/morning/SKILL.md)
 - [email](https://lawfirmskills.com/email.html): Read an email thread, complete the work the user has authorized behind it, verify the result, and prepare an in-thread response. Use for handling law firm email; sends require applicable recipient and content authorization. [markdown](https://lawfirmskills.com/email.md) [skill](https://lawfirmskills.com/.well-known/agent-skills/email/SKILL.md)
 - [todoist](https://lawfirmskills.com/todoist.html): Work a selected Todoist task or the user's due and overdue tasks, verify authorized outcomes before completion, and propose or perform permitted rescheduling. Use for task execution; status and audit requests remain read-only. [markdown](https://lawfirmskills.com/todoist.md) [skill](https://lawfirmskills.com/.well-known/agent-skills/todoist/SKILL.md)

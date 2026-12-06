@@ -79,3 +79,6 @@ Separate verified completions, deferred items, waiting work, holds, and unread
 remainder. Include outcome evidence and real next owners. Do not call the whole
 list clear after a partial or single-task review. Creating follow-ups, changing
 priorities, or commenting in a provider needs its own scope authority.
+
+Include this line on every recommendation, plan, assessment, or other deliverable:
+Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.

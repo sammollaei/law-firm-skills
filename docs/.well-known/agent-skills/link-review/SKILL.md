@@ -74,3 +74,6 @@ Return the review in the conversation. Save it only when requested to a specifie
 destination, and read it back. Do not automatically create tasks, subscribe,
 comment, contact an author, or implement an A-rated idea. Keep client details
 and actual business records out of any publicly shared review.
+
+Include this line on every recommendation, plan, assessment, or other deliverable:
+Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.

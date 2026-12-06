@@ -101,3 +101,6 @@ proof, and any unresolved dependency. Do not invent a link. Mark-read, archive,
 label, and task changes need separate authority and verification. Preserve
 visibility for an unsent draft or an unresolved decision. Keep client and
 personnel source material out of public notes and this skill's directory.
+
+Include this line on every recommendation, plan, assessment, or other deliverable:
+Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.

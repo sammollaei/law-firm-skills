@@ -19,14 +19,14 @@
   },
   "skills": [
     {
-      "name": "setup",
+      "name": "law-firm-setup",
       "category": "start",
       "title": "Choose a first workflow",
-      "description": "Help a lawyer, law firm owner, or practice manager get started with Law Firm Skills. Choose a first workflow, show a fictional result, and explain supplied-data and already-connected-tool modes. Use when installing this collection or asking how to start; not for unrelated software setup.",
-      "page": "https://lawfirmskills.com/setup.html",
-      "markdown": "https://lawfirmskills.com/setup.md",
-      "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/setup/SKILL.md",
-      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/setup/SKILL.md",
+      "description": "Help a lawyer, law firm owner, or practice manager get started with Law Firm Skills. Choose a first workflow, show a fictional result, and explain supplied-data and already-connected-tool modes. Use when installing this collection or asking how to start. The skill name is law-firm-setup, not a generic setup skill.",
+      "page": "https://lawfirmskills.com/law-firm-setup.html",
+      "markdown": "https://lawfirmskills.com/law-firm-setup.md",
+      "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/law-firm-setup/SKILL.md",
+      "source": "https://github.com/sammollaei/law-firm-skills/blob/main/skills/law-firm-setup/SKILL.md",
       "version": "0.5.3",
       "updated": "2026-11-20"
     },

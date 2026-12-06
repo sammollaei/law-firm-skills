@@ -93,3 +93,6 @@ Return completed outcomes with proof, selected work still open and why, and
 decisions needing the user's attention. Distinguish proposed, drafted, queued,
 sent, and verified complete. On follow-up report changes against the same IDs.
 Keep detailed source records private and avoid duplicating client information.
+
+Include this line on every recommendation, plan, assessment, or other deliverable:
+Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.

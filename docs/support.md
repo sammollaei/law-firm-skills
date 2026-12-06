@@ -27,9 +27,9 @@ Start with the installation guide (installation.md) and tested platform status (
 
 ## If a skill does not appear
 
-- Restart your AI host in the project where you installed it.
+- Restart your AI host in the project where you installed it. Cursor and a Grok Build cloud agent are documented to read .agents/skills/NAME/ and .cursor/skills/NAME/. This repository's skills/NAME/ folder is not a discovery directory. A December 6 fresh session already had the skills committed there and still did not list them. The cause is unconfirmed.
 
-- Check whether you installed a standalone skill or the plugin. Claude plugin commands use /law-firm-skills:morning; standalone skills use /morning.
+- Check whether you installed a standalone skill or the plugin. Claude plugin commands use /law-firm-skills:morning; standalone skills use /morning. The onboarding skill is law-firm-setup.
 
 - Check for an existing skill with the same name. Confirm the actual source path before replacing anything.
 

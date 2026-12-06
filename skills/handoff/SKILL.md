@@ -29,3 +29,6 @@ Use a permitted reference instead of copying confidential material. Saving,
 sending or opening a new session requires authorization for that destination.
 If requested and available, verify the saved brief or the receiving session
 before reporting delivery. The brief itself grants no new permissions.
+
+Include this line on every recommendation, plan, assessment, or other deliverable:
+Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.

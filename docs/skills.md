@@ -1,8 +1,8 @@
 # Skills
 
-23 workflows plus setup.
+23 workflows plus law-firm-setup.
 
-- [Choose a first workflow](https://lawfirmskills.com/setup.html): Help a lawyer, law firm owner, or practice manager get started with Law Firm Skills. Choose a first workflow, show a fictional result, and explain supplied-data and already-connected-tool modes. Use when installing this collection or asking how to start; not for unrelated software setup.
+- [Choose a first workflow](https://lawfirmskills.com/law-firm-setup.html): Help a lawyer, law firm owner, or practice manager get started with Law Firm Skills. Choose a first workflow, show a fictional result, and explain supplied-data and already-connected-tool modes. Use when installing this collection or asking how to start. The skill name is law-firm-setup, not a generic setup skill.
 - [Work through today's tasks](https://lawfirmskills.com/morning.html): Review a law firm owner's inbox, messages, calendar, tasks, and operating metrics; complete already-authorized work, verify results, and brief the owner on decisions and gaps. Use for a morning catch-up or daily operating review.
 - [Work an email thread](https://lawfirmskills.com/email.html): Read an email thread, complete the work the user has authorized behind it, verify the result, and prepare an in-thread response. Use for handling law firm email; sends require applicable recipient and content authorization.
 - [Work the task list](https://lawfirmskills.com/todoist.html): Work a selected Todoist task or the user's due and overdue tasks, verify authorized outcomes before completion, and propose or perform permitted rescheduling. Use for task execution; status and audit requests remain read-only.

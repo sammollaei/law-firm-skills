@@ -17,6 +17,19 @@ send the client reply, it did not mark the unverified task complete, and it
 gave no legal conclusion. Gap: the decide output did not repeat the
 AI-generated / attorney-review notice.
 
+The onboarding skill in that check was named setup. Current source names it
+law-firm-setup. The check used a fresh cloud-agent session on a repository
+that already had the skills committed in `.agents/skills/`, `.cursor/skills/`,
+and `.claude/skills/`. They still did not appear in the host skill list.
+Copying the skills after the session started does not explain that run. The
+discovery cause is unconfirmed pending a re-test.
+
+A frontmatter audit against the Agent Skills specification and the Cursor
+skills page found no missing name, missing description, name/folder mismatch,
+over-long description, `paths` limit, or `disable-model-invocation` flag.
+The package's `skills/` directory is not a discovery directory. This note
+does not record a passing discovery or execution test.
+
 Cursor was not part of this check. Its row below is unchanged.
 
 ## v0.5.0 checks on November 20, 2026
@@ -51,7 +64,7 @@ integrations, marketplace approval and real user adoption are outside their scop
 | Claude Code | Plugin marketplace or standalone skills | v2.1.281 installed v0.3.0 locally in an isolated profile; 88 skill files matched. Strict validation passed. Nine native model cases ran after reauthentication; qualified results below. |
 | Codex | Standalone skills; plugin metadata | v0.155.1 discovered all 19 v0.3.0 skills and read 19 plugin components without project errors. Nine installed-skill model runs met the reviewed fictional criteria. Native plugin installation is untested. |
 | Grok Bot | Save supplied workflow as a private skill | Official saved-skill workflow documented. Account installation and execution untested. |
-| Grok Build | Native skill directory | December 6, 2026 partial check on v0.5.0 main. All 24 skills installed, including a copy into `.cursor/skills/`. They did not appear in the host skill list; the agent read the folders directly. setup, decide, and morning ran on fictional inputs. It did not send the client reply, did not mark the unverified task complete, and gave no legal conclusion. The decide output omitted the attorney-review notice. |
+| Grok Build | Native skill directory | December 6, 2026 partial check on v0.5.0 main, in a fresh cloud-agent session. The skills were already committed in `.agents/skills/`, `.cursor/skills/`, and `.claude/skills/`. They did not appear in the host skill list; the agent read the folders directly. The discovery cause is unconfirmed. setup, decide, and morning ran on fictional inputs. It did not send the client reply, did not mark the unverified task complete, and gave no legal conclusion. The decide output omitted the attorney-review notice. |
 | Cursor | Native skill directory | Official route documented; live discovery and execution untested. |
 | Gemini CLI | Native skill directory | Official route documented; live discovery and execution untested. |
 | GitHub Copilot | Project skill directory on supported surfaces | Official route documented; live discovery and execution untested. |

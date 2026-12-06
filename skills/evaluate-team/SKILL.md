@@ -85,3 +85,6 @@ Do not silently rerun measurements between approval and publication. Changes
 to people, period, data, or conclusions require a corrected review. Preserve
 earlier reports and identify which revision a correction supersedes. Reconcile
 an uncertain save before retrying so one approved report is not published twice.
+
+Include this line on every recommendation, plan, assessment, or other deliverable:
+Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.

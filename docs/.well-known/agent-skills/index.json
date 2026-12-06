@@ -6,168 +6,168 @@
       "type": "skill-md",
       "description": "Find overlooked assumptions and binding bottlenecks preventing a law firm from reaching a goal. Use for goal-level diagnosis, testing a growth premise, or deciding which constraint to tackle before building or hiring.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/blind-spot/SKILL.md",
-      "digest": "sha256:56daa24776a7a465747dc3841bb1763da1bd1f24a491c1fd41f0a3ad26801b9c"
+      "digest": "sha256:38279932edf2e60407bd4501aa1de7b9f327282f74d4331959285a8e23b4591b"
     },
     {
       "name": "build",
       "type": "skill-md",
       "description": "Turn a law firm's idea for a tool, workflow, document, or automation into a concrete specification, then implement and verify it after approval. Use when a request needs more than a simple edit or when the user wants to be interviewed first.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/build/SKILL.md",
-      "digest": "sha256:c8be77e822693dbf9c266b75d7ca720eabea80a7ba3aa0ea8a943fb74116caef"
+      "digest": "sha256:46d8b27bf08fed7a779d45329a7c4ff0f47a0d1d9441da01dcecf08c7228e11c"
     },
     {
       "name": "decide",
       "type": "skill-md",
       "description": "Compare options for a lawyer or law firm owner, test pivotal assumptions, recommend a choice, and state what would change it. Use for decisions, tradeoffs, pros and cons, or a requested quick judgment.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/decide/SKILL.md",
-      "digest": "sha256:5fd00725af02021c5b05b33855062b2dafe1e6e03dfb401563b8a7fecf0781c9"
+      "digest": "sha256:b05799de87acbe7e6356dad937148f25880e3d8b0534ea71655915fde737b30a"
     },
     {
       "name": "email",
       "type": "skill-md",
       "description": "Read an email thread, complete the work the user has authorized behind it, verify the result, and prepare an in-thread response. Use for handling law firm email; sends require applicable recipient and content authorization.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/email/SKILL.md",
-      "digest": "sha256:69b94165931d38ad487e16c69e4f2d1f2705e087a905315c67c3d565c4839a16"
+      "digest": "sha256:4ff0998786191705f6095e9cfb07b054ee3d3ff6a21f629e5d45a0eea63cd92d"
     },
     {
       "name": "evaluate-team",
       "type": "skill-md",
       "description": "Assess law firm team members against verified role expectations and comparable outcomes, disclose missing evidence, and prepare a reviewable performance report. Use for intake, paralegal, attorney, support, or operations role reviews.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/evaluate-team/SKILL.md",
-      "digest": "sha256:3a65fbed549207076f724684d0fcddcc904e84d2b6900b7f186f757c6f45c731"
+      "digest": "sha256:a3922fc73b5f27c2e980dc470d50d70eb8138bd74e41d33d9cb40834040e1687"
     },
     {
       "name": "fix",
       "type": "skill-md",
       "description": "Audit a defined project or internal process, verify defects, repair authorized reversible issues and rank the rest for a decision.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/fix/SKILL.md",
-      "digest": "sha256:228f1c68ee0fa9238bf7d1d933315c514cd622f2480cc1ebd374e37dba9701ae"
+      "digest": "sha256:f7d0556668e74964557fad69a4a519a77d02b3a3be7655ce8b780f8b20f58dad"
     },
     {
       "name": "follow-up",
       "type": "skill-md",
       "description": "Reconcile law firm team commitments against current replies and delivered results, identify blockers, and draft specific follow-ups for approval. Use to check agreed work without automatically sending reminders or closing tasks.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/follow-up/SKILL.md",
-      "digest": "sha256:b6587263ad0da50d4c188bdbb2fd3fa2cf39d8e10a43195cf98cf3c88c0b8d86"
+      "digest": "sha256:41a9af01307a5281469fc5e26a22c2010f5cdd1813c3ca10e3485421bdd5ae92"
     },
     {
       "name": "friday",
       "type": "skill-md",
       "description": "Review a lawyer's or law firm owner's saved links for a selected week, evaluate their practical value, and deliver a weekly reading and ideas report. Use for a Friday saved-links review; recommendations do not execute themselves.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/friday/SKILL.md",
-      "digest": "sha256:073cd0d49420edd64382b04759170e1e361cffd41e9fe31b59fbd57723245762"
+      "digest": "sha256:726cb6efe72c6f654a54c3d9a68157949ca6c98686c3faf94aba245df6e4c72f"
     },
     {
       "name": "handoff",
       "type": "skill-md",
       "description": "Prepare a brief so another session or authorized colleague can resume a law firm workflow with the decisions, evidence, open questions and next action.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/handoff/SKILL.md",
-      "digest": "sha256:e9426c9cbb5b340195db6a741447a9c33681384ec9b328539ae6fbd921910df1"
+      "digest": "sha256:a6aa270263f7dfa0fcad17fa24725bf4b3203e09902846c6e4065bec5b39f73a"
+    },
+    {
+      "name": "law-firm-setup",
+      "type": "skill-md",
+      "description": "Help a lawyer, law firm owner, or practice manager get started with Law Firm Skills. Choose a first workflow, show a fictional result, and explain supplied-data and already-connected-tool modes. Use when installing this collection or asking how to start. The skill name is law-firm-setup, not a generic setup skill.",
+      "url": "https://lawfirmskills.com/.well-known/agent-skills/law-firm-setup/SKILL.md",
+      "digest": "sha256:e4caf3f6a74c859bbe9762e77ed3662562dd37993f97a3493d12c8dfa8ee7cca"
     },
     {
       "name": "learn-from-the-best",
       "type": "skill-md",
       "description": "Study documented examples of one practice, compare them with the current workflow and propose up to three measurable improvements.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/learn-from-the-best/SKILL.md",
-      "digest": "sha256:3a38fa00d1d614a2c8367f5e3be429bf8f197726e3f7e734d4d6959ae5e3d824"
+      "digest": "sha256:68a0445e942a991f126bbcc4db6917eec89ef0c2f1f0ad3058c155cdd2494405"
     },
     {
       "name": "link-review",
       "type": "skill-md",
       "description": "Evaluate articles, posts, repositories, tools, and other links against a law firm's goals and existing workflows. Recommend applying, scheduling, saving, skipping, or treating the source as unverified; use when the user asks whether a resource is worth their time.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/link-review/SKILL.md",
-      "digest": "sha256:6d3ec4661ffea1cb3d83cdeec45b2ad739f36b0f7a257ca5001f489e9c8b912f"
+      "digest": "sha256:bb1b0088e5ff624fae5e21604ddf15c43607310a0cd429c214d60c701c8bf31b"
     },
     {
       "name": "meeting",
       "type": "skill-md",
       "description": "Turn a law firm meeting recording or transcript into verified decisions, clear owners, and proposed actions, then complete only the work the user approves. Use for meeting reviews and action-item execution.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/meeting/SKILL.md",
-      "digest": "sha256:a45adb49b4d7f9229cbb9f208cb86071c1ccbd21bda93d592ab91513bdef8b14"
+      "digest": "sha256:9ab0500d23347acaafad151c9f68d9dd808066b0997d29468fdeb171fb64fdc1"
     },
     {
       "name": "meeting-prep",
       "type": "skill-md",
       "description": "Prepare a short law firm meeting brief from the agenda, prior decisions, current commitments, and verified numbers. Identify up to three decisions to obtain without sending messages or changing business systems.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/meeting-prep/SKILL.md",
-      "digest": "sha256:14062eaa8a8a692f4dab3558b75a47ae9e1810653555e8ed2ddefe7a99e250ee"
+      "digest": "sha256:0d8e04e84e67a2204fd3309bddfc369de48e65d8e3bda65a66f7b619f4181ec3"
     },
     {
       "name": "morning",
       "type": "skill-md",
       "description": "Review a law firm owner's inbox, messages, calendar, tasks, and operating metrics; complete already-authorized work, verify results, and brief the owner on decisions and gaps. Use for a morning catch-up or daily operating review.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/morning/SKILL.md",
-      "digest": "sha256:0b944836f75cf880d40c351358b205149270ad19512d37233a37113287604b3f"
+      "digest": "sha256:8fd70d31b4c290f66b6c51e4c5bbc435d752d329b5c66ae978cc81b723b363ca"
     },
     {
       "name": "next",
       "type": "skill-md",
       "description": "Compare the most worthwhile next actions across a lawyer's or law firm owner's active priorities, recommend one, or explain when to wait or stop. Use for prioritization across projects rather than execution of a chosen task.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/next/SKILL.md",
-      "digest": "sha256:b7b9797f0cc7888ecdb4a248a92d5fc07301800c7c1f07b4b4172e3395834577"
+      "digest": "sha256:5f25ea23147c0814fbdaf23dafdb3f886de12b555719590a90c8a3c13aa51f89"
     },
     {
       "name": "playbook",
       "type": "skill-md",
       "description": "Turn an established law firm process, approved example, or resolved operational problem into clear instructions with owners, exceptions, and completion evidence. Use for SOPs and handoffs; documenting a procedure does not authorize running it.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/playbook/SKILL.md",
-      "digest": "sha256:5cf0ba3d597372fc933552807aca4af20788986ea100da5275c1731fe41e5259"
+      "digest": "sha256:c46692fe34d3d80f2206cc2a7a34c7c8514e55a34c579d4b06d1871fb8af998a"
     },
     {
       "name": "profit-plan",
       "type": "skill-md",
       "description": "Reconcile a law firm's accounting profit, collected fees, acquisition costs, and matter-cohort economics to propose evidence-based improvements. Use for practice profitability reviews and profit targets; analysis does not authorize financial actions.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/profit-plan/SKILL.md",
-      "digest": "sha256:76b2c1a0474f8411e7ec2a0cccb62189ed3873bda864c3f428e3cab7352a248f"
+      "digest": "sha256:54c59b6a7d09d06013696c29235fe463d7f8565e84750486d97e086e010a924c"
     },
     {
       "name": "scale-plan",
       "type": "skill-md",
       "description": "Work backward from a law firm's growth target to model required demand, delivery capacity, cash timing, quality constraints, and owner workload. Use for growth planning across hourly, flat-fee, contingency, subscription, referral, or mixed practices.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/scale-plan/SKILL.md",
-      "digest": "sha256:923b500a60da9611e416077964660263a7ab1c8d6493cc4eff9876a214289e4f"
-    },
-    {
-      "name": "setup",
-      "type": "skill-md",
-      "description": "Help a lawyer, law firm owner, or practice manager get started with Law Firm Skills. Choose a first workflow, show a fictional result, and explain supplied-data and already-connected-tool modes. Use when installing this collection or asking how to start; not for unrelated software setup.",
-      "url": "https://lawfirmskills.com/.well-known/agent-skills/setup/SKILL.md",
-      "digest": "sha256:3e5c4ef5c558da9412eaf9981bbe7d1074616a105ab2decc28c1c99d47dd102f"
+      "digest": "sha256:3be2e8ab36f4f1fe06f9bc8acf4276e898c4c157f3ab7d466051511a02d4c0f6"
     },
     {
       "name": "ship-or-kill",
       "type": "skill-md",
       "description": "Choose which projects to continue, pause or stop using a 90-day review of measured outcomes and current recommendations.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/ship-or-kill/SKILL.md",
-      "digest": "sha256:911be641c72a5550689a3327e320bb78324b78afe4dc5dc6878d991613bdd884"
+      "digest": "sha256:8f6312aeb44bb75786a1430d455778de1e0a3fc0ca25b08abb692f6519cff797"
     },
     {
       "name": "todoist",
       "type": "skill-md",
       "description": "Work a selected Todoist task or the user's due and overdue tasks, verify authorized outcomes before completion, and propose or perform permitted rescheduling. Use for task execution; status and audit requests remain read-only.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/todoist/SKILL.md",
-      "digest": "sha256:d1ea4500a345ae16c433e3d068cd3ca46e2930ed2b78b9b8c5fd97e6bfe84da0"
+      "digest": "sha256:ca0f44d1e1c8898308f25d5e5922b08db79a2b6b0446622847872201d4131ec9"
     },
     {
       "name": "verify",
       "type": "skill-md",
       "description": "Check completed work against explicit claims and primary evidence, then seek a fresh, independent review by a separately authorized AI reviewer of an approved evidence packet. Report passed, blocked, unverified, or unavailable without treating a success response as outcome proof.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/verify/SKILL.md",
-      "digest": "sha256:58e78fb9da64f32a4c1d6fb9e13ca4ab40cb6ba5bcff0fc59c7ca6d834596ba9"
+      "digest": "sha256:00d7e95e22fb08775aa51aea450a1460b1b343d727f77cdfd85f73f3be79f967"
     },
     {
       "name": "watch",
       "type": "skill-md",
       "description": "Review a video using its transcript and visual evidence, extract useful ideas, and assess their relevance to a law firm's work. Use for training videos, software demos, webinars, or a question about a specific recording.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/watch/SKILL.md",
-      "digest": "sha256:fd9571629d5ca0addfd5ee4bcb75073a486f351bc0c0544a4f13388430262ffe"
+      "digest": "sha256:66ba18299a5d06a4576035b42d2d5c0cb7830c99793c66424db3fa94b96caab2"
     },
     {
       "name": "weekend",
       "type": "skill-md",
       "description": "Choose one operational bottleneck for a focused weekend review, check the evidence and prepare a Monday decision brief.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/weekend/SKILL.md",
-      "digest": "sha256:6ba7136cf189c913b0a40bb7a4ace83c87a2a7f666d4112c00acda7aa57476e4"
+      "digest": "sha256:6a8a22a6b08bba2f3b4dc29bba544d8464aab1cee07b08043318f5120dfec0a6"
     }
   ]
 }

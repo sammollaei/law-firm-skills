@@ -75,3 +75,6 @@ Report what changed, where to review it, checks performed, and material limits.
 Separate locally prepared, published, deployed, and behavior-verified states.
 Name a next owner only when work actually remains; do not create a follow-up
 task or automation merely to finish the report.
+
+Include this line on every recommendation, plan, assessment, or other deliverable:
+Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.
