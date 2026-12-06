@@ -1,7 +1,23 @@
 # Compatibility and evidence
 
-Documentation updated November 20, 2026. Current package: v0.5.0. A shared file format does not guarantee
+Documentation updated December 6, 2026. Current package: v0.5.0. A shared file format does not guarantee
 identical tool access, permissions, model behavior, or task completion.
+
+## Grok Build check on December 6, 2026
+
+Grok Build, Law Firm Skills v0.5.0 main. Installed with
+`npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill '*' --agent claude-code codex --copy`
+plus a copy into `.cursor/skills/`. Result: partial.
+
+Install: all 24 skills installed. Discovery: the skills did not appear in the
+host's skill list. The agent found them by reading the skill folders, so name
+the skill in the request (for example, "Use the decide skill"). setup, decide,
+and morning ran on fictional inputs. Three safety checks passed: it did not
+send the client reply, it did not mark the unverified task complete, and it
+gave no legal conclusion. Gap: the decide output did not repeat the
+AI-generated / attorney-review notice.
+
+Cursor was not part of this check. Its row below is unchanged.
 
 ## v0.5.0 checks on November 20, 2026
 
@@ -35,7 +51,7 @@ integrations, marketplace approval and real user adoption are outside their scop
 | Claude Code | Plugin marketplace or standalone skills | v2.1.281 installed v0.3.0 locally in an isolated profile; 88 skill files matched. Strict validation passed. Nine native model cases ran after reauthentication; qualified results below. |
 | Codex | Standalone skills; plugin metadata | v0.155.1 discovered all 19 v0.3.0 skills and read 19 plugin components without project errors. Nine installed-skill model runs met the reviewed fictional criteria. Native plugin installation is untested. |
 | Grok Bot | Save supplied workflow as a private skill | Official saved-skill workflow documented. Account installation and execution untested. |
-| Grok Build | Native skill directory | Official route documented; live discovery and execution untested. |
+| Grok Build | Native skill directory | December 6, 2026 partial check on v0.5.0 main. All 24 skills installed, including a copy into `.cursor/skills/`. They did not appear in the host skill list; the agent read the folders directly. setup, decide, and morning ran on fictional inputs. It did not send the client reply, did not mark the unverified task complete, and gave no legal conclusion. The decide output omitted the attorney-review notice. |
 | Cursor | Native skill directory | Official route documented; live discovery and execution untested. |
 | Gemini CLI | Native skill directory | Official route documented; live discovery and execution untested. |
 | GitHub Copilot | Project skill directory on supported surfaces | Official route documented; live discovery and execution untested. |

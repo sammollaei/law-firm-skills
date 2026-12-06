@@ -23,6 +23,7 @@
 <meta name="twitter:image:alt" content="Law Firm Skills, published by Sam Mollaei.">
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon.png" type="image/png" sizes="512x512">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"For staff and administrators","url":"https://lawfirmskills.com/for-staff.html","description":"Which Law Firm Skills workflows fit staff work, and what to check before a wider rollout.","publisher":{"@type":"Person","name":"Sam Mollaei","url":"https://ai.tovlaw.com/"},"author":{"@type":"Person","name":"Sam Mollaei","url":"https://ai.tovlaw.com/"}}</script>
 </head>
 <body>
@@ -64,7 +65,7 @@
 <li>Try one fictional example before anyone connects a mailbox or a case system.</li>
 <li>Do not paste client files, secrets, or personnel records into a chat.</li>
 <li>The skills CLI reports anonymous install telemetry unless you set DISABLE_TELEMETRY=1 or DO_NOT_TRACK=1. A ZIP download does not run that installer.</li>
-<li>Claude Code and Codex have dated v0.5.0 checks from November 20, 2026. <a href="compatibility.md">Read the compatibility guide</a> before you treat another host as tested. Grok Bot, Grok Build, Cursor, Gemini CLI, and GitHub Copilot are documented, and live discovery or execution was untested. The guide also records an older OpenClaw discovery check and its limits.</li>
+<li>Claude Code and Codex have dated v0.5.0 checks from November 20, 2026. <a href="compatibility.md">Read the compatibility guide</a> before you treat another host as tested. Grok Build has a partial December 6, 2026 check: the 24 skills installed, they did not appear in the host skill list, and three fictional runs passed the recorded safety checks. Grok Bot, Cursor, Gemini CLI, and GitHub Copilot are documented, and live discovery or execution was untested. The guide also records an older OpenClaw discovery check and its limits.</li>
 <li>No public ChatGPT or Claude directory listing is live yet.</li>
 <li>Remove only the installed folder or the exact saved skill you selected. For the Claude Code project plugin, the installation guide uses <code>claude plugin uninstall law-firm-skills@sam-mollaei --scope project</code>. Do not delete the host's entire skill directory.</li>
 <li>Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.</li>

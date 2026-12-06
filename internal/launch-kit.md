@@ -54,6 +54,24 @@ claim savings, real client results, or guaranteed model behavior.
 Each video is 60 seconds at 1920x1080. The scripts below are also available for
 Sam to record a live host walkthrough in his own voice.
 
+## Directory listing images
+
+These still images are fictional demonstrations for a directory listing. Harbor
+Lane Law, Jordan Hale, and Priya Nand are made up. They are not recordings of a
+real user, firm, or client, and they are not measured test results.
+
+- [Daily plan](../assets/listings/daily-plan.png), also
+  https://lawfirmskills.com/listings/daily-plan.png
+- [Meeting notes to next steps](../assets/listings/meeting-next-steps.png), also
+  https://lawfirmskills.com/listings/meeting-next-steps.png
+- [Skill catalog](../assets/listings/skill-catalog.png), also
+  https://lawfirmskills.com/listings/skill-catalog.png
+
+The packaged icon is the 512x512 plate at [assets/icon.png](../assets/icon.png).
+The site publishes that same file at https://lawfirmskills.com/icon.png and
+https://lawfirmskills.com/assets/icon.png. `skills.json` and `llms.txt` point at
+the site icon. The OpenAI manifest keeps `./assets/icon.png` for the package.
+
 ## Three demonstration scripts
 
 Record only fictional material. Show the real host loading the intended public

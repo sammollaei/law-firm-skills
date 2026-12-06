@@ -32,6 +32,7 @@ docs/.well-known/agent-skills/weekend/SKILL.md
 docs/_data/generated-manifest.txt
 docs/about.html
 docs/about.md
+docs/assets/icon.png
 docs/blind-spot.html
 docs/blind-spot.md
 docs/build.html
@@ -56,6 +57,7 @@ docs/friday.html
 docs/friday.md
 docs/handoff.html
 docs/handoff.md
+docs/icon.png
 docs/icon.svg
 docs/index.html
 docs/index.md
@@ -63,6 +65,9 @@ docs/learn-from-the-best.html
 docs/learn-from-the-best.md
 docs/link-review.html
 docs/link-review.md
+docs/listings/daily-plan.png
+docs/listings/meeting-next-steps.png
+docs/listings/skill-catalog.png
 docs/llms-full.txt
 docs/llms.txt
 docs/meeting-review.html
