@@ -38,7 +38,7 @@ Examples of integration requirements:
 - Profit-plan and scale-plan: reconciled records or explicitly hypothetical inputs.
 - Watch: media tools, or a transcript plus timestamped visuals you may share.
 
-No connection is required to try decide, build's planning stage, blind-spot,
+No connection is required to try decide, law-firm-build's planning stage, blind-spot,
 next, or playbook using sufficient fictional inputs. Their conclusions remain
 limited to those inputs. Link-review/friday need readable source material, which
 can also be supplied instead of retrieved live.

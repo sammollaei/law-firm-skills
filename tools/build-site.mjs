@@ -262,7 +262,7 @@ function person() {
 }
 
 function skillBlob(name, leaf) {
-  const ref = name === "law-firm-setup" ? "main" : "v0.5.3";
+  const ref = name === "law-firm-setup" || name === "law-firm-build" ? "main" : "v0.5.3";
   return `${repo}/blob/${ref}/skills/${name}/${leaf}`;
 }
 
@@ -323,8 +323,8 @@ ${copyBlock("install-cmd", "Copy install command", install)}
 <p class="fine">${esc(telemetry)} <a href="installation.md">Read the installation guide</a> for one host, a ZIP, and removal.</p>
 <pre class="prompt">/plugin marketplace add sammollaei/law-firm-skills
 /plugin install law-firm-skills@sam-mollaei</pre>
-<p class="fine">Those two lines run inside Claude Code. ${skill.name === "law-firm-setup"
-    ? `Release v${esc(model.version)} packages the previous folder as <a href="${repo}/releases/download/v${model.version}/setup.zip">setup.zip</a>. It does not include law-firm-setup.zip. A later release has to add that asset. Current source is on main.`
+<p class="fine">Those two lines run inside Claude Code. ${skill.name === "law-firm-setup" || skill.name === "law-firm-build"
+    ? `Release v${esc(model.version)} packages the previous folder as <a href="${repo}/releases/download/v${model.version}/${skill.name === "law-firm-build" ? "build" : "setup"}.zip">${skill.name === "law-firm-build" ? "build" : "setup"}.zip</a>. It does not include ${esc(skill.name)}.zip. A later release has to add that asset. Current source is on main.`
     : `<a href="${repo}/releases/download/v${model.version}/${skill.name}.zip">Download the ${esc(skill.name)} folder from release v${esc(model.version)}</a>.`} No public directory listing is live yet.</p>
 <h2>Privacy</h2>
 <p>This page does not connect a mailbox, a calendar, or a case system. A trial uses only text you paste. Your AI host processes what you submit under its own policy. ${esc(reviewLine)}</p>
@@ -1034,6 +1034,62 @@ ${reviewLine}
 `;
 }
 
+function legacyBuildPage() {
+  const body = `<article class="prose">
+<h1>This skill has moved</h1>
+<p>The specification skill was named build. It is now <a href="law-firm-build.html">law-firm-build</a>, so the name does not clash with another skill named build.</p>
+<p>Release v0.5.3 packages the old folder as <a href="${repo}/releases/download/v0.5.3/build.zip">build.zip</a>. It does not include law-firm-build.zip. A later release has to add that asset. Current source uses law-firm-build. In the Claude Code plugin, run <code>/law-firm-skills:law-firm-build</code>.</p>
+<p><a class="btn" href="law-firm-build.html">Open law-firm-build</a></p>
+<p>${esc(reviewLine)}</p>
+<p>${esc(publisherLine)}</p>
+</article>`;
+  return layout({
+    path: "build.html",
+    title: "Moved to law-firm-build | Law Firm Skills",
+    description: "The build skill moved to law-firm-build. This page stays available.",
+    body
+  });
+}
+
+function legacyBuildMarkdown() {
+  return `# This skill has moved
+
+The specification skill was named build. It is now [law-firm-build](${origin}/law-firm-build.html).
+
+Release v0.5.3 packages the old folder as build.zip: ${repo}/releases/download/v0.5.3/build.zip. It does not include law-firm-build.zip. A later release has to add that asset. Current source uses law-firm-build.
+
+Skill file: ${origin}/.well-known/agent-skills/law-firm-build/SKILL.md
+
+${reviewLine}
+
+${publisherLine}
+`;
+}
+
+function legacyBuildSkill() {
+  return `---
+name: build
+description: Retired folder name. Law Firm Skills specification workflow is law-firm-build. This file remains so an older link still opens.
+license: MIT
+metadata:
+  author: Sam Mollaei
+  version: "0.5.3"
+---
+
+# Moved to law-firm-build
+
+This address kept the old name build. The specification skill is law-firm-build.
+
+Current skill file: ${origin}/.well-known/agent-skills/law-firm-build/SKILL.md
+
+Human page: ${origin}/law-firm-build.html
+
+Do not install this file as the workflow. Load law-firm-build.
+
+${reviewLine}
+`;
+}
+
 function build() {
   const model = buildModel();
   const og = {
@@ -1096,6 +1152,8 @@ function build() {
   }
   put("docs/setup.html", legacySetupPage());
   put("docs/setup.md", legacySetupMarkdown());
+  put("docs/build.html", legacyBuildPage());
+  put("docs/build.md", legacyBuildMarkdown());
   put("docs/privacy.html", privacyPage());
   put("docs/privacy.md", proseMarkdown("Privacy and data handling", privacyPage()));
   put("docs/terms.html", termsPage());
@@ -1108,6 +1166,7 @@ function build() {
   put("docs/.well-known/agent-skills/index.json", discoveryIndex(model.loaded));
   publishSkillCopies(model.loaded);
   put("docs/.well-known/agent-skills/setup/SKILL.md", legacySetupSkill());
+  put("docs/.well-known/agent-skills/build/SKILL.md", legacyBuildSkill());
   putBytes("docs/icon.svg", readFileSync(join(root, "assets/icon.svg")));
   const iconPng = readFileSync(join(root, "assets/icon.png"));
   putBytes("docs/icon.png", iconPng);
@@ -1185,13 +1244,22 @@ function assertSite(model) {
   if (catalog.skills.filter((skill) => skill.category !== "start").length !== model.workflowCount) fail("workflow count");
   for (const skill of model.loaded) {
     if (!skill.text.includes(reviewLine)) fail(`${skill.name} is missing the attorney-review line`);
+    if (!skill.text.includes("valid claim") || !skill.text.includes("typically reviews")) {
+      fail(`${skill.name} is missing the legal-conclusion refusal`);
+    }
   }
   const moved = files.get("docs/setup.html");
   if (!moved.includes("law-firm-setup.html") || !moved.includes("This skill has moved")) fail("setup.html move notice");
+  const movedBuild = files.get("docs/build.html");
+  if (!movedBuild.includes("law-firm-build.html") || !movedBuild.includes("This skill has moved")) fail("build.html move notice");
   if (!files.get("docs/setup.md").includes(reviewLine)) fail("setup.md move notice");
   const legacySkill = files.get("docs/.well-known/agent-skills/setup/SKILL.md");
   if (!legacySkill.includes("name: setup") || !legacySkill.includes("law-firm-setup") || !legacySkill.includes(reviewLine)) {
     fail("legacy setup skill notice");
+  }
+  const legacyBuild = files.get("docs/.well-known/agent-skills/build/SKILL.md");
+  if (!legacyBuild.includes("name: build") || !legacyBuild.includes("law-firm-build") || !legacyBuild.includes(reviewLine)) {
+    fail("legacy build skill notice");
   }
   const llms = files.get("docs/llms.txt");
   for (const skill of model.skills) if (!llms.includes(`](${origin}/.well-known/agent-skills/${skill.name}/SKILL.md)`)) fail(`llms.txt missing ${skill.name}`);

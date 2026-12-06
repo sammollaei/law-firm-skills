@@ -205,6 +205,14 @@ not include `law-firm-setup.zip`. A later release has to add that asset.
 Current source uses `law-firm-setup`. The old site page stays at `setup.html`
 and says where it moved.
 
+The specification skill is named `law-firm-build`. A Cursor CLI test on
+2026.12.04 listed the other 23 skills from `.cursor/skills/` and omitted
+`build` until a folder search. Its frontmatter, description length, and file
+size match skills that were listed. The generic name is the remaining
+difference. Release v0.5.3 still packages that folder as `build.zip`. It does
+not include `law-firm-build.zip`. A later release has to add that asset. The
+old site page stays at `build.html`.
+
 Agents Window, including a Grok Build cloud agent, reads project skills from
 `.agents/skills/NAME/` and `.cursor/skills/NAME/`. It also reads
 `.claude/skills/` and `.codex/skills/` for compatibility, and the same four

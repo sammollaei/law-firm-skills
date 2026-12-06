@@ -87,7 +87,7 @@ skills, so check before copying or replacing a folder.
 | [morning](skills/morning/README.md) | Review inboxes, messages, tasks, and metrics; finish authorized work and surface owner decisions. |
 | [watch](skills/watch/README.md) | Evaluate training videos and demos using transcripts and visual evidence. |
 | [verify](skills/verify/README.md) | Check claims against evidence and seek an authorized independent review. |
-| [build](skills/build/README.md) | Turn an idea into an approved specification, then build and verify it. |
+| [law-firm-build](skills/law-firm-build/README.md) | Turn an idea into an approved specification, then build and verify it. |
 | [next](skills/next/README.md) | Choose the next worthwhile action, or decide to wait or stop. |
 | [link-review](skills/link-review/README.md) | Decide which articles, tools, posts, and repositories deserve attention. |
 | [meeting-prep](skills/meeting-prep/README.md) | Prepare a short brief with verified commitments and decisions to obtain. |

@@ -213,7 +213,7 @@
         "It does not change a live system in this example.",
         "It is not legal advice, and it does not promise a result."
       ],
-      "related": ["handoff", "build", "evaluate-team"]
+      "related": ["handoff", "law-firm-build", "evaluate-team"]
     },
     {
       "name": "evaluate-team",
@@ -275,7 +275,7 @@
       "privacy": "An independent review needs an evidence packet you approve and a separate AI session. This package does not open that session for you."
     },
     {
-      "name": "build",
+      "name": "law-firm-build",
       "category": "manage",
       "title": "Specify a tool before you build it",
       "audience": "The person with an idea for a tool, a workflow, a document, or an automation.",

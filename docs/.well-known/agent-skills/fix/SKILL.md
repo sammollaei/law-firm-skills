@@ -19,5 +19,6 @@ Repair only a demonstrated defect with one unambiguous expected result, a small 
 
 Re-run the failing check, then the relevant baseline. Report verified repairs with before/after evidence, outstanding decisions in priority order, and what you could not inspect. Keep edits separate from deployment. Never report a proposed fix as applied.
 
-Include this line on every recommendation, plan, assessment, or other deliverable:
+On every recommendation, plan, assessment, or other deliverable, include this line verbatim:
 Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.
+If the user asks for a legal conclusion, such as whether a client has a valid claim, refuse that conclusion and include the same line verbatim. Do not soften it by saying a lawyer typically reviews the output.
