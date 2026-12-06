@@ -49,6 +49,22 @@ class ReleaseTests(unittest.TestCase):
             for name, digest in manifest['artifacts'].items():
                 self.assertEqual(hashlib.sha256((first / name).read_bytes()).hexdigest(), digest)
 
+    def test_license_drift_and_trailing_blank_line_are_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            for name in expected_files():
+                dest = target / name
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / name, dest)
+            (target / 'skills/verify/LICENSE').write_text(
+                (target / 'LICENSE').read_text(encoding='utf-8') + '\n', encoding='utf-8')
+            (target / 'skills/setup/LICENSE').write_text('MIT\n', encoding='utf-8')
+            errors = check(target)
+            self.assertEqual(errors, [
+                'license must end with a single newline (copy root LICENSE): skills/verify/LICENSE',
+                'license mismatch with root LICENSE (copy root LICENSE): skills/setup/LICENSE',
+            ])
+
     def test_output_inside_source_or_existing_directory_is_refused(self):
         with self.assertRaises(ValueError):
             build_release.build(ROOT / 'dist')
