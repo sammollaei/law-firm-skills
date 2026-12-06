@@ -196,6 +196,16 @@ def check(root=ROOT):
         grouped = [skill for group in groupings for skill in group["skills"]]
         if len(grouped) != len(SKILLS) or set(grouped) != set(SKILLS):
             errors.append("directory groups must cover every skill once")
+        root_license = (root / "LICENSE").read_text(encoding="utf-8")
+        if not root_license.endswith("\n") or root_license.endswith("\n\n"):
+            errors.append("LICENSE must end with a single newline (remove trailing blank lines)")
+        for name in SKILLS:
+            skill_license = f"skills/{name}/LICENSE"
+            skill_text = (root / skill_license).read_text(encoding="utf-8")
+            if not skill_text.endswith("\n") or skill_text.endswith("\n\n"):
+                errors.append(f"license must end with a single newline (copy root LICENSE): {skill_license}")
+            elif skill_text != root_license:
+                errors.append(f"license mismatch with root LICENSE (copy root LICENSE): {skill_license}")
     return errors
 
 
