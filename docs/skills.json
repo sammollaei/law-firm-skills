@@ -19,14 +19,14 @@
   },
   "skills": [
     {
-      "name": "setup",
+      "name": "law-firm-setup",
       "category": "start",
       "title": "Choose a first workflow",
-      "description": "Help a lawyer, law firm owner, or practice manager get started with Law Firm Skills. Choose a first workflow, show a fictional result, and explain supplied-data and already-connected-tool modes. Use when installing this collection or asking how to start; not for unrelated software setup.",
-      "page": "https://lawfirmskills.com/setup.html",
-      "markdown": "https://lawfirmskills.com/setup.md",
-      "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/setup/SKILL.md",
-      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/setup/SKILL.md",
+      "description": "Help a lawyer, law firm owner, or practice manager get started with Law Firm Skills. Choose a first workflow, show a fictional result, and explain supplied-data and already-connected-tool modes. Use when installing this collection or asking how to start. The skill name is law-firm-setup, not a generic setup skill.",
+      "page": "https://lawfirmskills.com/law-firm-setup.html",
+      "markdown": "https://lawfirmskills.com/law-firm-setup.md",
+      "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/law-firm-setup/SKILL.md",
+      "source": "https://github.com/sammollaei/law-firm-skills/blob/main/skills/law-firm-setup/SKILL.md",
       "version": "0.5.3",
       "updated": "2026-11-20"
     },
@@ -163,14 +163,14 @@
       "updated": "2026-11-20"
     },
     {
-      "name": "build",
+      "name": "law-firm-build",
       "category": "manage",
       "title": "Specify a tool before you build it",
-      "description": "Turn a law firm's idea for a tool, workflow, document, or automation into a concrete specification, then implement and verify it after approval. Use when a request needs more than a simple edit or when the user wants to be interviewed first.",
-      "page": "https://lawfirmskills.com/build.html",
-      "markdown": "https://lawfirmskills.com/build.md",
-      "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/build/SKILL.md",
-      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/build/SKILL.md",
+      "description": "Turn a law firm's idea for a tool, workflow, document, or automation into a concrete specification, then implement and verify it after approval. Use when a request needs more than a simple edit or when the user wants to be interviewed first. The skill name is law-firm-build, not a generic build skill.",
+      "page": "https://lawfirmskills.com/law-firm-build.html",
+      "markdown": "https://lawfirmskills.com/law-firm-build.md",
+      "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/law-firm-build/SKILL.md",
+      "source": "https://github.com/sammollaei/law-firm-skills/blob/main/skills/law-firm-build/SKILL.md",
       "version": "0.5.3",
       "updated": "2026-11-20"
     },

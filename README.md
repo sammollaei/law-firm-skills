@@ -19,7 +19,7 @@ Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide 
 
 Visit the [quick-start website](https://lawfirmskills.com/) for
 a simple catalog, a fictional first example, and installation choices. The
-collection includes 23 substantive workflows plus an optional setup skill.
+collection includes 23 substantive workflows plus an optional law-firm-setup skill.
 
 For the script-free Claude edition, follow the [pinned installation steps](docs/installation.md#install-the-pinned-claude-directory-edition-from-github).
 
@@ -32,7 +32,7 @@ Run these inside Claude Code:
 /plugin install law-firm-skills@sam-mollaei
 ```
 
-Restart, then use `/law-firm-skills:setup` or `/law-firm-skills:morning`.
+Restart, then use `/law-firm-skills:law-firm-setup` or `/law-firm-skills:morning`.
 The namespace distinguishes the plugin from a personal skill with the same name.
 These commands use this repository's marketplace; directory approval is separate.
 
@@ -50,7 +50,7 @@ npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill morning --agent cl
 ```
 
 Choose only the host you use if preferred. Restart that host in the same project,
-then run `/morning` in Claude Code or `$morning` in Codex. For all workflows plus setup,
+then run `/morning` in Claude Code or `$morning` in Codex. For all workflows plus law-firm-setup,
 replace `morning` in the installer command with `'*'`. Review any overwrite
 prompt if you already have a skill with the same name.
 
@@ -87,7 +87,7 @@ skills, so check before copying or replacing a folder.
 | [morning](skills/morning/README.md) | Review inboxes, messages, tasks, and metrics; finish authorized work and surface owner decisions. |
 | [watch](skills/watch/README.md) | Evaluate training videos and demos using transcripts and visual evidence. |
 | [verify](skills/verify/README.md) | Check claims against evidence and seek an authorized independent review. |
-| [build](skills/build/README.md) | Turn an idea into an approved specification, then build and verify it. |
+| [law-firm-build](skills/law-firm-build/README.md) | Turn an idea into an approved specification, then build and verify it. |
 | [next](skills/next/README.md) | Choose the next worthwhile action, or decide to wait or stop. |
 | [link-review](skills/link-review/README.md) | Decide which articles, tools, posts, and repositories deserve attention. |
 | [meeting-prep](skills/meeting-prep/README.md) | Prepare a short brief with verified commitments and decisions to obtain. |
@@ -153,7 +153,7 @@ page for one workflow. Keep the entire skill folder together when copying it,
 including its license and any references. This makes it possible to use one
 skill without installing the other 22.
 
-Latest release: **v0.5.3**, with 23 workflows plus setup. See the
+Latest release: **v0.5.3**, with 23 workflows plus law-firm-setup. See the
 [release notes](docs/releases.md) and [Claude directory submission guide](internal/claude-submission.md).
 
 For maintainers: [validation and packaging](internal/validation.md),

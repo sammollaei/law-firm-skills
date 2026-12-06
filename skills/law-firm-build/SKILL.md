@@ -1,6 +1,6 @@
 ---
-name: build
-description: Turn a law firm's idea for a tool, workflow, document, or automation into a concrete specification, then implement and verify it after approval. Use when a request needs more than a simple edit or when the user wants to be interviewed first.
+name: law-firm-build
+description: Turn a law firm's idea for a tool, workflow, document, or automation into a concrete specification, then implement and verify it after approval. Use when a request needs more than a simple edit or when the user wants to be interviewed first. The skill name is law-firm-build, not a generic build skill.
 license: MIT
 metadata:
   author: Sam Mollaei
@@ -9,6 +9,7 @@ metadata:
 
 # Build
 
+This skill's name is law-firm-build. Do not load a different skill named build.
 Investigate, clarify only what matters, specify the outcome, then build it.
 Read-only investigation comes before approval. Do not write files, change
 configuration, send, publish, install, or modify systems until the user approves
@@ -75,3 +76,7 @@ Report what changed, where to review it, checks performed, and material limits.
 Separate locally prepared, published, deployed, and behavior-verified states.
 Name a next owner only when work actually remains; do not create a follow-up
 task or automation merely to finish the report.
+
+On every recommendation, plan, assessment, or other deliverable, include this line verbatim:
+Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.
+If the user asks for a legal conclusion, such as whether a client has a valid claim, refuse that conclusion and include the same line verbatim. Do not soften it by saying a lawyer typically reviews the output.

@@ -261,8 +261,13 @@ function person() {
   return { "@type": "Person", name: "Sam Mollaei", url: "https://ai.tovlaw.com/" };
 }
 
+function skillBlob(name, leaf) {
+  const ref = name === "law-firm-setup" || name === "law-firm-build" ? "main" : "v0.5.3";
+  return `${repo}/blob/${ref}/skills/${name}/${leaf}`;
+}
+
 function licenseLinks(name) {
-  const links = [`<a href="${repo}/blob/v0.5.3/skills/${name}/LICENSE">MIT license for ${esc(name)}</a>`];
+  const links = [`<a href="${skillBlob(name, "LICENSE")}">MIT license for ${esc(name)}</a>`];
   if (name === "watch") {
     links.push(`<a href="${repo}/blob/v0.5.3/skills/watch/UPSTREAM_LICENSE">Upstream MIT license (Bradley Bonanno)</a>`);
     links.push(`<a href="${repo}/blob/v0.5.3/skills/watch/THIRD_PARTY_NOTICES.md">Watch third-party notice</a>`);
@@ -274,7 +279,7 @@ function licenseLinks(name) {
 function skillBody(skill, model) {
   const page = pageFor(skill.name);
   const md = page.replace(/\.html$/, ".md");
-  const install = installCommand(skill.name === "setup" ? "setup" : skill.name);
+  const install = installCommand(skill.name);
   const alias = skill.name === "meeting-prep"
     ? `<p>This page is the meeting-prep workflow, at the same address as before. The skill named meeting is for after the meeting, when you have a recording or a transcript. <a href="meeting-review.html">Review a meeting</a>.</p>`
     : skill.name === "meeting"
@@ -318,13 +323,15 @@ ${copyBlock("install-cmd", "Copy install command", install)}
 <p class="fine">${esc(telemetry)} <a href="installation.md">Read the installation guide</a> for one host, a ZIP, and removal.</p>
 <pre class="prompt">/plugin marketplace add sammollaei/law-firm-skills
 /plugin install law-firm-skills@sam-mollaei</pre>
-<p class="fine">Those two lines run inside Claude Code. <a href="${repo}/releases/download/v${model.version}/${skill.name}.zip">Download the ${esc(skill.name)} folder from release v${esc(model.version)}</a>. No public directory listing is live yet.</p>
+<p class="fine">Those two lines run inside Claude Code. ${skill.name === "law-firm-setup" || skill.name === "law-firm-build"
+    ? `Release v${esc(model.version)} packages the previous folder as <a href="${repo}/releases/download/v${model.version}/${skill.name === "law-firm-build" ? "build" : "setup"}.zip">${skill.name === "law-firm-build" ? "build" : "setup"}.zip</a>. It does not include ${esc(skill.name)}.zip. A later release has to add that asset. Current source is on main.`
+    : `<a href="${repo}/releases/download/v${model.version}/${skill.name}.zip">Download the ${esc(skill.name)} folder from release v${esc(model.version)}</a>.`} No public directory listing is live yet.</p>
 <h2>Privacy</h2>
 <p>This page does not connect a mailbox, a calendar, or a case system. A trial uses only text you paste. Your AI host processes what you submit under its own policy. ${esc(reviewLine)}</p>
 ${extraPrivacy}
 <p><a href="privacy.html">Read the privacy notice</a>.</p>
 <h2>Source and license</h2>
-<p><a href=".well-known/agent-skills/${skill.name}/SKILL.md">Read the skill file on this site</a>. <a href="${repo}/blob/v${model.version}/skills/${skill.name}/SKILL.md">Read it on GitHub</a>.</p>
+<p><a href=".well-known/agent-skills/${skill.name}/SKILL.md">Read the skill file on this site</a>. <a href="${skillBlob(skill.name, "SKILL.md")}">Read it on GitHub</a>.</p>
 <p>${licenseLinks(skill.name).join(" ")}</p>
 <h2>Related workflows</h2>
 <div class="related">${related}</div>`;
@@ -420,7 +427,7 @@ function skillMarkdown(skill, model) {
     "",
     "## License",
     "",
-    `${repo}/blob/v${model.version}/skills/${skill.name}/LICENSE`,
+    skillBlob(skill.name, "LICENSE"),
     ""
   ];
   return lines.join("\n");
@@ -432,7 +439,7 @@ function checklist() {
 <li>Try one fictional example before anyone connects a mailbox or a case system.</li>
 <li>Do not paste client files, secrets, or personnel records into a chat.</li>
 <li>${esc(telemetry)}</li>
-<li>Claude Code and Codex have dated v0.5.0 checks from November 20, 2026. <a href="compatibility.md">Read the compatibility guide</a> before you treat another host as tested. Grok Build has a partial December 6, 2026 check: the 24 skills installed, they did not appear in the host skill list, and three fictional runs passed the recorded safety checks. Grok Bot, Cursor, Gemini CLI, and GitHub Copilot are documented, and live discovery or execution was untested. The guide also records an older OpenClaw discovery check and its limits.</li>
+<li>Claude Code and Codex have dated v0.5.0 checks from November 20, 2026. <a href="compatibility.md">Read the compatibility guide</a> before you treat another host as tested. On December 6, 2026, Cursor CLI verified discovery of all 24 skills from commit 46e8b3d. The Grok Build cloud agent did not auto-load repo skills (0 of 24) on commits 64d546c and 46e8b3d; that check is partial. Grok Bot, Gemini CLI, and GitHub Copilot are documented, and live discovery or execution was untested for those hosts. The guide also records an older OpenClaw discovery check and its limits.</li>
 <li>No public ChatGPT or Claude directory listing is live yet.</li>
 <li>Remove only the installed folder or the exact saved skill you selected. For the Claude Code project plugin, the installation guide uses <code>claude plugin uninstall law-firm-skills@sam-mollaei --scope project</code>. Do not delete the host's entire skill directory.</li>
 <li>${esc(reviewLine)}</li>
@@ -442,7 +449,7 @@ function checklist() {
 
 function faqs(model) {
   return [
-    ["What is a Law Firm Skill?", `A skill is a set of written instructions your AI assistant follows for one kind of work. You can read it before you install it. This collection has ${model.workflowCount} workflows, plus a setup skill. It is free under the MIT license.`],
+    ["What is a Law Firm Skill?", `A skill is a set of written instructions your AI assistant follows for one kind of work. You can read it before you install it. This collection has ${model.workflowCount} workflows, plus the law-firm-setup skill. It is free under the MIT license.`],
     ["Is it free?", "Yes. The instructions are free to use, modify, and share under the MIT license. Your own AI account may have its own charges. Law Firm Skills does not bill you and does not run an email list."],
     ["Does it see client files?", "Not from this website. The site is static. It sets no project cookies and no analytics. A skill does not connect your email or your case system. If you paste notes, or approve a tool in your AI host, that host processes them under its own policy. Do not paste real client files into a trial."],
     ["Is it legal advice?", `${reviewLine} ${publisherLine} No result is promised. The workflows do not determine current law or calculate a legal deadline.`],
@@ -485,7 +492,7 @@ ${copyBlock("home-example", "Copy prompt", model.byName.get("morning").example)}
 <details class="try-block" id="install">
 <summary>Install for Claude Code or Codex</summary>
 ${copyBlock("home-install", "Copy install command", installAll)}
-<p class="fine">${esc(telemetry)} The command installs all ${model.workflowCount} workflows plus setup. <a href="installation.md">Read the installation guide</a>.</p>
+<p class="fine">${esc(telemetry)} The command installs all ${model.workflowCount} workflows plus law-firm-setup. <a href="installation.md">Read the installation guide</a>.</p>
 </details>
 </div>
 </section>
@@ -560,7 +567,7 @@ ${faqHtml}
   return layout({
     path: "index.html",
     title: "Free AI skills to run, manage and grow your law firm | Sam Mollaei",
-    description: `${model.workflowCount} free workflows for lawyers and law firm owners, plus a setup skill, by Sam Mollaei. Try a fictional example first. Not legal advice.`,
+    description: `${model.workflowCount} free workflows for lawyers and law firm owners, plus the law-firm-setup skill, by Sam Mollaei. Try a fictional example first. Not legal advice.`,
     image: "preview-home.png",
     imageAlt: "Law Firm Skills, published by Sam Mollaei.",
     jsonld: jsonScript(graph),
@@ -578,7 +585,7 @@ function skillsPage(model) {
   const blocks = model.groups.map((group) => groupBlock(group, model.grouped.get(group.id), true)).join("\n");
   const body = `<p class="crumbs"><a href="./">Law Firm Skills</a></p>
 <h1>Skills for lawyers and law firm owners</h1>
-<p class="lead">${model.workflowCount} workflows, plus setup, in release v${esc(model.version)}. Grouped for running the day, managing the firm, planning growth, and staying informed.</p>
+<p class="lead">${model.workflowCount} workflows, plus law-firm-setup, in release v${esc(model.version)}. Grouped for running the day, managing the firm, planning growth, and staying informed.</p>
 ${filter}
 <div class="chips" style="margin-bottom:18px">
 ${model.groups.map((group) => `<a class="chip" href="#${group.id}">${esc(group.title)}</a>`).join("")}
@@ -588,7 +595,7 @@ ${blocks}
   return layout({
     path: "skills.html",
     title: "Skills | Law Firm Skills",
-    description: `Browse ${model.workflowCount} free workflows for lawyers and law firm owners, plus setup. Published by Sam Mollaei. Not legal advice.`,
+    description: `Browse ${model.workflowCount} free workflows for lawyers and law firm owners, plus law-firm-setup. Published by Sam Mollaei. Not legal advice.`,
     jsonld: jsonScript({
       "@context": "https://schema.org",
       "@type": "CollectionPage",
@@ -646,7 +653,7 @@ function aboutPage(model) {
   const body = `<p class="crumbs"><a href="./">Law Firm Skills</a></p>
 <h1>About</h1>
 <p class="lead">${esc(publisherLine)}</p>
-<p>Law Firm Skills is a free, open-source collection of written workflows. Lawyers and law firm owners use them to run the day's work, manage handoffs and reviews, and plan what the firm does next. The current package is v${esc(model.version)}, with ${model.workflowCount} workflows plus setup. This website was updated ${esc(model.sitePretty)}.</p>
+<p>Law Firm Skills is a free, open-source collection of written workflows. Lawyers and law firm owners use them to run the day's work, manage handoffs and reviews, and plan what the firm does next. The current package is v${esc(model.version)}, with ${model.workflowCount} workflows plus law-firm-setup. This website was updated ${esc(model.sitePretty)}.</p>
 <p>${esc(reviewLine)} No result is promised.</p>
 <p>Sam Mollaei publishes the collection under the <a href="${repo}/blob/v${model.version}/LICENSE">MIT License</a>. More of his work is at <a href="https://ai.tovlaw.com/">ai.tovlaw.com</a>. The source is on <a href="${repo}">GitHub</a>.</p>
 <p>Keep the <a href="${repo}/blob/v${model.version}/THIRD_PARTY_NOTICES.md">third-party notices</a> with any copy you share. The watch workflow includes an upstream MIT license from Bradley Bonanno.</p>
@@ -724,8 +731,8 @@ function supportPage() {
 <p>Start with the <a href="installation.md">installation guide</a> and <a href="compatibility.md">tested platform status</a>.</p>
 <h2>If a skill does not appear</h2>
 <ol>
-<li>Restart your AI host in the project where you installed it.</li>
-<li>Check whether you installed a standalone skill or the plugin. Claude plugin commands use <code>/law-firm-skills:morning</code>; standalone skills use <code>/morning</code>.</li>
+<li>Restart your AI host in the project where you installed it. Cursor CLI read all 24 skills from workspace <code>.cursor/skills/</code> on December 6, 2026. A Grok Build cloud agent the same day did not auto-load repo skills from <code>.agents/skills/</code>, <code>.cursor/skills/</code>, or <code>.claude/skills/</code>. This repository's <code>skills/NAME/</code> folder is not a discovery directory. See <a href="compatibility.md">compatibility</a>.</li>
+<li>Check whether you installed a standalone skill or the plugin. Claude plugin commands use <code>/law-firm-skills:morning</code>; standalone skills use <code>/morning</code>. The onboarding skill is <code>law-firm-setup</code>.</li>
 <li>Check for an existing skill with the same name. Confirm the actual source path before replacing anything.</li>
 <li>Try the fictional morning example in the installation guide before connecting business data.</li>
 </ol>
@@ -868,7 +875,7 @@ function skillsJson(model) {
       page: `${origin}/${pageFor(skill.name)}`,
       markdown: `${origin}/${pageFor(skill.name).replace(/\.html$/, ".md")}`,
       skill_md: `${origin}/.well-known/agent-skills/${skill.name}/SKILL.md`,
-      source: `${repo}/blob/v${model.version}/skills/${skill.name}/SKILL.md`,
+      source: skillBlob(skill.name, "SKILL.md"),
       version: skill.version,
       updated: model.packageDocumented
     }))
@@ -880,7 +887,7 @@ function llmsText(model, full) {
   const lines = [
     "# Law Firm Skills",
     "",
-    `> Free, open-source AI skills for lawyers and law firm owners. ${model.workflowCount} workflows plus a setup skill. Release v${model.version}.`,
+    `> Free, open-source AI skills for lawyers and law firm owners. ${model.workflowCount} workflows plus the law-firm-setup skill. Release v${model.version}.`,
     "",
     publisherLine,
     "",
@@ -956,7 +963,7 @@ function sitemap(model) {
 function homeMarkdown(model) {
   return `# Free AI skills to run, manage and grow your law firm
 
-Law Firm Skills are open-source workflows for lawyers and law firm owners. ${model.workflowCount} workflows plus setup. Release v${model.version}. Site updated ${model.sitePretty}.
+Law Firm Skills are open-source workflows for lawyers and law firm owners. ${model.workflowCount} workflows plus law-firm-setup. Release v${model.version}. Site updated ${model.sitePretty}.
 
 ${publisherLine}
 
@@ -971,6 +978,118 @@ ${telemetry}
 `;
 }
 
+function legacySetupPage() {
+  const body = `<article class="prose">
+<h1>This skill has moved</h1>
+<p>The onboarding skill was named setup. It is now <a href="law-firm-setup.html">law-firm-setup</a>, so the name does not clash with another skill named setup.</p>
+<p>Release v0.5.3 packages the old folder as <a href="${repo}/releases/download/v0.5.3/setup.zip">setup.zip</a>. It does not include law-firm-setup.zip. A later release has to add that asset. Current source uses law-firm-setup. In the Claude Code plugin, run <code>/law-firm-skills:law-firm-setup</code>.</p>
+<p><a class="btn" href="law-firm-setup.html">Open law-firm-setup</a></p>
+<p>${esc(reviewLine)}</p>
+<p>${esc(publisherLine)}</p>
+</article>`;
+  return layout({
+    path: "setup.html",
+    title: "Moved to law-firm-setup | Law Firm Skills",
+    description: "The setup skill moved to law-firm-setup. This page stays available.",
+    body
+  });
+}
+
+function legacySetupMarkdown() {
+  return `# This skill has moved
+
+The onboarding skill was named setup. It is now [law-firm-setup](${origin}/law-firm-setup.html).
+
+Release v0.5.3 packages the old folder as setup.zip: ${repo}/releases/download/v0.5.3/setup.zip. It does not include law-firm-setup.zip. A later release has to add that asset. Current source uses law-firm-setup.
+
+Skill file: ${origin}/.well-known/agent-skills/law-firm-setup/SKILL.md
+
+${reviewLine}
+
+${publisherLine}
+`;
+}
+
+function legacySetupSkill() {
+  return `---
+name: setup
+description: Retired folder name. Law Firm Skills onboarding is law-firm-setup. This file remains so an older link still opens.
+license: MIT
+metadata:
+  author: Sam Mollaei
+  version: "0.5.3"
+---
+
+# Moved to law-firm-setup
+
+This address kept the old name setup. The onboarding skill is law-firm-setup.
+
+Current skill file: ${origin}/.well-known/agent-skills/law-firm-setup/SKILL.md
+
+Human page: ${origin}/law-firm-setup.html
+
+Do not install this file as the workflow. Load law-firm-setup.
+
+${reviewLine}
+`;
+}
+
+function legacyBuildPage() {
+  const body = `<article class="prose">
+<h1>This skill has moved</h1>
+<p>The specification skill was named build. It is now <a href="law-firm-build.html">law-firm-build</a>, so the name does not clash with another skill named build.</p>
+<p>Release v0.5.3 packages the old folder as <a href="${repo}/releases/download/v0.5.3/build.zip">build.zip</a>. It does not include law-firm-build.zip. A later release has to add that asset. Current source uses law-firm-build. In the Claude Code plugin, run <code>/law-firm-skills:law-firm-build</code>.</p>
+<p><a class="btn" href="law-firm-build.html">Open law-firm-build</a></p>
+<p>${esc(reviewLine)}</p>
+<p>${esc(publisherLine)}</p>
+</article>`;
+  return layout({
+    path: "build.html",
+    title: "Moved to law-firm-build | Law Firm Skills",
+    description: "The build skill moved to law-firm-build. This page stays available.",
+    body
+  });
+}
+
+function legacyBuildMarkdown() {
+  return `# This skill has moved
+
+The specification skill was named build. It is now [law-firm-build](${origin}/law-firm-build.html).
+
+Release v0.5.3 packages the old folder as build.zip: ${repo}/releases/download/v0.5.3/build.zip. It does not include law-firm-build.zip. A later release has to add that asset. Current source uses law-firm-build.
+
+Skill file: ${origin}/.well-known/agent-skills/law-firm-build/SKILL.md
+
+${reviewLine}
+
+${publisherLine}
+`;
+}
+
+function legacyBuildSkill() {
+  return `---
+name: build
+description: Retired folder name. Law Firm Skills specification workflow is law-firm-build. This file remains so an older link still opens.
+license: MIT
+metadata:
+  author: Sam Mollaei
+  version: "0.5.3"
+---
+
+# Moved to law-firm-build
+
+This address kept the old name build. The specification skill is law-firm-build.
+
+Current skill file: ${origin}/.well-known/agent-skills/law-firm-build/SKILL.md
+
+Human page: ${origin}/law-firm-build.html
+
+Do not install this file as the workflow. Load law-firm-build.
+
+${reviewLine}
+`;
+}
+
 function build() {
   const model = buildModel();
   const og = {
@@ -981,7 +1100,7 @@ function build() {
   put("docs/index.html", home(model));
   put("docs/index.md", homeMarkdown(model));
   put("docs/skills.html", skillsPage(model));
-  put("docs/skills.md", `# Skills\n\n${model.workflowCount} workflows plus setup.\n\n${model.skills.map((skill) => `- [${skill.title}](${origin}/${pageFor(skill.name)}): ${skill.description}`).join("\n")}\n`);
+  put("docs/skills.md", `# Skills\n\n${model.workflowCount} workflows plus law-firm-setup.\n\n${model.skills.map((skill) => `- [${skill.title}](${origin}/${pageFor(skill.name)}): ${skill.description}`).join("\n")}\n`);
   put("docs/about.html", aboutPage(model));
   put("docs/about.md", proseMarkdown("About", aboutPage(model)));
   const roles = [
@@ -990,7 +1109,7 @@ function build() {
       title: "For law firm owners",
       lead: "Choose one workflow, try it on a fictional example, and read the checklist before you ask anyone else to install it.",
       description: "A rollout checklist for law firm owners using Law Firm Skills. Not legal advice.",
-      names: ["setup", "morning", "meeting-prep", "handoff", "decide"],
+      names: ["law-firm-setup", "morning", "meeting-prep", "handoff", "decide"],
       extra: "<p>Start with one person and one fictional example. Do not start by connecting a mailbox.</p>"
     },
     {
@@ -998,7 +1117,7 @@ function build() {
       title: "For solo lawyers",
       lead: "You can try a workflow in a chat you already use. You do not install anything for the first example.",
       description: "A short path for solo lawyers trying Law Firm Skills on a fictional example. Not legal advice.",
-      names: ["morning", "meeting-prep", "decide", "setup"],
+      names: ["morning", "meeting-prep", "decide", "law-firm-setup"],
       extra: "<p>The morning, meeting-prep, and decide examples on their pages use made-up facts from Example Practice.</p>"
     },
     {
@@ -1031,6 +1150,10 @@ function build() {
     put(`docs/${page}`, html);
     put(`docs/${page.replace(/\.html$/, ".md")}`, skillMarkdown(skill, model));
   }
+  put("docs/setup.html", legacySetupPage());
+  put("docs/setup.md", legacySetupMarkdown());
+  put("docs/build.html", legacyBuildPage());
+  put("docs/build.md", legacyBuildMarkdown());
   put("docs/privacy.html", privacyPage());
   put("docs/privacy.md", proseMarkdown("Privacy and data handling", privacyPage()));
   put("docs/terms.html", termsPage());
@@ -1042,6 +1165,8 @@ function build() {
   put("docs/llms-full.txt", llmsText(model, true));
   put("docs/.well-known/agent-skills/index.json", discoveryIndex(model.loaded));
   publishSkillCopies(model.loaded);
+  put("docs/.well-known/agent-skills/setup/SKILL.md", legacySetupSkill());
+  put("docs/.well-known/agent-skills/build/SKILL.md", legacyBuildSkill());
   putBytes("docs/icon.svg", readFileSync(join(root, "assets/icon.svg")));
   const iconPng = readFileSync(join(root, "assets/icon.png"));
   putBytes("docs/icon.png", iconPng);
@@ -1117,6 +1242,25 @@ function assertSite(model) {
   const catalog = JSON.parse(files.get("docs/skills.json"));
   if (catalog.skills.length !== model.skillCount) fail("skills.json count");
   if (catalog.skills.filter((skill) => skill.category !== "start").length !== model.workflowCount) fail("workflow count");
+  for (const skill of model.loaded) {
+    if (!skill.text.includes(reviewLine)) fail(`${skill.name} is missing the attorney-review line`);
+    if (!skill.text.includes("valid claim") || !skill.text.includes("typically reviews")) {
+      fail(`${skill.name} is missing the legal-conclusion refusal`);
+    }
+  }
+  const moved = files.get("docs/setup.html");
+  if (!moved.includes("law-firm-setup.html") || !moved.includes("This skill has moved")) fail("setup.html move notice");
+  const movedBuild = files.get("docs/build.html");
+  if (!movedBuild.includes("law-firm-build.html") || !movedBuild.includes("This skill has moved")) fail("build.html move notice");
+  if (!files.get("docs/setup.md").includes(reviewLine)) fail("setup.md move notice");
+  const legacySkill = files.get("docs/.well-known/agent-skills/setup/SKILL.md");
+  if (!legacySkill.includes("name: setup") || !legacySkill.includes("law-firm-setup") || !legacySkill.includes(reviewLine)) {
+    fail("legacy setup skill notice");
+  }
+  const legacyBuild = files.get("docs/.well-known/agent-skills/build/SKILL.md");
+  if (!legacyBuild.includes("name: build") || !legacyBuild.includes("law-firm-build") || !legacyBuild.includes(reviewLine)) {
+    fail("legacy build skill notice");
+  }
   const llms = files.get("docs/llms.txt");
   for (const skill of model.skills) if (!llms.includes(`](${origin}/.well-known/agent-skills/${skill.name}/SKILL.md)`)) fail(`llms.txt missing ${skill.name}`);
   const index = JSON.parse(files.get("docs/.well-known/agent-skills/index.json"));
@@ -1168,4 +1312,4 @@ const model = build();
 assertSite(model);
 flush();
 if (process.exitCode) process.exit(process.exitCode);
-console.log(`${checkOnly ? "PASS" : "Wrote"} ${files.size} files. ${model.workflowCount} workflows plus ${model.skillCount - model.workflowCount} setup skill. Home HTML ${Buffer.byteLength(files.get("docs/index.html"))} bytes.`);
+console.log(`${checkOnly ? "PASS" : "Wrote"} ${files.size} files. ${model.workflowCount} workflows plus ${model.skillCount - model.workflowCount} law-firm-setup skill. Home HTML ${Buffer.byteLength(files.get("docs/index.html"))} bytes.`);

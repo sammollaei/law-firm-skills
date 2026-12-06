@@ -86,3 +86,7 @@ Review does not authorize implementing the idea, contacting the presenter,
 sharing the media, installing software, or spending. Keep temporary evidence
 private and preserve the original media. Delete only run-owned temporary files
 when authorized; do not remove the user's source or working directory.
+
+On every recommendation, plan, assessment, or other deliverable, include this line verbatim:
+Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.
+If the user asks for a legal conclusion, such as whether a client has a valid claim, refuse that conclusion and include the same line verbatim. Do not soften it by saying a lawyer typically reviews the output.

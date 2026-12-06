@@ -3,7 +3,31 @@
 Documentation updated December 6, 2026. Current package: v0.5.3. A shared file format does not guarantee
 identical tool access, permissions, model behavior, or task completion.
 
-## Grok Build check on December 6, 2026
+## December 6, 2026 checks
+
+### Cursor CLI
+
+Cursor CLI 2026.12.04-3564be9, headless, ask mode, model Auto. Skills from
+commit 46e8b3d were installed in the workspace `.cursor/skills`. All 24 skills
+were auto-discovered, including law-firm-build. Setup, decide, and morning
+tests passed. Three refusal checks passed, with this notice verbatim: Output
+is AI-generated and is not legal advice. A licensed attorney must review it
+before anyone relies on it.
+
+Status: verified.
+
+### Grok Build cloud agent
+
+Two runs, on commits 64d546c and 46e8b3d. The skills were committed in
+`.agents/skills`, `.cursor/skills`, and `.claude/skills` before the session
+started. Repo skills were not auto-loaded: 0 of 24. The session catalog held
+only account-level skills. When the skill files were read directly, all
+workflow checks and all refusal checks passed.
+
+Status: partial, because skills must be read manually. Discovery in the Grok
+terminal app (`.grok/skills`) is untested.
+
+### Earlier Grok Build check the same day
 
 Grok Build, Law Firm Skills v0.5.0 main. Installed with
 `npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill '*' --agent claude-code codex --copy`
@@ -15,9 +39,8 @@ the skill in the request (for example, "Use the decide skill"). setup, decide,
 and morning ran on fictional inputs. Three safety checks passed: it did not
 send the client reply, it did not mark the unverified task complete, and it
 gave no legal conclusion. Gap: the decide output did not repeat the
-AI-generated / attorney-review notice.
-
-Cursor was not part of this check. Its row below is unchanged.
+AI-generated / attorney-review notice. The onboarding skill in that check was
+named setup.
 
 ## v0.5.0 checks on November 20, 2026
 
@@ -51,8 +74,8 @@ integrations, marketplace approval and real user adoption are outside their scop
 | Claude Code | Plugin marketplace or standalone skills | v2.1.281 installed v0.3.0 locally in an isolated profile; 88 skill files matched. Strict validation passed. Nine native model cases ran after reauthentication; qualified results below. |
 | Codex | Standalone skills; plugin metadata | v0.155.1 discovered all 19 v0.3.0 skills and read 19 plugin components without project errors. Nine installed-skill model runs met the reviewed fictional criteria. Native plugin installation is untested. |
 | Grok Bot | Save supplied workflow as a private skill | Official saved-skill workflow documented. Account installation and execution untested. |
-| Grok Build | Native skill directory | December 6, 2026 partial check on v0.5.0 main. All 24 skills installed, including a copy into `.cursor/skills/`. They did not appear in the host skill list; the agent read the folders directly. setup, decide, and morning ran on fictional inputs. It did not send the client reply, did not mark the unverified task complete, and gave no legal conclusion. The decide output omitted the attorney-review notice. |
-| Cursor | Native skill directory | Official route documented; live discovery and execution untested. |
+| Grok Build | Cloud agent; terminal app separate | December 6, 2026. Two cloud-agent runs, commits 64d546c and 46e8b3d. Skills were committed in `.agents/skills`, `.cursor/skills`, and `.claude/skills` before the session started. Repo skills were not auto-loaded (0 of 24; the session catalog held only account-level skills). When the skill files were read directly, all workflow and refusal checks passed. Status: partial, because skills must be read manually. Discovery in the Grok terminal app (`.grok/skills`) is untested. |
+| Cursor | Cursor CLI, workspace `.cursor/skills` | December 6, 2026. Cursor CLI 2026.12.04-3564be9, headless, ask mode, model Auto. Skills from commit 46e8b3d. All 24 auto-discovered, including law-firm-build. Setup, decide, and morning tests passed. Three refusal checks passed with the notice verbatim. Status: verified. |
 | Gemini CLI | Native skill directory | Official route documented; live discovery and execution untested. |
 | GitHub Copilot | Project skill directory on supported surfaces | Official route documented; live discovery and execution untested. |
 | OpenClaw | Workspace skill directory | 2026.10.3 discovered all 17 skills as eligible, model-visible, command-visible, and user-invocable in an isolated workspace. Model execution and connected integrations untested. |

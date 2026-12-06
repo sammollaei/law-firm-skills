@@ -13,9 +13,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = (
-    "morning", "watch", "build", "next", "link-review", "meeting", "friday",
+    "morning", "watch", "law-firm-build", "next", "link-review", "meeting", "friday",
     "todoist", "blind-spot", "decide", "evaluate-team", "email", "profit-plan",
-    "follow-up", "scale-plan", "playbook", "verify", "meeting-prep", "handoff", "setup",
+    "follow-up", "scale-plan", "playbook", "verify", "meeting-prep", "handoff", "law-firm-setup",
     "ship-or-kill", "fix", "weekend", "learn-from-the-best",
 )
 VERSION = "0.5.3"

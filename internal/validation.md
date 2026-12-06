@@ -40,7 +40,7 @@ local references. It packages only the explicit allowlist. Output contains:
 
 - One complete source ZIP with no Git history.
 - One plugin ZIP with plugin.json and README.md at its root, plus skills, assets, listing images, and notices. The root README keeps the publisher line and the attorney-review line.
-- Twenty-four single-skill ZIPs (23 workflows plus setup), preserving local resources.
+- Twenty-four single-skill ZIPs (23 workflows plus law-firm-setup), preserving local resources.
 - Twenty-four portable workflow prompts with Markdown references embedded.
 - A SHA-256 manifest for source files and generated artifacts.
 

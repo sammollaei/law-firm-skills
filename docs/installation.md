@@ -18,7 +18,7 @@ The shell CLI equivalents are `claude plugin marketplace add
 sammollaei/law-firm-skills` and `claude plugin install
 law-firm-skills@sam-mollaei --scope project`. The explicit project scope keeps
 installation tied to the selected project; in-app UI may offer other scopes.
-Restart, then run `/law-firm-skills:setup`. Use `/law-firm-skills:morning` for
+Restart, then run `/law-firm-skills:law-firm-setup`. Use `/law-firm-skills:morning` for
 the fictional morning test below. A standalone skill still uses `/morning`.
 
 To remove the project plugin, use `claude plugin uninstall
@@ -30,8 +30,8 @@ Source: [Anthropic plugin documentation](https://code.claude.com/docs/en/plugins
 ## ChatGPT and Codex plugin directory
 
 A skills-only plugin package is included in the release for the publisher
-submission flow. It contains `plugin.json` at the ZIP root and includes guided
-setup. **No public directory listing is live yet.** The website will link the
+submission flow. It contains `plugin.json` at the ZIP root and includes the
+law-firm-setup skill. **No public directory listing is live yet.** The website will link the
 actual listing after publisher verification, review, and host testing.
 
 Once a listing exists, ChatGPT users can install and select the plugin with
@@ -66,7 +66,7 @@ on October 15, 2026 and retested for v0.3.0. It is separate from these skill ins
 Open a terminal in a new or existing project directory, then choose a command:
 
 ```sh
-# Preview the 23 workflows plus setup without installing them.
+# Preview the 23 workflows plus law-firm-setup without installing them.
 npx --yes skills@1.7.2 add sammollaei/law-firm-skills --list
 
 # Install morning for Claude Code in this project.
@@ -174,6 +174,88 @@ saved skill cannot execute a script merely because it mentions its filename.
 Source: [Grok Bot skills and routines](https://docs.x.ai/grok-bot/skills-routines-and-automations).
 This collection creates no routines or scheduled jobs during installation.
 
+## Cursor and Grok Build
+
+Grok Build's docs say it discovers skills when it starts, from the directories
+below. This repository's `skills/NAME/` directory is the package layout. It is
+not one of those directories.
+
+Dated December 6, 2026 results are in [compatibility](compatibility.md).
+Cursor CLI 2026.12.04-3564be9 auto-discovered all 24 skills from commit
+46e8b3d in workspace `.cursor/skills`, including law-firm-build. Status:
+verified. Two Grok Build cloud-agent runs, commits 64d546c and 46e8b3d, had
+the skills committed in `.agents/skills`, `.cursor/skills`, and
+`.claude/skills` before the session started. Repo skills were not auto-loaded
+(0 of 24). Status: partial. Discovery in the Grok terminal app
+(`.grok/skills`) is untested.
+
+Each skill is a folder whose `SKILL.md` starts with YAML frontmatter. `name` is
+required, uses lowercase letters, numbers, and hyphens, and must match the
+folder name. `description` is required. The agent uses it to decide relevance.
+In a Cloud Agent, frontmatter that does not parse, or a missing description,
+shows a warning and makes automatic selection unlikely. `disable-model-invocation: true`
+keeps the skill out of automatic selection. `paths` surfaces it only when
+matching files are in use. The Agent Skills specification also limits `name` to
+64 characters and `description` to 1024. Every skill in this collection matches
+its folder, has a description inside that limit, and sets neither `paths` nor
+`disable-model-invocation`. Those files are not what kept the December 6 list empty.
+
+The onboarding skill is named `law-firm-setup`. A generic folder named `setup`
+clashes with other skills of that name, including a Notion skill in the host
+plugin catalog. Release v0.5.3 packages the old folder as `setup.zip`. It does
+not include `law-firm-setup.zip`. A later release has to add that asset.
+Current source uses `law-firm-setup`. The old site page stays at `setup.html`
+and says where it moved.
+
+The specification skill is named `law-firm-build`. An earlier Cursor CLI test
+on 2026.12.04, using commit 8c86dbe, listed the other 23 skills from
+`.cursor/skills/` and omitted `build` until a folder search. Its frontmatter,
+description length, and file size match skills that were listed. The generic
+name is the remaining difference. A later run on commit 46e8b3d
+auto-discovered law-firm-build; see [compatibility](compatibility.md). Release
+v0.5.3 still packages that folder as `build.zip`. It does
+not include `law-firm-build.zip`. A later release has to add that asset. The
+old site page stays at `build.html`.
+
+Agents Window, including a Grok Build cloud agent, reads project skills from
+`.agents/skills/NAME/` and `.cursor/skills/NAME/`. It also reads
+`.claude/skills/` and `.codex/skills/` for compatibility, and the same four
+folders under the home directory. Nested `.agents/skills/` or `.cursor/skills/`
+directories are discovered too, and a nested one is scoped to that directory.
+Cloud Agents do not copy `~/.agents/skills/` or unsynced local skills. Only
+skills synced from `~/.cursor/skills/` reach Cloud Agents you start. Turn that
+on under Settings, Agents, Sync Skills for Cloud Agents. Automation runs do
+not load those synced personal skills. Put the skill in the repository's
+`.cursor/skills/` folder when an automation needs it.
+
+The terminal UI reads `./.grok/skills/`, `~/.grok/skills/`, enabled plugin
+skills, and extra paths in `~/.grok/config.toml`. It also reads Claude Code
+skill directories and `~/.agents/skills/`. `.grok/skills/` is the terminal
+path. It is not the Agents Window path above.
+
+The pinned installer writes different folders for different agent names. These
+two commands were not part of the dated host tests:
+
+```sh
+# Cursor project copy. skills@1.7.2 writes .agents/skills/NAME/.
+npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill morning --agent cursor --copy
+
+# Grok Build terminal copy. skills@1.7.2 writes .grok/skills/NAME/.
+npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill morning --agent grok --copy
+```
+
+`--agent claude-code` writes `.claude/skills/`. `--agent codex` writes
+`.agents/skills/`. The Agents Window docs list those paths. The December 6
+Grok Build cloud-agent runs already had them committed, and the host list
+still omitted the repo skills. Adding `--global` for Cursor writes
+`~/.cursor/skills/`. The docs say that folder reaches a Cloud Agent only after
+sync.
+
+Sources: [Cursor skills](https://cursor.com/docs/skills),
+[Agent Skills specification](https://agentskills.io/specification),
+[Grok Build terminal skills](https://docs.x.ai/build/features/skills-plugins-marketplaces),
+and the [skills CLI 1.7.2 agent map](https://github.com/vercel-labs/skills/blob/v1.7.2/src/agents.ts).
+
 ## Other hosts with skill discovery
 
 Copy one complete folder, preserving its name and contents, into the documented
@@ -181,8 +263,9 @@ location. Check current host settings, refresh discovery, and test the example.
 
 | Host | Discovery location | Official guide |
 |---|---|---|
-| Grok Build | `.grok/skills/NAME/` or `~/.grok/skills/NAME/` | [Grok Build skills](https://docs.x.ai/build/features/skills-plugins-marketplaces) |
-| Cursor | `.cursor/skills/NAME/` in the project | [Cursor skills](https://cursor.com/docs/skills) |
+| Grok Build Agents Window | `.agents/skills/NAME/` or `.cursor/skills/NAME/`; also `.claude/skills/` and `.codex/skills/` | [Cursor skills](https://cursor.com/docs/skills) |
+| Grok Build terminal | `.grok/skills/NAME/` or `~/.grok/skills/NAME/` | [Grok Build skills](https://docs.x.ai/build/features/skills-plugins-marketplaces) |
+| Cursor | Same Agents Window paths as Grok Build | [Cursor skills](https://cursor.com/docs/skills) |
 | Gemini CLI | `.gemini/skills/NAME/` or `~/.gemini/skills/NAME/` | [Gemini CLI skills](https://geminicli.com/docs/cli/skills/) |
 | GitHub Copilot | `.github/skills/NAME/` in the project; host support varies by surface | [Copilot skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) |
 | OpenClaw | `skills/NAME/` within the configured workspace | [OpenClaw skills](https://docs.openclaw.ai/tools/skills) |

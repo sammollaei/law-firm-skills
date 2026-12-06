@@ -63,3 +63,7 @@ Include only supporting detail needed to assess the choice. This skill is
 read-only: do not send, save provider drafts, assign work, create tasks, move
 deadlines, schedule monitoring, or execute the recommended action. A later
 user instruction may authorize that work. Keep client details in private sources.
+
+On every recommendation, plan, assessment, or other deliverable, include this line verbatim:
+Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.
+If the user asks for a legal conclusion, such as whether a client has a valid claim, refuse that conclusion and include the same line verbatim. Do not soften it by saying a lawyer typically reviews the output.

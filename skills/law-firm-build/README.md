@@ -1,4 +1,4 @@
-# build: Specify, approve, build, verify
+# law-firm-build: Specify, approve, build, verify
 
 Read the [skill instructions](SKILL.md).
 
@@ -20,7 +20,7 @@ legal, personnel, or account-change authority.
 
 ## Fictional example
 
-> Use build. I want a simple internal tracker for document requests at a fictional firm. It should show owner, requested date, status, and proof of receipt. Investigate and give me a specification before making changes.
+> Use law-firm-build. I want a simple internal tracker for document requests at a fictional firm. It should show owner, requested date, status, and proof of receipt. Investigate and give me a specification before making changes.
 
 ## What a good result includes
 

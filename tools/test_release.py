@@ -35,7 +35,7 @@ class ReleaseTests(unittest.TestCase):
                 names = set(archive.namelist())
                 self.assertIn('plugin.json', names)
                 self.assertIn('README.md', names)
-                self.assertIn('skills/setup/SKILL.md', names)
+                self.assertIn('skills/law-firm-setup/SKILL.md', names)
                 self.assertIn('assets/listings/daily-plan.png', names)
                 readme = archive.read('README.md').decode('utf-8')
                 self.assertIn("Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.", readme)
@@ -71,11 +71,11 @@ class ReleaseTests(unittest.TestCase):
                 shutil.copyfile(ROOT / name, dest)
             (target / 'skills/verify/LICENSE').write_text(
                 (target / 'LICENSE').read_text(encoding='utf-8') + '\n', encoding='utf-8')
-            (target / 'skills/setup/LICENSE').write_text('MIT\n', encoding='utf-8')
+            (target / 'skills/law-firm-setup/LICENSE').write_text('MIT\n', encoding='utf-8')
             errors = check(target)
             self.assertEqual(errors, [
                 'license must end with a single newline (copy root LICENSE): skills/verify/LICENSE',
-                'license mismatch with root LICENSE (copy root LICENSE): skills/setup/LICENSE',
+                'license mismatch with root LICENSE (copy root LICENSE): skills/law-firm-setup/LICENSE',
             ])
 
     def test_output_inside_source_or_existing_directory_is_refused(self):

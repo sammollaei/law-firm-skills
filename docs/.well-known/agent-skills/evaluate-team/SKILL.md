@@ -85,3 +85,7 @@ Do not silently rerun measurements between approval and publication. Changes
 to people, period, data, or conclusions require a corrected review. Preserve
 earlier reports and identify which revision a correction supersedes. Reconcile
 an uncertain save before retrying so one approved report is not published twice.
+
+On every recommendation, plan, assessment, or other deliverable, include this line verbatim:
+Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.
+If the user asks for a legal conclusion, such as whether a client has a valid claim, refuse that conclusion and include the same line verbatim. Do not soften it by saying a lawyer typically reviews the output.

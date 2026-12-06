@@ -50,7 +50,7 @@
           "./assets/listings/skill-catalog.png"
         ]
       },
-      "onboardingSkill": "./skills/setup/SKILL.md",
+      "onboardingSkill": "./skills/law-firm-setup/SKILL.md",
       "publication": {
         "release_notes": "Publishes the site at lawfirmskills.com and updates directory URLs, disclosures, the packaged README, and the Grok Build note."
       }
