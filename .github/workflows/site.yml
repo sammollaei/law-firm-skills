@@ -1,0 +1,19 @@
+name: Site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  generated-site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Fail if the generated site is stale
+        run: node tools/build-site.mjs --check
+      - name: Release allowlist
+        run: python3 tools/test_release.py

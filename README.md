@@ -11,6 +11,10 @@ Created and adapted by [Sam Mollaei](https://github.com/sammollaei).
 Free to use, modify, and share commercially under the [MIT License](LICENSE),
 with [upstream attribution](THIRD_PARTY_NOTICES.md) preserved.
 
+Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.
+
+Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.
+
 ## Start here
 
 Visit the [quick-start website](https://lawfirmskills.com/) for
@@ -150,7 +154,7 @@ including its license and any references. This makes it possible to use one
 skill without installing the other 22.
 
 Latest release: **v0.5.0**, with 23 workflows plus setup. See the
-[release notes](docs/releases.md) and [Claude directory submission guide](docs/claude-submission.md).
+[release notes](docs/releases.md) and [Claude directory submission guide](internal/claude-submission.md).
 
-For maintainers: [validation and packaging](docs/validation.md),
+For maintainers: [validation and packaging](internal/validation.md),
 [contributing](CONTRIBUTING.md), and [license notices](THIRD_PARTY_NOTICES.md).

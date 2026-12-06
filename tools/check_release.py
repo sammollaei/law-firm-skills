@@ -21,15 +21,18 @@ SKILLS = (
 VERSION = "0.5.0"
 ROOT_FILES = {"README.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "CONTRIBUTING.md", ".gitignore",
               "plugin.json", "skills.sh.json", ".claude-plugin/plugin.json",
-              ".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json", "assets/icon.svg", "assets/icon.png"}
-DOCS = {"installation.md", "configuration.md", "compatibility.md", "validation.md",
-        "index.html", "styles.css", "privacy.html", "terms.html", "support.html", ".nojekyll",
-        "launch-kit.md", "releases.md", "claude-submission.md",
-        "morning.html", "meeting.html", "handoff.html", "robots.txt", "sitemap.xml", "CNAME",
+              ".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json", "assets/icon.svg", "assets/icon.png",
+              ".github/workflows/site.yml"}
+DOCS = {"installation.md", "configuration.md", "compatibility.md", "releases.md",
+        "styles.css", "site.js", ".nojekyll", "robots.txt", "CNAME",
+        "launch-kit.md", "validation.md", "claude-submission.md",
+        "_data/catalog.json",
         "preview-home.png", "preview-morning.png", "preview-meeting.png", "preview-handoff.png"}
+INTERNAL = {"launch-kit.md", "validation.md", "claude-submission.md"}
+MANIFEST = "docs/_data/generated-manifest.txt"
 PREVIEWS = {f"docs/{name}" for name in (
     "preview-home.png", "preview-morning.png", "preview-meeting.png", "preview-handoff.png")}
-TOOLS = {"check_release.py", "build_release.py", "test_release.py"}
+TOOLS = {"check_release.py", "build_release.py", "test_release.py", "build-site.mjs"}
 EVAL_CASES = tuple(f"{skill}-{kind}-{letter}" for skill in
                    ("morning", "meeting", "follow-up", "playbook", "decide")
                    for kind in ("direct", "indirect", "negative") for letter in ("a", "b")) + ("setup-first-run",
@@ -52,7 +55,13 @@ EXTRAS = {
 def expected_files():
     result = set(ROOT_FILES)
     result.update("docs/" + name for name in DOCS)
+    result.update("internal/" + name for name in INTERNAL)
     result.update("tools/" + name for name in TOOLS)
+    manifest = ROOT / MANIFEST
+    if manifest.is_file():
+        for line in manifest.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                result.add(line.strip())
     for name in EVAL_CASES:
         result.update(f"evals/{name}/{leaf}" for leaf in ("prompt.md", "graders/criteria.md"))
     for name in SKILLS:
