@@ -2,7 +2,7 @@
 
 Compare the most worthwhile next actions across a lawyer's or law firm owner's active priorities, recommend one, or explain when to wait or stop. Use for prioritization across projects rather than execution of a chosen task.
 
-Maintained by Sam Mollaei. Version 0.5.0. Package notes dated November 20, 2026.
+Maintained by Sam Mollaei. Version 0.5.3. Package notes dated November 20, 2026.
 
 Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.
 
@@ -54,4 +54,4 @@ https://lawfirmskills.com/privacy.html
 
 ## License
 
-https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/next/LICENSE
+https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/next/LICENSE

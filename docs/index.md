@@ -1,6 +1,6 @@
 # Free AI skills to run, manage and grow your law firm
 
-Law Firm Skills are open-source workflows for lawyers and law firm owners. 23 workflows plus setup. Release v0.5.0. Site updated December 6, 2026.
+Law Firm Skills are open-source workflows for lawyers and law firm owners. 23 workflows plus setup. Release v0.5.3. Site updated December 6, 2026.
 
 Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.
 

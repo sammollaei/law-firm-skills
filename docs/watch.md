@@ -2,7 +2,7 @@
 
 Review a video using its transcript and visual evidence, extract useful ideas, and assess their relevance to a law firm's work. Use for training videos, software demos, webinars, or a question about a specific recording.
 
-Maintained by Sam Mollaei. Version 0.5.0. Package notes dated November 20, 2026.
+Maintained by Sam Mollaei. Version 0.5.3. Package notes dated November 20, 2026.
 
 Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.
 
@@ -54,4 +54,4 @@ https://lawfirmskills.com/privacy.html
 
 ## License
 
-https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/watch/LICENSE
+https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/watch/LICENSE

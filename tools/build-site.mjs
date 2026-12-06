@@ -179,7 +179,7 @@ function footer() {
 <a href="terms.html">Terms</a>
 <a href="support.html">Support</a>
 <a href="compatibility.md">Compatibility</a>
-<a href="${repo}/blob/v0.5.0/THIRD_PARTY_NOTICES.md">Third-party notices</a>
+<a href="${repo}/blob/v0.5.3/THIRD_PARTY_NOTICES.md">Third-party notices</a>
 </div>
 </div>
 <p class="colophon">${esc(colophon)}</p>
@@ -262,12 +262,12 @@ function person() {
 }
 
 function licenseLinks(name) {
-  const links = [`<a href="${repo}/blob/v0.5.0/skills/${name}/LICENSE">MIT license for ${esc(name)}</a>`];
+  const links = [`<a href="${repo}/blob/v0.5.3/skills/${name}/LICENSE">MIT license for ${esc(name)}</a>`];
   if (name === "watch") {
-    links.push(`<a href="${repo}/blob/v0.5.0/skills/watch/UPSTREAM_LICENSE">Upstream MIT license (Bradley Bonanno)</a>`);
-    links.push(`<a href="${repo}/blob/v0.5.0/skills/watch/THIRD_PARTY_NOTICES.md">Watch third-party notice</a>`);
+    links.push(`<a href="${repo}/blob/v0.5.3/skills/watch/UPSTREAM_LICENSE">Upstream MIT license (Bradley Bonanno)</a>`);
+    links.push(`<a href="${repo}/blob/v0.5.3/skills/watch/THIRD_PARTY_NOTICES.md">Watch third-party notice</a>`);
   }
-  links.push(`<a href="${repo}/blob/v0.5.0/THIRD_PARTY_NOTICES.md">Collection third-party notices</a>`);
+  links.push(`<a href="${repo}/blob/v0.5.3/THIRD_PARTY_NOTICES.md">Collection third-party notices</a>`);
   return links;
 }
 

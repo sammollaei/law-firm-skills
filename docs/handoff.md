@@ -2,7 +2,7 @@
 
 Prepare a brief so another session or authorized colleague can resume a law firm workflow with the decisions, evidence, open questions and next action.
 
-Maintained by Sam Mollaei. Version 0.5.0. Package notes dated November 20, 2026.
+Maintained by Sam Mollaei. Version 0.5.3. Package notes dated November 20, 2026.
 
 Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.
 
@@ -56,4 +56,4 @@ https://lawfirmskills.com/privacy.html
 
 ## License
 
-https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/handoff/LICENSE
+https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/handoff/LICENSE

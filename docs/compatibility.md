@@ -1,6 +1,6 @@
 # Compatibility and evidence
 
-Documentation updated December 6, 2026. Current package: v0.5.0. A shared file format does not guarantee
+Documentation updated December 6, 2026. Current package: v0.5.3. A shared file format does not guarantee
 identical tool access, permissions, model behavior, or task completion.
 
 ## Grok Build check on December 6, 2026
