@@ -11,7 +11,7 @@ platform requirement. Preserve the short skill names and standalone folders.
   sending, spending, new integrations, or recurring jobs.
 - Explain a behavioral change with an example and expected outcome. Add tests
   for real arithmetic, data-integrity, or packaging risks rather than wording.
-- Validate with the commands in [validation](docs/validation.md). Do not claim
+- Validate with the commands in [validation](internal/validation.md). Do not claim
   a platform was tested unless an actual run and observed result support it.
 
 Submit a focused change with the problem, resulting behavior, and checks run.

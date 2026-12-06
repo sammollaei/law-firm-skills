@@ -1,0 +1,59 @@
+# Law Firm Skills
+
+> Free, open-source AI skills for lawyers and law firm owners. 23 workflows plus a setup skill. Release v0.5.0.
+
+Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.
+
+Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.
+
+Not legal advice. Verify AI output before it touches a client file.
+
+Homepage: https://lawfirmskills.com/
+Publisher: Sam Mollaei (https://lawfirmskills.com/about.html)
+License: MIT
+Install: npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill '*' --agent claude-code codex --copy
+The skills CLI reports anonymous install telemetry unless you set DISABLE_TELEMETRY=1 or DO_NOT_TRACK=1. A ZIP download does not run that installer.
+
+The file .well-known/agent-skills/index.json supports the draft Agent Skills discovery format, version 0.2.0. This site does not claim that a particular assistant uses it.
+
+## Pages
+
+- [Home](https://lawfirmskills.com/): free AI skills to run, manage and grow a law firm
+- [Skills](https://lawfirmskills.com/skills.html): the catalog
+- [Firm owners](https://lawfirmskills.com/for-firm-owners.html)
+- [Solo lawyers](https://lawfirmskills.com/for-solo-lawyers.html)
+- [Staff](https://lawfirmskills.com/for-staff.html)
+- [About](https://lawfirmskills.com/about.html)
+- [Install](https://lawfirmskills.com/installation.md)
+- [Compatibility](https://lawfirmskills.com/compatibility.md)
+- [Privacy](https://lawfirmskills.com/privacy.html)
+- [Terms](https://lawfirmskills.com/terms.html)
+- [Support](https://lawfirmskills.com/support.html)
+
+## Skills
+
+- [setup](https://lawfirmskills.com/setup.html): Help a lawyer, law firm owner, or practice manager get started with Law Firm Skills. Choose a first workflow, show a fictional result, and explain supplied-data and already-connected-tool modes. Use when installing this collection or asking how to start; not for unrelated software setup. [markdown](https://lawfirmskills.com/setup.md) [skill](https://lawfirmskills.com/.well-known/agent-skills/setup/SKILL.md)
+- [morning](https://lawfirmskills.com/morning.html): Review a law firm owner's inbox, messages, calendar, tasks, and operating metrics; complete already-authorized work, verify results, and brief the owner on decisions and gaps. Use for a morning catch-up or daily operating review. [markdown](https://lawfirmskills.com/morning.md) [skill](https://lawfirmskills.com/.well-known/agent-skills/morning/SKILL.md)
+- [email](https://lawfirmskills.com/email.html): Read an email thread, complete the work the user has authorized behind it, verify the result, and prepare an in-thread response. Use for handling law firm email; sends require applicable recipient and content authorization. [markdown](https://lawfirmskills.com/email.md) [skill](https://lawfirmskills.com/.well-known/agent-skills/email/SKILL.md)
+- [todoist](https://lawfirmskills.com/todoist.html): Work a selected Todoist task or the user's due and overdue tasks, verify authorized outcomes before completion, and propose or perform permitted rescheduling. Use for task execution; status and audit requests remain read-only. [markdown](https://lawfirmskills.com/todoist.md) [skill](https://lawfirmskills.com/.well-known/agent-skills/todoist/SKILL.md)
+- [meeting-prep](https://lawfirmskills.com/meeting.html): Prepare a short law firm meeting brief from the agenda, prior decisions, current commitments, and verified numbers. Identify up to three decisions to obtain without sending messages or changing business systems. [markdown](https://lawfirmskills.com/meeting.md) [skill](https://lawfirmskills.com/.well-known/agent-skills/meeting-prep/SKILL.md)
+- [meeting](https://lawfirmskills.com/meeting-review.html): Turn a law firm meeting recording or transcript into verified decisions, clear owners, and proposed actions, then complete only the work the user approves. Use for meeting reviews and action-item execution. [markdown](https://lawfirmskills.com/meeting-review.md) [skill](https://lawfirmskills.com/.well-known/agent-skills/meeting/SKILL.md)
+- [follow-up](https://lawfirmskills.com/follow-up.html): Reconcile law firm team commitments against current replies and delivered results, identify blockers, and draft specific follow-ups for approval. Use to check agreed work without automatically sending reminders or closing tasks. [markdown](https://lawfirmskills.com/follow-up.md) [skill](https://lawfirmskills.com/.well-known/agent-skills/follow-up/SKILL.md)
+- [handoff](https://lawfirmskills.com/handoff.html): Prepare a brief so another session or authorized colleague can resume a law firm workflow with the decisions, evidence, open questions and next action. [markdown](https://lawfirmskills.com/handoff.md) [skill](https://lawfirmskills.com/.well-known/agent-skills/handoff/SKILL.md)
+- [playbook](https://lawfirmskills.com/playbook.html): Turn an established law firm process, approved example, or resolved operational problem into clear instructions with owners, exceptions, and completion evidence. Use for SOPs and handoffs; documenting a procedure does not authorize running it. [markdown](https://lawfirmskills.com/playbook.md) [skill](https://lawfirmskills.com/.well-known/agent-skills/playbook/SKILL.md)
+- [evaluate-team](https://lawfirmskills.com/evaluate-team.html): Assess law firm team members against verified role expectations and comparable outcomes, disclose missing evidence, and prepare a reviewable performance report. Use for intake, paralegal, attorney, support, or operations role reviews. [markdown](https://lawfirmskills.com/evaluate-team.md) [skill](https://lawfirmskills.com/.well-known/agent-skills/evaluate-team/SKILL.md)
+- [fix](https://lawfirmskills.com/fix.html): Audit a defined project or internal process, verify defects, repair authorized reversible issues and rank the rest for a decision. [markdown](https://lawfirmskills.com/fix.md) [skill](https://lawfirmskills.com/.well-known/agent-skills/fix/SKILL.md)
+- [verify](https://lawfirmskills.com/verify.html): Check completed work against explicit claims and primary evidence, then seek a fresh independent Claude or Codex review of an approved evidence packet. Report passed, blocked, unverified, or unavailable without treating a success response as outcome proof. [markdown](https://lawfirmskills.com/verify.md) [skill](https://lawfirmskills.com/.well-known/agent-skills/verify/SKILL.md)
+- [build](https://lawfirmskills.com/build.html): Turn a law firm's idea for a tool, workflow, document, or automation into a concrete specification, then implement and verify it after approval. Use when a request needs more than a simple edit or when the user wants to be interviewed first. [markdown](https://lawfirmskills.com/build.md) [skill](https://lawfirmskills.com/.well-known/agent-skills/build/SKILL.md)
+- [decide](https://lawfirmskills.com/decide.html): Compare options for a lawyer or law firm owner, test pivotal assumptions, recommend a choice, and state what would change it. Use for decisions, tradeoffs, pros and cons, or a requested quick judgment. [markdown](https://lawfirmskills.com/decide.md) [skill](https://lawfirmskills.com/.well-known/agent-skills/decide/SKILL.md)
+- [next](https://lawfirmskills.com/next.html): Compare the most worthwhile next actions across a lawyer's or law firm owner's active priorities, recommend one, or explain when to wait or stop. Use for prioritization across projects rather than execution of a chosen task. [markdown](https://lawfirmskills.com/next.md) [skill](https://lawfirmskills.com/.well-known/agent-skills/next/SKILL.md)
+- [blind-spot](https://lawfirmskills.com/blind-spot.html): Find overlooked assumptions and binding bottlenecks preventing a law firm from reaching a goal. Use for goal-level diagnosis, testing a growth premise, or deciding which constraint to tackle before building or hiring. [markdown](https://lawfirmskills.com/blind-spot.md) [skill](https://lawfirmskills.com/.well-known/agent-skills/blind-spot/SKILL.md)
+- [scale-plan](https://lawfirmskills.com/scale-plan.html): Work backward from a law firm's growth target to model required demand, delivery capacity, cash timing, quality constraints, and owner workload. Use for growth planning across hourly, flat-fee, contingency, subscription, referral, or mixed practices. [markdown](https://lawfirmskills.com/scale-plan.md) [skill](https://lawfirmskills.com/.well-known/agent-skills/scale-plan/SKILL.md)
+- [profit-plan](https://lawfirmskills.com/profit-plan.html): Reconcile a law firm's accounting profit, collected fees, acquisition costs, and matter-cohort economics to propose evidence-based improvements. Use for practice profitability reviews and profit targets; analysis does not authorize financial actions. [markdown](https://lawfirmskills.com/profit-plan.md) [skill](https://lawfirmskills.com/.well-known/agent-skills/profit-plan/SKILL.md)
+- [ship-or-kill](https://lawfirmskills.com/ship-or-kill.html): Choose which projects to continue, pause or stop using a 90-day review of measured outcomes and current recommendations. [markdown](https://lawfirmskills.com/ship-or-kill.md) [skill](https://lawfirmskills.com/.well-known/agent-skills/ship-or-kill/SKILL.md)
+- [weekend](https://lawfirmskills.com/weekend.html): Choose one operational bottleneck for a focused weekend review, check the evidence and prepare a Monday decision brief. [markdown](https://lawfirmskills.com/weekend.md) [skill](https://lawfirmskills.com/.well-known/agent-skills/weekend/SKILL.md)
+- [learn-from-the-best](https://lawfirmskills.com/learn-from-the-best.html): Study documented examples of one practice, compare them with the current workflow and propose up to three measurable improvements. [markdown](https://lawfirmskills.com/learn-from-the-best.md) [skill](https://lawfirmskills.com/.well-known/agent-skills/learn-from-the-best/SKILL.md)
+- [watch](https://lawfirmskills.com/watch.html): Review a video using its transcript and visual evidence, extract useful ideas, and assess their relevance to a law firm's work. Use for training videos, software demos, webinars, or a question about a specific recording. [markdown](https://lawfirmskills.com/watch.md) [skill](https://lawfirmskills.com/.well-known/agent-skills/watch/SKILL.md)
+- [link-review](https://lawfirmskills.com/link-review.html): Evaluate articles, posts, repositories, tools, and other links against a law firm's goals and existing workflows. Recommend applying, scheduling, saving, skipping, or treating the source as unverified; use when the user asks whether a resource is worth their time. [markdown](https://lawfirmskills.com/link-review.md) [skill](https://lawfirmskills.com/.well-known/agent-skills/link-review/SKILL.md)
+- [friday](https://lawfirmskills.com/friday.html): Review a lawyer's or law firm owner's saved links for a selected week, evaluate their practical value, and deliver a weekly reading and ideas report. Use for a Friday saved-links review; recommendations do not execute themselves. [markdown](https://lawfirmskills.com/friday.md) [skill](https://lawfirmskills.com/.well-known/agent-skills/friday/SKILL.md)
+

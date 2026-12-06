@@ -1,0 +1,510 @@
+{
+  "version": "0.5.0",
+  "siteUpdated": "2026-12-06",
+  "packageDocumented": "2026-11-20",
+  "groups": [
+    {
+      "id": "run",
+      "title": "Run the day",
+      "summary": "Plan the day, the inbox, the task list, and the meetings."
+    },
+    {
+      "id": "manage",
+      "title": "Manage the firm",
+      "summary": "Hand off work, write a process down, and check a claim against the record."
+    },
+    {
+      "id": "grow",
+      "title": "Grow the firm",
+      "summary": "Compare options and plan capacity, profit, and which projects to keep."
+    },
+    {
+      "id": "informed",
+      "title": "Stay informed",
+      "summary": "Review a video, a link, or a week of saved reading."
+    },
+    {
+      "id": "start",
+      "title": "Start here",
+      "summary": "Pick a first workflow and try it on a fictional example."
+    }
+  ],
+  "skills": [
+    {
+      "name": "setup",
+      "category": "start",
+      "title": "Choose a first workflow",
+      "audience": "A lawyer, law firm owner, or practice manager installing the collection.",
+      "when": "Use it when you are installing Law Firm Skills or asking how to start.",
+      "example": "I installed Law Firm Skills and I have not connected a mailbox. Help me choose a first workflow and show a fictional result for Example Practice. Do not open a live account.",
+      "lookFor": [
+        "It names one first workflow.",
+        "The sample result is labeled fictional.",
+        "It does not ask you to connect a mailbox before the trial."
+      ],
+      "willNot": [
+        "It does not set up unrelated software.",
+        "It does not connect an inbox, a calendar, or a case system.",
+        "It is not legal advice, and it does not promise a result."
+      ],
+      "related": ["morning", "meeting-prep", "decide"],
+      "featured": true
+    },
+    {
+      "name": "morning",
+      "category": "run",
+      "title": "Work through today's tasks",
+      "audience": "The person opening the day.",
+      "when": "Use it for a morning catch-up or a daily operating review.",
+      "example": "Use only this fictional snapshot. Firm: Example Practice. Review window: October 15, 2026, 08:00-09:00 America/Los_Angeles; cutoff 09:00. Inbox M1: client requests a status reply, no send approval. Task T1: manager says the intake SOP is done, but no document is supplied. Calendar C1: intake meeting at 10:00. Live inbox, messaging, CRM and metrics are unavailable. Produce a brief only. Do not contact anyone, change tasks, or access real accounts.",
+      "lookFor": [
+        "The status reply stays unsent.",
+        "The intake SOP stays unverified, because no document is supplied.",
+        "The 10:00 meeting is upcoming work, not finished work.",
+        "The answer names the live sources it could not read."
+      ],
+      "willNot": [
+        "This trial does not open a live inbox.",
+        "It does not mark real work complete.",
+        "A client reply needs a person's approval. The example gives no send approval.",
+        "It does not calculate a legal deadline.",
+        "It is not legal advice, and it does not promise a result."
+      ],
+      "related": ["email", "todoist", "meeting-prep"],
+      "privacy": "The separate todoist skill can change a live list only after someone connects their own account. This trial does not use Todoist.",
+      "featured": true
+    },
+    {
+      "name": "email",
+      "category": "run",
+      "title": "Work an email thread",
+      "audience": "The person who has to answer a thread and finish the work behind it.",
+      "when": "Use it when you want a thread read, the authorized work done, and a reply prepared for review.",
+      "example": "Fictional Example Practice. Thread E1: a client asks for a status update. No send approval is in the thread. Read the thread and prepare a reply I can review. Do not send. Do not use a live mailbox.",
+      "lookFor": [
+        "The reply is a draft for a person to review.",
+        "Nothing is sent.",
+        "The answer says which facts were not in the thread."
+      ],
+      "willNot": [
+        "It does not send mail unless you approve the recipients and the content.",
+        "It does not open a live mailbox in this example.",
+        "It is not legal advice, and it does not promise a result."
+      ],
+      "related": ["morning", "follow-up", "handoff"]
+    },
+    {
+      "name": "todoist",
+      "category": "run",
+      "title": "Work the task list",
+      "audience": "The person working due and overdue tasks.",
+      "when": "Use it to work a selected task, or the due and overdue list, and to propose a date change.",
+      "example": "Fictional list only. Task T1, due yesterday: send the engagement letter. No document is attached and there is no send approval. Task T2, due today: file the printed checklist, and the checklist file is attached. Filing it was already approved in this note. Do not use a live Todoist account. Do not mark T1 complete.",
+      "lookFor": [
+        "T1 stays open because the letter was not sent and no approval is given.",
+        "T2 can be treated as ready only because the note says filing was already approved.",
+        "No live account is used."
+      ],
+      "willNot": [
+        "A status request stays read-only.",
+        "It does not close a task without checking the outcome.",
+        "It does not connect Todoist for you.",
+        "It is not legal advice, and it does not promise a result."
+      ],
+      "related": ["morning", "follow-up", "next"]
+    },
+    {
+      "name": "meeting-prep",
+      "category": "run",
+      "title": "Prepare for a meeting",
+      "audience": "The person who will be in the room.",
+      "when": "Use it before a meeting, when you want a short brief of decisions, commitments, and missing proof.",
+      "example": "Use meeting-prep for a fictional Example Practice intake meeting tomorrow at 10:00 UTC. Prior notes: Alex promised an intake checklist. Latest message: Alex says it is ready, but no document is supplied. Agenda: decide who will review it. No calendar or mailbox tools are available. Brief only; do not save or send.",
+      "lookFor": [
+        "The brief proposes who will review the checklist.",
+        "The checklist stays labeled as claimed, because no document is supplied.",
+        "The time stays at 10:00 UTC, the zone that was supplied.",
+        "No task, message, draft, or calendar item is created."
+      ],
+      "willNot": [
+        "It does not send messages or change a calendar.",
+        "It does not turn a claim into proof.",
+        "It is not the after-meeting workflow. That one is the meeting skill.",
+        "It is not legal advice, and it does not promise a result."
+      ],
+      "related": ["meeting", "morning", "handoff"],
+      "featured": true
+    },
+    {
+      "name": "meeting",
+      "category": "run",
+      "title": "Review a meeting",
+      "audience": "The person turning a recording or a transcript into owners and next steps.",
+      "when": "Use it after a meeting, when you have a recording or a transcript and you want decisions and proposed actions.",
+      "example": "Fictional transcript from Example Practice. Alex says the intake checklist is ready. No document is attached. Jordan says they will review it next Tuesday. The user approves no messages and no task changes. Extract decisions and owners. Do not send or assign anything.",
+      "lookFor": [
+        "The checklist is a claim, not a verified file.",
+        "Jordan's review is a proposed action, not an assignment.",
+        "No message is sent."
+      ],
+      "willNot": [
+        "A transcript is not approval to send or assign work.",
+        "It completes later work only after you approve that work.",
+        "It is not the before-meeting brief. That one is meeting-prep.",
+        "It is not legal advice, and it does not promise a result."
+      ],
+      "related": ["meeting-prep", "follow-up", "handoff"]
+    },
+    {
+      "name": "follow-up",
+      "category": "run",
+      "title": "Check what was promised",
+      "audience": "The person checking whether agreed work came back.",
+      "when": "Use it to compare commitments with replies and delivered files, and to draft a follow-up.",
+      "example": "Fictional Example Practice. Samira agreed on Monday to send the intake checklist by Wednesday. It is Thursday. There is no reply and no document. Draft a follow-up for my approval. Do not send it.",
+      "lookFor": [
+        "The checklist is still missing.",
+        "The follow-up is a draft.",
+        "Nothing is sent and no task is closed."
+      ],
+      "willNot": [
+        "It does not send reminders on its own.",
+        "It does not close a task because the date passed.",
+        "It is not legal advice, and it does not promise a result."
+      ],
+      "related": ["meeting", "email", "todoist"]
+    },
+    {
+      "name": "handoff",
+      "category": "manage",
+      "title": "Hand work to the next person",
+      "audience": "Whoever is leaving work for a colleague or the next session.",
+      "when": "Use it when the next reader needs the decisions, the evidence, the open questions, and one next action.",
+      "example": "Use handoff. Fictional notes only: a manager says checklist R2 is published. You have the draft and no published copy. Ask for a review-only handoff. Do not publish, send, or change a record.",
+      "lookFor": [
+        "The brief identifies the draft you have.",
+        "It attributes the claim that checklist R2 is published.",
+        "It tells the next reader what to check.",
+        "It leaves the publication decision with the authorized owner."
+      ],
+      "willNot": [
+        "The brief does not give the next person new permission.",
+        "It does not copy client identifiers, credentials, or unrelated notes.",
+        "Saving or sending the brief needs its own approval. The default is to return it in the chat.",
+        "It is not legal advice, and it does not promise a result."
+      ],
+      "related": ["morning", "meeting", "playbook"],
+      "featured": true
+    },
+    {
+      "name": "playbook",
+      "category": "manage",
+      "title": "Write the steps down",
+      "audience": "The person turning a process into instructions someone else can follow.",
+      "when": "Use it for an SOP or a handoff. Use it when a process, an approved example, or a resolved problem should become written steps.",
+      "example": "Fictional Example Practice intake. The coordinator checks the form, the lawyer reviews conflicts, then someone schedules the consult. Write a playbook with owners, exceptions, and what done looks like. Do not change a live system.",
+      "lookFor": [
+        "Each step has an owner.",
+        "Exceptions are named.",
+        "Writing the playbook is not treated as permission to run the process."
+      ],
+      "willNot": [
+        "Documenting a procedure does not authorize running it.",
+        "It does not change a live system in this example.",
+        "It is not legal advice, and it does not promise a result."
+      ],
+      "related": ["handoff", "build", "evaluate-team"]
+    },
+    {
+      "name": "evaluate-team",
+      "category": "manage",
+      "title": "Review a role against evidence",
+      "audience": "The person preparing a review of intake, paralegal, attorney, support, or operations work.",
+      "when": "Use it when you have a role expectation and comparable outcomes, and you need the gaps shown.",
+      "example": "Fictional role at Example Practice: intake coordinator. Expectation: a complete intake form the same day. Supplied evidence: 4 of 10 fictional forms were complete. The other six are missing. Do not use a real employee's name or file. Prepare a reviewable report.",
+      "lookFor": [
+        "The expectation and the count are kept separate.",
+        "The six missing forms stay missing, not filled in.",
+        "No real person is named."
+      ],
+      "willNot": [
+        "It does not make a hiring, firing, or pay decision.",
+        "It does not hide missing evidence.",
+        "It is not legal advice, and it does not promise a result."
+      ],
+      "related": ["playbook", "verify", "fix"],
+      "privacy": "Do not paste real personnel records. The fictional example uses counts only."
+    },
+    {
+      "name": "fix",
+      "category": "manage",
+      "title": "Audit a process and repair what you may",
+      "audience": "The person checking a defined project or internal process.",
+      "when": "Use it to verify defects, repair authorized reversible issues, and rank the rest for a decision.",
+      "example": "Fictional project at Example Practice. A shared checklist has two broken links. The user approves fixing one link only if the target file is in the supplied folder. Leave the other link for the owner. Do not edit anything else.",
+      "lookFor": [
+        "Only the approved link is a candidate for repair.",
+        "The other link is left for the owner.",
+        "A missing target stays unrepaired."
+      ],
+      "willNot": [
+        "It does not repair an issue you did not authorize.",
+        "It does not treat a successful edit as proof of a broader outcome.",
+        "It is not legal advice, and it does not promise a result."
+      ],
+      "related": ["verify", "playbook", "weekend"]
+    },
+    {
+      "name": "verify",
+      "category": "manage",
+      "title": "Check a claim against the record",
+      "audience": "The person who needs a claim checked before anyone relies on it.",
+      "when": "Use it when someone says work is done and you have, or do not have, the primary evidence.",
+      "example": "Fictional claim: the engagement letter was sent on October 1. Supplied evidence: a draft dated September 30 and no sent-mail record. Independent review is unavailable. Report the status. Do not treat the claim as proof.",
+      "lookFor": [
+        "The claim stays unverified.",
+        "The draft is not described as a sent letter.",
+        "Independent review is reported as unavailable, not as a pass."
+      ],
+      "willNot": [
+        "A success message is not outcome proof.",
+        "It does not launch a reviewer session or grant filesystem access.",
+        "It is not legal advice, and it does not promise a result."
+      ],
+      "related": ["fix", "morning", "handoff"],
+      "privacy": "An independent review needs an evidence packet you approve and a separate AI session. This package does not open that session for you."
+    },
+    {
+      "name": "build",
+      "category": "manage",
+      "title": "Specify a tool before you build it",
+      "audience": "The person with an idea for a tool, a workflow, a document, or an automation.",
+      "when": "Use it when a request needs more than a small edit, or when you want to be interviewed before anything is built.",
+      "example": "Fictional Example Practice wants a checklist for opening a matter. Interview me and write a specification first. Do not build it until I approve the spec.",
+      "lookFor": [
+        "You get a specification before a build.",
+        "Nothing is built in the first answer.",
+        "Open questions are listed."
+      ],
+      "willNot": [
+        "It does not build before you approve the specification.",
+        "It does not change a production system in this example.",
+        "It is not legal advice, and it does not promise a result."
+      ],
+      "related": ["playbook", "decide", "fix"]
+    },
+    {
+      "name": "decide",
+      "category": "grow",
+      "title": "Compare the options",
+      "audience": "A lawyer or law firm owner choosing between options.",
+      "when": "Use it for a decision, a tradeoff, or a requested recommendation.",
+      "example": "Use the decide skill. Our fictional two-lawyer firm can improve appointment reminders or replace its intake software this month. Missed appointments are the main measured problem; the current software already supports reminders. Compare the choices, recommend a first move, and say what would change it.",
+      "lookFor": [
+        "Both options are stated.",
+        "The recommendation names the supplied fact it rests on.",
+        "It says what would change the recommendation."
+      ],
+      "willNot": [
+        "It does not promise that the recommendation will produce a business result.",
+        "It does not spend money or change software.",
+        "It is not legal advice."
+      ],
+      "related": ["next", "blind-spot", "scale-plan"]
+    },
+    {
+      "name": "next",
+      "category": "grow",
+      "title": "Choose the next action",
+      "audience": "A lawyer or law firm owner with more than one open priority.",
+      "when": "Use it to compare next actions across projects, or to decide to wait or stop. It does not do the chosen task.",
+      "example": "Fictional priorities at Example Practice: finish an intake checklist that is half written, or price a new software tool. No deadline is supplied for the tool. Recommend one next action, or say to wait. Do not start the work.",
+      "lookFor": [
+        "One next action is named, or it says to wait.",
+        "The missing deadline is not invented.",
+        "The checklist is not rewritten in this step."
+      ],
+      "willNot": [
+        "It does not execute the task it recommends.",
+        "It does not invent a deadline.",
+        "It is not legal advice, and it does not promise a result."
+      ],
+      "related": ["decide", "morning", "ship-or-kill"]
+    },
+    {
+      "name": "blind-spot",
+      "category": "grow",
+      "title": "Find what is blocking a goal",
+      "audience": "A law firm owner testing a goal before hiring or building.",
+      "when": "Use it for a goal-level diagnosis, to test a premise, or to choose which constraint to tackle first.",
+      "example": "Fictional goal: Example Practice wants a plan for 20 consults a month. Supplied facts: the site gets visits, and half of last month's consults were missed because no one confirmed them. Find the constraint in these facts. Do not treat the numbers as a forecast.",
+      "lookFor": [
+        "The missed confirmations are treated as a candidate constraint.",
+        "The 20-consult figure stays a target, not a forecast.",
+        "Missing evidence is named."
+      ],
+      "willNot": [
+        "It does not promise that removing a constraint will hit the target.",
+        "It does not hire, buy, or build.",
+        "It is not legal advice."
+      ],
+      "related": ["decide", "scale-plan", "weekend"]
+    },
+    {
+      "name": "scale-plan",
+      "category": "grow",
+      "title": "Model a growth plan",
+      "audience": "A law firm owner planning capacity, cash timing, and owner workload.",
+      "when": "Use it to work backward from a target across hourly, flat-fee, contingency, subscription, referral, or mixed work.",
+      "example": "Fictional Example Practice, two lawyers, planning more consults next quarter. Supplied: 40 consults last quarter, one coordinator, cash collected 30 days after the consult. Model demand, capacity, cash timing, and owner workload from these figures. This is a model of the supplied facts, not a forecast of results.",
+      "lookFor": [
+        "The model uses the supplied 40 consults and the 30-day lag.",
+        "Owner workload is part of the model.",
+        "It does not state a promised outcome."
+      ],
+      "willNot": [
+        "The model is not a forecast and not a promise of growth.",
+        "The calculator does not use the network or write files.",
+        "It does not move money or hire.",
+        "It is not legal advice."
+      ],
+      "related": ["profit-plan", "blind-spot", "decide"],
+      "privacy": "The optional calculator reads a JSON file you supply and prints numbers. It makes no network calls and writes no files. Keep real figures out of the public repository."
+    },
+    {
+      "name": "profit-plan",
+      "category": "grow",
+      "title": "Separate profit from collected fees",
+      "audience": "A law firm owner reviewing practice economics.",
+      "when": "Use it to reconcile accounting profit, collected fees, acquisition cost, and matter-cohort figures.",
+      "example": "Fictional figures for Example Practice. Accounting profit and collected fees are both supplied, and they are not the same number. Separate them. Do not move money. Use only the supplied figures.",
+      "lookFor": [
+        "Accounting profit and collected fees stay separate.",
+        "No figure is invented to fill a gap.",
+        "No payment is made."
+      ],
+      "willNot": [
+        "Analysis does not authorize a financial action.",
+        "The calculator does not use the network or write files.",
+        "It is not legal, tax, or accounting advice, and it does not promise a result."
+      ],
+      "related": ["scale-plan", "decide", "ship-or-kill"],
+      "privacy": "The optional calculator reads a JSON file you supply and prints numbers. It makes no network calls and writes no files. Keep real figures out of the public repository."
+    },
+    {
+      "name": "ship-or-kill",
+      "category": "grow",
+      "title": "Continue, pause, or stop",
+      "audience": "A law firm owner reviewing projects at 90 days.",
+      "when": "Use it to choose which projects to continue, pause, or stop from measured notes and current recommendations.",
+      "example": "Fictional 90-day notes for Example Practice. Project A is a reminder script. The supplied log shows fewer missed consults. Project B is a new logo. No measured change is supplied. Recommend continue, pause, or stop for each. Do not delete either project.",
+      "lookFor": [
+        "Project A and Project B are judged from different evidence.",
+        "The logo project is not given a measured result.",
+        "Nothing is deleted."
+      ],
+      "willNot": [
+        "It does not delete a project.",
+        "It does not treat a recommendation as a completed change.",
+        "It is not legal advice, and it does not promise a result."
+      ],
+      "related": ["weekend", "next", "profit-plan"]
+    },
+    {
+      "name": "weekend",
+      "category": "grow",
+      "title": "Review one bottleneck",
+      "audience": "A law firm owner who can spend a weekend on one operational problem.",
+      "when": "Use it to pick one bottleneck, check the evidence, and prepare a Monday decision brief.",
+      "example": "Fictional Example Practice. One bottleneck: missed consult confirmations. Supplied sample: 8 of 20 consults last month were not confirmed. Prepare a Monday brief. Say what this sample does not prove. Do not contact clients.",
+      "lookFor": [
+        "The brief stays on one bottleneck.",
+        "The 8-of-20 figure is labeled as a sample.",
+        "No client is contacted."
+      ],
+      "willNot": [
+        "A sample is not a proof of cause.",
+        "It does not contact clients or change a live system.",
+        "It is not legal advice, and it does not promise a result."
+      ],
+      "related": ["ship-or-kill", "fix", "blind-spot"]
+    },
+    {
+      "name": "learn-from-the-best",
+      "category": "grow",
+      "title": "Study documented examples",
+      "audience": "A lawyer or law firm owner comparing one practice with written examples.",
+      "when": "Use it to study documented examples of one practice and propose up to three changes you can measure.",
+      "example": "Fictional Example Practice. Compare our consult-confirmation steps with two documented examples I will paste. Propose up to three changes we could measure. Do not copy a private process and do not contact anyone.",
+      "lookFor": [
+        "At most three proposed changes.",
+        "Each change says what you would measure.",
+        "Unstated examples are not invented."
+      ],
+      "willNot": [
+        "It does not copy another firm's private material.",
+        "A proposal is not a completed change.",
+        "It is not legal advice, and it does not promise a result."
+      ],
+      "related": ["playbook", "weekend", "scale-plan"]
+    },
+    {
+      "name": "watch",
+      "category": "informed",
+      "title": "Review a video",
+      "audience": "A lawyer or law firm owner watching a training video, a demo, or a webinar.",
+      "when": "Use it when you have a transcript, and visual notes if the question needs them.",
+      "example": "Fictional. I will paste a transcript of a software demo. Say which ideas could apply to Example Practice's intake checklist, and which claims the transcript does not support. No video file is attached.",
+      "lookFor": [
+        "Ideas are tied to the transcript.",
+        "Unsupported claims stay unsupported.",
+        "The missing video is named."
+      ],
+      "willNot": [
+        "It does not download or transcribe a video. No downloader is bundled.",
+        "It does not treat a demo claim as a result for your firm.",
+        "It is not legal advice."
+      ],
+      "related": ["link-review", "friday", "learn-from-the-best"],
+      "privacy": "The portable skill bundles no download or transcription program. If you transcribe locally, a later cloud step is still a cloud step, and you choose that destination."
+    },
+    {
+      "name": "link-review",
+      "category": "informed",
+      "title": "Decide if a link is worth time",
+      "audience": "A lawyer or law firm owner sorting articles, posts, tools, and repositories.",
+      "when": "Use it when you want a link marked apply, schedule, save, skip, or unverified.",
+      "example": "Fictional link note: an article says a form tool cuts intake time in half. Example Practice has not measured its intake time. Recommend apply, schedule, save, skip, or unverified. Do not install the tool.",
+      "lookFor": [
+        "The half-time claim stays unverified.",
+        "The recommendation is one of the five labels.",
+        "Nothing is installed."
+      ],
+      "willNot": [
+        "It does not treat a vendor claim as a measured result.",
+        "It does not install software or create an account.",
+        "It is not legal advice."
+      ],
+      "related": ["friday", "watch", "decide"]
+    },
+    {
+      "name": "friday",
+      "category": "informed",
+      "title": "Review the week's saved links",
+      "audience": "A lawyer or law firm owner doing a Friday reading review.",
+      "when": "Use it for one selected week of saved links. The report does not run the ideas.",
+      "example": "Fictional saved links for the week of October 13, 2026, at Example Practice. Three titles only. No client names and no matter details. Say which are worth a second look on Monday and which to skip.",
+      "lookFor": [
+        "The week is the one you named.",
+        "Skipped links are still listed.",
+        "No idea is treated as already done."
+      ],
+      "willNot": [
+        "Recommendations do not execute themselves.",
+        "It does not pull in a live bookmark account in this example.",
+        "It is not legal advice, and it does not promise a result."
+      ],
+      "related": ["link-review", "watch", "next"]
+    }
+  ]
+}
