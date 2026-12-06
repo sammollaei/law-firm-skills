@@ -49,7 +49,7 @@ available to Claude Code for this local marketplace. If the full marketplace
 is already installed, choose a separate test profile to try the other edition.
 
 ```sh
-git clone --depth 1 --branch v0.5.0-claude https://github.com/sammollaei/law-firm-skills.git law-firm-skills-directory
+git clone --depth 1 --branch v0.5.3-claude https://github.com/sammollaei/law-firm-skills.git law-firm-skills-directory
 claude plugin marketplace add ./law-firm-skills-directory
 claude plugin install law-firm-skills@sam-mollaei --scope project
 ```

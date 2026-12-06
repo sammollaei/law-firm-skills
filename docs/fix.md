@@ -2,7 +2,7 @@
 
 Audit a defined project or internal process, verify defects, repair authorized reversible issues and rank the rest for a decision.
 
-Maintained by Sam Mollaei. Version 0.5.0. Package notes dated November 20, 2026.
+Maintained by Sam Mollaei. Version 0.5.3. Package notes dated November 20, 2026.
 
 Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.
 
@@ -54,4 +54,4 @@ https://lawfirmskills.com/privacy.html
 
 ## License
 
-https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/fix/LICENSE
+https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/fix/LICENSE

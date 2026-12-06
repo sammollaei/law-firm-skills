@@ -2,7 +2,7 @@
 
 Work a selected Todoist task or the user's due and overdue tasks, verify authorized outcomes before completion, and propose or perform permitted rescheduling. Use for task execution; status and audit requests remain read-only.
 
-Maintained by Sam Mollaei. Version 0.5.0. Package notes dated November 20, 2026.
+Maintained by Sam Mollaei. Version 0.5.3. Package notes dated November 20, 2026.
 
 Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.
 
@@ -55,4 +55,4 @@ https://lawfirmskills.com/privacy.html
 
 ## License
 
-https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/todoist/LICENSE
+https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/todoist/LICENSE

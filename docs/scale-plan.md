@@ -2,7 +2,7 @@
 
 Work backward from a law firm's growth target to model required demand, delivery capacity, cash timing, quality constraints, and owner workload. Use for growth planning across hourly, flat-fee, contingency, subscription, referral, or mixed practices.
 
-Maintained by Sam Mollaei. Version 0.5.0. Package notes dated November 20, 2026.
+Maintained by Sam Mollaei. Version 0.5.3. Package notes dated November 20, 2026.
 
 Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.
 
@@ -55,4 +55,4 @@ https://lawfirmskills.com/privacy.html
 
 ## License
 
-https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/scale-plan/LICENSE
+https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/scale-plan/LICENSE

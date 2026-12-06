@@ -2,7 +2,7 @@
 
 Evaluate articles, posts, repositories, tools, and other links against a law firm's goals and existing workflows. Recommend applying, scheduling, saving, skipping, or treating the source as unverified; use when the user asks whether a resource is worth their time.
 
-Maintained by Sam Mollaei. Version 0.5.0. Package notes dated November 20, 2026.
+Maintained by Sam Mollaei. Version 0.5.3. Package notes dated November 20, 2026.
 
 Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.
 
@@ -54,4 +54,4 @@ https://lawfirmskills.com/privacy.html
 
 ## License
 
-https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/link-review/LICENSE
+https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/link-review/LICENSE

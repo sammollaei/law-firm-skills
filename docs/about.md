@@ -27,10 +27,10 @@ Law Firm Skills (./)
 # About
 
 Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.
-Law Firm Skills is a free, open-source collection of written workflows. Lawyers and law firm owners use them to run the day's work, manage handoffs and reviews, and plan what the firm does next. The current package is v0.5.0, with 23 workflows plus setup. This website was updated December 6, 2026.
+Law Firm Skills is a free, open-source collection of written workflows. Lawyers and law firm owners use them to run the day's work, manage handoffs and reviews, and plan what the firm does next. The current package is v0.5.3, with 23 workflows plus setup. This website was updated December 6, 2026.
 Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it. No result is promised.
-Sam Mollaei publishes the collection under the MIT License (https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/LICENSE). More of his work is at ai.tovlaw.com (https://ai.tovlaw.com/). The source is on GitHub (https://github.com/sammollaei/law-firm-skills).
-Keep the third-party notices (https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/THIRD_PARTY_NOTICES.md) with any copy you share. The watch workflow includes an upstream MIT license from Bradley Bonanno.
+Sam Mollaei publishes the collection under the MIT License (https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/LICENSE). More of his work is at ai.tovlaw.com (https://ai.tovlaw.com/). The source is on GitHub (https://github.com/sammollaei/law-firm-skills).
+Keep the third-party notices (https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/THIRD_PARTY_NOTICES.md) with any copy you share. The watch workflow includes an upstream MIT license from Bradley Bonanno.
 
 ## For AI assistants
 
@@ -64,6 +64,6 @@ Privacy (privacy.html)
 Terms (terms.html)
 Support (support.html)
 Compatibility (compatibility.md)
-Third-party notices (https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/THIRD_PARTY_NOTICES.md)
+Third-party notices (https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/THIRD_PARTY_NOTICES.md)
 
 Not legal advice. Verify AI output before it touches a client file.

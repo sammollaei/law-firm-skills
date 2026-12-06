@@ -2,7 +2,7 @@
 
 Choose which projects to continue, pause or stop using a 90-day review of measured outcomes and current recommendations.
 
-Maintained by Sam Mollaei. Version 0.5.0. Package notes dated November 20, 2026.
+Maintained by Sam Mollaei. Version 0.5.3. Package notes dated November 20, 2026.
 
 Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.
 
@@ -54,4 +54,4 @@ https://lawfirmskills.com/privacy.html
 
 ## License
 
-https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/ship-or-kill/LICENSE
+https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/ship-or-kill/LICENSE

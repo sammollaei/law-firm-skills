@@ -2,7 +2,7 @@
 
 Assess law firm team members against verified role expectations and comparable outcomes, disclose missing evidence, and prepare a reviewable performance report. Use for intake, paralegal, attorney, support, or operations role reviews.
 
-Maintained by Sam Mollaei. Version 0.5.0. Package notes dated November 20, 2026.
+Maintained by Sam Mollaei. Version 0.5.3. Package notes dated November 20, 2026.
 
 Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.
 
@@ -54,4 +54,4 @@ https://lawfirmskills.com/privacy.html
 
 ## License
 
-https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/evaluate-team/LICENSE
+https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/evaluate-team/LICENSE

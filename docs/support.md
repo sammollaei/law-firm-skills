@@ -72,6 +72,6 @@ Privacy (privacy.html)
 Terms (terms.html)
 Support (support.html)
 Compatibility (compatibility.md)
-Third-party notices (https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/THIRD_PARTY_NOTICES.md)
+Third-party notices (https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/THIRD_PARTY_NOTICES.md)
 
 Not legal advice. Verify AI output before it touches a client file.

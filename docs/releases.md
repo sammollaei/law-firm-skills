@@ -1,5 +1,17 @@
 # Release notes
 
+## v0.5.3
+
+Same 23 workflows plus guided setup. The site redesign publishes
+lawfirmskills.com from the skills (PR #6). Listing fixes (PR #7) point the
+plugin homepage, website, support, privacy, and terms URLs at
+lawfirmskills.com, keep the disclosure in the long description, include the
+root README in the plugin zip, add the under-18 privacy line, fix the icon,
+add listing screenshots, use provider-neutral verify wording, and record the
+Grok Build compatibility note. Skill license files match the root MIT license.
+Get the full edition at v0.5.3 or the script-free Claude directory source at
+v0.5.3-claude. Both manifests identify version 0.5.3.
+
 ## v0.5.0
 
 Adds ship-or-kill, fix, weekend and learn-from-the-best. Includes 23 workflows

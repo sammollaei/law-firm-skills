@@ -153,7 +153,7 @@ page for one workflow. Keep the entire skill folder together when copying it,
 including its license and any references. This makes it possible to use one
 skill without installing the other 22.
 
-Latest release: **v0.5.0**, with 23 workflows plus setup. See the
+Latest release: **v0.5.3**, with 23 workflows plus setup. See the
 [release notes](docs/releases.md) and [Claude directory submission guide](internal/claude-submission.md).
 
 For maintainers: [validation and packaging](internal/validation.md),

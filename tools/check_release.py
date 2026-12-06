@@ -18,7 +18,7 @@ SKILLS = (
     "follow-up", "scale-plan", "playbook", "verify", "meeting-prep", "handoff", "setup",
     "ship-or-kill", "fix", "weekend", "learn-from-the-best",
 )
-VERSION = "0.5.0"
+VERSION = "0.5.3"
 ROOT_FILES = {"README.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "CONTRIBUTING.md", ".gitignore",
               "plugin.json", "skills.sh.json", ".claude-plugin/plugin.json",
               ".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json", "assets/icon.svg", "assets/icon.png",

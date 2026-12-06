@@ -2,7 +2,7 @@
 
 Turn an established law firm process, approved example, or resolved operational problem into clear instructions with owners, exceptions, and completion evidence. Use for SOPs and handoffs; documenting a procedure does not authorize running it.
 
-Maintained by Sam Mollaei. Version 0.5.0. Package notes dated November 20, 2026.
+Maintained by Sam Mollaei. Version 0.5.3. Package notes dated November 20, 2026.
 
 Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.
 
@@ -54,4 +54,4 @@ https://lawfirmskills.com/privacy.html
 
 ## License
 
-https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/playbook/LICENSE
+https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/playbook/LICENSE
