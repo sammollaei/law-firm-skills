@@ -1,8 +1,8 @@
-# Submit v0.5.0-claude to the Claude directory
+# Submit v0.5.3-claude to the Claude directory
 
-Release: [v0.5.0-claude](https://github.com/sammollaei/law-firm-skills/tree/v0.5.0-claude).
+Release: [v0.5.3-claude](https://github.com/sammollaei/law-firm-skills/tree/v0.5.3-claude).
 Source: sammollaei/law-firm-skills. Plugin path: repository root (empty).
-Version in .claude-plugin/plugin.json: 0.5.0. Select tag v0.5.0-claude for this release.
+Version in .claude-plugin/plugin.json: 0.5.3. Select tag v0.5.3-claude for this release.
 
 ## Verify the source
 
@@ -21,16 +21,16 @@ before creating another. If it is locked to an older tag, preserve its listing
 details and resolve that obsolete draft with the publisher's authorization.
 Do not submit the old version or move an existing release tag.
 
-Validate the exact v0.5.0-claude source, review listing details, and resolve every
-reported finding. If a finding needs source changes after v0.5.0-claude is tagged,
+Validate the exact v0.5.3-claude source, review listing details, and resolve every
+reported finding. If a finding needs source changes after v0.5.3-claude is tagged,
 prepare a new patch release for publisher review; never move the old tag or
 silently submit a different version. Data-handling answers must describe actual behavior: the
 package has no author-operated data service or declared MCP servers, but the
 workflows can read personal data and use authorized host tools. Verify can
 share an approved packet with another AI provider. User-saved briefs and host
 retention follow the user's tools and settings; there is no universal retention
-period guaranteed by this package. The calculators run locally without network
-access. Do not claim the workflows never process personal information.
+period guaranteed by this package. This edition has no executable files.
+Do not claim the workflows never process personal information.
 
 Complete publisher contact and required acknowledgements truthfully. Submit
 for review, reopen the record, and record the source commit, version, submission

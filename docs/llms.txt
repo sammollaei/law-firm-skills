@@ -1,6 +1,6 @@
 # Law Firm Skills
 
-> Free, open-source AI skills for lawyers and law firm owners. 23 workflows plus a setup skill. Release v0.5.0.
+> Free, open-source AI skills for lawyers and law firm owners. 23 workflows plus a setup skill. Release v0.5.3.
 
 Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.
 

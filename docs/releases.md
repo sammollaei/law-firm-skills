@@ -1,5 +1,23 @@
 # Release notes
 
+## v0.5.3
+
+Claude directory edition, on its own tag and not merged into main. Cut from
+current main so this source includes the December 6, 2026 public text: output
+is AI-generated and is not legal advice, Law Firm Skills is not a law firm,
+and public links use https://lawfirmskills.com. Both manifests identify
+version 0.5.3.
+
+The directory accepts Markdown, text, JSON, YAML, and image files from
+publishers it has not verified. This edition removes the Node.js calculators
+and their tests, the website HTML, CSS, JavaScript, SVG, and XML, the site
+generator, and the release tools. Profit-plan and scale-plan show their
+arithmetic in the open. The watch skill's upstream license keeps a `.txt`
+extension. Tested calculators remain on main and in the
+[v0.5.0 GitHub release](https://github.com/sammollaei/law-firm-skills/releases/tag/v0.5.0).
+
+The full edition stays at v0.5.0.
+
 ## v0.5.0
 
 Adds ship-or-kill, fix, weekend and learn-from-the-best. Includes 23 workflows
@@ -15,17 +33,25 @@ is tagged v0.4.0-claude with the same manifest version.
 
 ## v0.3.2
 
-Claude directory edition, on its own tag. Adds a `.txt` extension to the watch
-skill's upstream license file, because the directory's file-type policy blocked
-v0.3.1 on it. The license text is unchanged.
+Claude directory edition. Rename `skills/watch/UPSTREAM_LICENSE` to
+`UPSTREAM_LICENSE.txt`, because the directory's file-type policy blocked v0.3.1 on
+that one extensionless file. The license text is unchanged.
 
 ## v0.3.1
 
-Claude directory edition, on its own tag and not merged into this branch. The
-directory accepts only Markdown, text, JSON, YAML, and image files from publishers
-it has not verified, so v0.3.1 removes the calculators, website sources, SVG icon,
-and release tools. Profit-plan and scale-plan show their arithmetic in the open
-there. This branch keeps the full v0.3.0 package.
+Claude directory edition. The directory accepts only Markdown, text, JSON, YAML,
+and image files from publishers it has not verified, so this release removes 14
+files from v0.3.0.
+
+- Removed: the Node.js calculators and their tests from profit-plan and
+  scale-plan, the website sources, the SVG icon, and the release tools.
+- Profit-plan and scale-plan now show their arithmetic in the open from an
+  expanded calculation contract, with the same formulas and failed-check rules.
+  Calculation accuracy now depends on the assistant and on review of the shown
+  work, not on tested code.
+- The other 17 skills change only their version number.
+
+v0.3.0 is unchanged and keeps the calculators, website, and release tools.
 
 ## v0.3.0
 

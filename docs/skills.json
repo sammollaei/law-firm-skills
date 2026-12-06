@@ -1,7 +1,7 @@
 {
   "publisher": "Sam Mollaei",
   "license": "MIT",
-  "version": "0.5.0",
+  "version": "0.5.3",
   "updated": "2026-12-06",
   "packageDocumented": "2026-11-20",
   "homepage": "https://lawfirmskills.com/",
@@ -20,8 +20,8 @@
       "page": "https://lawfirmskills.com/setup.html",
       "markdown": "https://lawfirmskills.com/setup.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/setup/SKILL.md",
-      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/setup/SKILL.md",
-      "version": "0.5.0",
+      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/setup/SKILL.md",
+      "version": "0.5.3",
       "updated": "2026-11-20"
     },
     {
@@ -32,8 +32,8 @@
       "page": "https://lawfirmskills.com/morning.html",
       "markdown": "https://lawfirmskills.com/morning.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/morning/SKILL.md",
-      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/morning/SKILL.md",
-      "version": "0.5.0",
+      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/morning/SKILL.md",
+      "version": "0.5.3",
       "updated": "2026-11-20"
     },
     {
@@ -44,8 +44,8 @@
       "page": "https://lawfirmskills.com/email.html",
       "markdown": "https://lawfirmskills.com/email.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/email/SKILL.md",
-      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/email/SKILL.md",
-      "version": "0.5.0",
+      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/email/SKILL.md",
+      "version": "0.5.3",
       "updated": "2026-11-20"
     },
     {
@@ -56,8 +56,8 @@
       "page": "https://lawfirmskills.com/todoist.html",
       "markdown": "https://lawfirmskills.com/todoist.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/todoist/SKILL.md",
-      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/todoist/SKILL.md",
-      "version": "0.5.0",
+      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/todoist/SKILL.md",
+      "version": "0.5.3",
       "updated": "2026-11-20"
     },
     {
@@ -68,8 +68,8 @@
       "page": "https://lawfirmskills.com/meeting.html",
       "markdown": "https://lawfirmskills.com/meeting.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/meeting-prep/SKILL.md",
-      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/meeting-prep/SKILL.md",
-      "version": "0.5.0",
+      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/meeting-prep/SKILL.md",
+      "version": "0.5.3",
       "updated": "2026-11-20"
     },
     {
@@ -80,8 +80,8 @@
       "page": "https://lawfirmskills.com/meeting-review.html",
       "markdown": "https://lawfirmskills.com/meeting-review.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/meeting/SKILL.md",
-      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/meeting/SKILL.md",
-      "version": "0.5.0",
+      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/meeting/SKILL.md",
+      "version": "0.5.3",
       "updated": "2026-11-20"
     },
     {
@@ -92,8 +92,8 @@
       "page": "https://lawfirmskills.com/follow-up.html",
       "markdown": "https://lawfirmskills.com/follow-up.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/follow-up/SKILL.md",
-      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/follow-up/SKILL.md",
-      "version": "0.5.0",
+      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/follow-up/SKILL.md",
+      "version": "0.5.3",
       "updated": "2026-11-20"
     },
     {
@@ -104,8 +104,8 @@
       "page": "https://lawfirmskills.com/handoff.html",
       "markdown": "https://lawfirmskills.com/handoff.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/handoff/SKILL.md",
-      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/handoff/SKILL.md",
-      "version": "0.5.0",
+      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/handoff/SKILL.md",
+      "version": "0.5.3",
       "updated": "2026-11-20"
     },
     {
@@ -116,8 +116,8 @@
       "page": "https://lawfirmskills.com/playbook.html",
       "markdown": "https://lawfirmskills.com/playbook.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/playbook/SKILL.md",
-      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/playbook/SKILL.md",
-      "version": "0.5.0",
+      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/playbook/SKILL.md",
+      "version": "0.5.3",
       "updated": "2026-11-20"
     },
     {
@@ -128,8 +128,8 @@
       "page": "https://lawfirmskills.com/evaluate-team.html",
       "markdown": "https://lawfirmskills.com/evaluate-team.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/evaluate-team/SKILL.md",
-      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/evaluate-team/SKILL.md",
-      "version": "0.5.0",
+      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/evaluate-team/SKILL.md",
+      "version": "0.5.3",
       "updated": "2026-11-20"
     },
     {
@@ -140,8 +140,8 @@
       "page": "https://lawfirmskills.com/fix.html",
       "markdown": "https://lawfirmskills.com/fix.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/fix/SKILL.md",
-      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/fix/SKILL.md",
-      "version": "0.5.0",
+      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/fix/SKILL.md",
+      "version": "0.5.3",
       "updated": "2026-11-20"
     },
     {
@@ -152,8 +152,8 @@
       "page": "https://lawfirmskills.com/verify.html",
       "markdown": "https://lawfirmskills.com/verify.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/verify/SKILL.md",
-      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/verify/SKILL.md",
-      "version": "0.5.0",
+      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/verify/SKILL.md",
+      "version": "0.5.3",
       "updated": "2026-11-20"
     },
     {
@@ -164,8 +164,8 @@
       "page": "https://lawfirmskills.com/build.html",
       "markdown": "https://lawfirmskills.com/build.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/build/SKILL.md",
-      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/build/SKILL.md",
-      "version": "0.5.0",
+      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/build/SKILL.md",
+      "version": "0.5.3",
       "updated": "2026-11-20"
     },
     {
@@ -176,8 +176,8 @@
       "page": "https://lawfirmskills.com/decide.html",
       "markdown": "https://lawfirmskills.com/decide.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/decide/SKILL.md",
-      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/decide/SKILL.md",
-      "version": "0.5.0",
+      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/decide/SKILL.md",
+      "version": "0.5.3",
       "updated": "2026-11-20"
     },
     {
@@ -188,8 +188,8 @@
       "page": "https://lawfirmskills.com/next.html",
       "markdown": "https://lawfirmskills.com/next.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/next/SKILL.md",
-      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/next/SKILL.md",
-      "version": "0.5.0",
+      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/next/SKILL.md",
+      "version": "0.5.3",
       "updated": "2026-11-20"
     },
     {
@@ -200,8 +200,8 @@
       "page": "https://lawfirmskills.com/blind-spot.html",
       "markdown": "https://lawfirmskills.com/blind-spot.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/blind-spot/SKILL.md",
-      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/blind-spot/SKILL.md",
-      "version": "0.5.0",
+      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/blind-spot/SKILL.md",
+      "version": "0.5.3",
       "updated": "2026-11-20"
     },
     {
@@ -212,8 +212,8 @@
       "page": "https://lawfirmskills.com/scale-plan.html",
       "markdown": "https://lawfirmskills.com/scale-plan.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/scale-plan/SKILL.md",
-      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/scale-plan/SKILL.md",
-      "version": "0.5.0",
+      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/scale-plan/SKILL.md",
+      "version": "0.5.3",
       "updated": "2026-11-20"
     },
     {
@@ -224,8 +224,8 @@
       "page": "https://lawfirmskills.com/profit-plan.html",
       "markdown": "https://lawfirmskills.com/profit-plan.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/profit-plan/SKILL.md",
-      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/profit-plan/SKILL.md",
-      "version": "0.5.0",
+      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/profit-plan/SKILL.md",
+      "version": "0.5.3",
       "updated": "2026-11-20"
     },
     {
@@ -236,8 +236,8 @@
       "page": "https://lawfirmskills.com/ship-or-kill.html",
       "markdown": "https://lawfirmskills.com/ship-or-kill.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/ship-or-kill/SKILL.md",
-      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/ship-or-kill/SKILL.md",
-      "version": "0.5.0",
+      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/ship-or-kill/SKILL.md",
+      "version": "0.5.3",
       "updated": "2026-11-20"
     },
     {
@@ -248,8 +248,8 @@
       "page": "https://lawfirmskills.com/weekend.html",
       "markdown": "https://lawfirmskills.com/weekend.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/weekend/SKILL.md",
-      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/weekend/SKILL.md",
-      "version": "0.5.0",
+      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/weekend/SKILL.md",
+      "version": "0.5.3",
       "updated": "2026-11-20"
     },
     {
@@ -260,8 +260,8 @@
       "page": "https://lawfirmskills.com/learn-from-the-best.html",
       "markdown": "https://lawfirmskills.com/learn-from-the-best.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/learn-from-the-best/SKILL.md",
-      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/learn-from-the-best/SKILL.md",
-      "version": "0.5.0",
+      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/learn-from-the-best/SKILL.md",
+      "version": "0.5.3",
       "updated": "2026-11-20"
     },
     {
@@ -272,8 +272,8 @@
       "page": "https://lawfirmskills.com/watch.html",
       "markdown": "https://lawfirmskills.com/watch.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/watch/SKILL.md",
-      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/watch/SKILL.md",
-      "version": "0.5.0",
+      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/watch/SKILL.md",
+      "version": "0.5.3",
       "updated": "2026-11-20"
     },
     {
@@ -284,8 +284,8 @@
       "page": "https://lawfirmskills.com/link-review.html",
       "markdown": "https://lawfirmskills.com/link-review.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/link-review/SKILL.md",
-      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/link-review/SKILL.md",
-      "version": "0.5.0",
+      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/link-review/SKILL.md",
+      "version": "0.5.3",
       "updated": "2026-11-20"
     },
     {
@@ -296,8 +296,8 @@
       "page": "https://lawfirmskills.com/friday.html",
       "markdown": "https://lawfirmskills.com/friday.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/friday/SKILL.md",
-      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/friday/SKILL.md",
-      "version": "0.5.0",
+      "source": "https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/friday/SKILL.md",
+      "version": "0.5.3",
       "updated": "2026-11-20"
     }
   ]

@@ -2,7 +2,7 @@
 
 Reconcile a law firm's accounting profit, collected fees, acquisition costs, and matter-cohort economics to propose evidence-based improvements. Use for practice profitability reviews and profit targets; analysis does not authorize financial actions.
 
-Maintained by Sam Mollaei. Version 0.5.0. Package notes dated November 20, 2026.
+Maintained by Sam Mollaei. Version 0.5.3. Package notes dated November 20, 2026.
 
 Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.
 
@@ -33,7 +33,7 @@ Fictional figures for Example Practice. Accounting profit and collected fees are
 ## What it will not do
 
 - Analysis does not authorize a financial action.
-- The calculator does not use the network or write files.
+- The arithmetic is shown in the open and does not call the network or write files.
 - It is not legal, tax, or accounting advice, and it does not promise a result.
 
 ## Install
@@ -48,10 +48,10 @@ Guide: https://lawfirmskills.com/installation.md
 
 ## Privacy
 
-The optional calculator reads a JSON file you supply and prints numbers. It makes no network calls and writes no files. Keep real figures out of the public repository.
+This edition shows the arithmetic in the open and does not include a calculator. Keep real figures out of the public repository.
 
 https://lawfirmskills.com/privacy.html
 
 ## License
 
-https://github.com/sammollaei/law-firm-skills/blob/v0.5.0/skills/profit-plan/LICENSE
+https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/profit-plan/LICENSE
