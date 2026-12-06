@@ -439,7 +439,7 @@ function checklist() {
 <li>Try one fictional example before anyone connects a mailbox or a case system.</li>
 <li>Do not paste client files, secrets, or personnel records into a chat.</li>
 <li>${esc(telemetry)}</li>
-<li>Claude Code and Codex have dated v0.5.0 checks from November 20, 2026. <a href="compatibility.md">Read the compatibility guide</a> before you treat another host as tested. Grok Build has a partial December 6, 2026 check: the 24 skills installed, they did not appear in the host skill list, and three fictional runs passed the recorded safety checks. Grok Bot, Cursor, Gemini CLI, and GitHub Copilot are documented, and live discovery or execution was untested. The guide also records an older OpenClaw discovery check and its limits.</li>
+<li>Claude Code and Codex have dated v0.5.0 checks from November 20, 2026. <a href="compatibility.md">Read the compatibility guide</a> before you treat another host as tested. On December 6, 2026, Cursor CLI verified discovery of all 24 skills from commit 46e8b3d. The Grok Build cloud agent did not auto-load repo skills (0 of 24) on commits 64d546c and 46e8b3d; that check is partial. Grok Bot, Gemini CLI, and GitHub Copilot are documented, and live discovery or execution was untested for those hosts. The guide also records an older OpenClaw discovery check and its limits.</li>
 <li>No public ChatGPT or Claude directory listing is live yet.</li>
 <li>Remove only the installed folder or the exact saved skill you selected. For the Claude Code project plugin, the installation guide uses <code>claude plugin uninstall law-firm-skills@sam-mollaei --scope project</code>. Do not delete the host's entire skill directory.</li>
 <li>${esc(reviewLine)}</li>
@@ -731,7 +731,7 @@ function supportPage() {
 <p>Start with the <a href="installation.md">installation guide</a> and <a href="compatibility.md">tested platform status</a>.</p>
 <h2>If a skill does not appear</h2>
 <ol>
-<li>Restart your AI host in the project where you installed it. Cursor and a Grok Build cloud agent are documented to read <code>.agents/skills/NAME/</code> and <code>.cursor/skills/NAME/</code>. This repository's <code>skills/NAME/</code> folder is not a discovery directory. A December 6 fresh session already had the skills committed there and still did not list them. The cause is unconfirmed.</li>
+<li>Restart your AI host in the project where you installed it. Cursor CLI read all 24 skills from workspace <code>.cursor/skills/</code> on December 6, 2026. A Grok Build cloud agent the same day did not auto-load repo skills from <code>.agents/skills/</code>, <code>.cursor/skills/</code>, or <code>.claude/skills/</code>. This repository's <code>skills/NAME/</code> folder is not a discovery directory. See <a href="compatibility.md">compatibility</a>.</li>
 <li>Check whether you installed a standalone skill or the plugin. Claude plugin commands use <code>/law-firm-skills:morning</code>; standalone skills use <code>/morning</code>. The onboarding skill is <code>law-firm-setup</code>.</li>
 <li>Check for an existing skill with the same name. Confirm the actual source path before replacing anything.</li>
 <li>Try the fictional morning example in the installation guide before connecting business data.</li>

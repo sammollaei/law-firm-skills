@@ -27,7 +27,7 @@ Start with the installation guide (installation.md) and tested platform status (
 
 ## If a skill does not appear
 
-- Restart your AI host in the project where you installed it. Cursor and a Grok Build cloud agent are documented to read .agents/skills/NAME/ and .cursor/skills/NAME/. This repository's skills/NAME/ folder is not a discovery directory. A December 6 fresh session already had the skills committed there and still did not list them. The cause is unconfirmed.
+- Restart your AI host in the project where you installed it. Cursor CLI read all 24 skills from workspace .cursor/skills/ on December 6, 2026. A Grok Build cloud agent the same day did not auto-load repo skills from .agents/skills/, .cursor/skills/, or .claude/skills/. This repository's skills/NAME/ folder is not a discovery directory. See compatibility (compatibility.md).
 
 - Check whether you installed a standalone skill or the plugin. Claude plugin commands use /law-firm-skills:morning; standalone skills use /morning. The onboarding skill is law-firm-setup.
 

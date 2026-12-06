@@ -180,12 +180,14 @@ Grok Build's docs say it discovers skills when it starts, from the directories
 below. This repository's `skills/NAME/` directory is the package layout. It is
 not one of those directories.
 
-The December 6, 2026 check used a fresh cloud-agent session. The repository
-already had the skills committed in `.agents/skills/`, `.cursor/skills/`, and
-`.claude/skills/`. They still did not appear in the host skill list. The agent
-found them by reading the folders. A copy made after the session started does
-not explain that run. The discovery cause is unconfirmed until a re-test.
-That result stays partial. See [compatibility](compatibility.md).
+Dated December 6, 2026 results are in [compatibility](compatibility.md).
+Cursor CLI 2026.12.04-3564be9 auto-discovered all 24 skills from commit
+46e8b3d in workspace `.cursor/skills`, including law-firm-build. Status:
+verified. Two Grok Build cloud-agent runs, commits 64d546c and 46e8b3d, had
+the skills committed in `.agents/skills`, `.cursor/skills`, and
+`.claude/skills` before the session started. Repo skills were not auto-loaded
+(0 of 24). Status: partial. Discovery in the Grok terminal app
+(`.grok/skills`) is untested.
 
 Each skill is a folder whose `SKILL.md` starts with YAML frontmatter. `name` is
 required, uses lowercase letters, numbers, and hyphens, and must match the
@@ -205,11 +207,13 @@ not include `law-firm-setup.zip`. A later release has to add that asset.
 Current source uses `law-firm-setup`. The old site page stays at `setup.html`
 and says where it moved.
 
-The specification skill is named `law-firm-build`. A Cursor CLI test on
-2026.12.04 listed the other 23 skills from `.cursor/skills/` and omitted
-`build` until a folder search. Its frontmatter, description length, and file
-size match skills that were listed. The generic name is the remaining
-difference. Release v0.5.3 still packages that folder as `build.zip`. It does
+The specification skill is named `law-firm-build`. An earlier Cursor CLI test
+on 2026.12.04, using commit 8c86dbe, listed the other 23 skills from
+`.cursor/skills/` and omitted `build` until a folder search. Its frontmatter,
+description length, and file size match skills that were listed. The generic
+name is the remaining difference. A later run on commit 46e8b3d
+auto-discovered law-firm-build; see [compatibility](compatibility.md). Release
+v0.5.3 still packages that folder as `build.zip`. It does
 not include `law-firm-build.zip`. A later release has to add that asset. The
 old site page stays at `build.html`.
 
@@ -242,9 +246,10 @@ npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill morning --agent gr
 
 `--agent claude-code` writes `.claude/skills/`. `--agent codex` writes
 `.agents/skills/`. The Agents Window docs list those paths. The December 6
-fresh session already had them committed, and the host list still omitted the
-skills. Adding `--global` for Cursor writes `~/.cursor/skills/`. The docs say
-that folder reaches a Cloud Agent only after sync.
+Grok Build cloud-agent runs already had them committed, and the host list
+still omitted the repo skills. Adding `--global` for Cursor writes
+`~/.cursor/skills/`. The docs say that folder reaches a Cloud Agent only after
+sync.
 
 Sources: [Cursor skills](https://cursor.com/docs/skills),
 [Agent Skills specification](https://agentskills.io/specification),
