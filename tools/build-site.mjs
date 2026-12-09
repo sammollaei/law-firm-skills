@@ -1123,13 +1123,21 @@ function assertSite(model) {
   for (const skill of model.skills) if (!setup.includes(skill.name)) fail(`SKILL.md is missing ${skill.name}`);
   if (!setup.includes("Node.js 22.20")) fail("SKILL.md must state the installer's Node.js 22.20 requirement");
   if (setup.includes("*")) fail("SKILL.md must name the skills, not use a wildcard");
-  const setupCommands = setup.split("\n").filter((line) => line.includes("skills@1.7.2 add"));
-  if (setupCommands.length !== 1) fail("SKILL.md must hold exactly one install command");
-  const named = (setupCommands[0].match(/--skill (.+?) --agent/) || [])[1] || "";
-  if (named !== skillNames) fail("SKILL.md's install command must name exactly the folders under skills/");
+  const count = (text, pattern) => (text.match(pattern) || []).length;
+  const blocks = setup.match(/```[a-z]*\n[\s\S]*?\n```/g) || [];
+  const expectedCommand = `DISABLE_TELEMETRY=1 npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill ${skillNames} --agent AGENT --global --yes --copy`;
+  if (blocks.length !== 1 || count(setup, /```/g) !== 2) fail("SKILL.md must hold exactly one code block");
+  if (blocks[0].replace(/^```[a-z]*\n/, "").replace(/\n```$/, "") !== expectedCommand) fail("SKILL.md's code block must be the one install command, naming exactly the folders under skills/");
+  if (count(setup, /\bnpx\b/g) !== 1 || count(setup, /\bskills@/g) !== 1) fail("SKILL.md must hold exactly one install command");
+  const menuLinks = groupOrder.flatMap((id) => model.grouped.get(id)).map((skill) => `<li><a href="${pageFor(skill.name)}">/${skill.name}</a></li>`);
+  if (menuLinks.length !== model.skills.length) fail("the Skills menu groups do not cover every skill");
   for (const [path, body] of files) {
     if (!path.endsWith(".html") || movedPages.some((name) => path === `docs/${name}.html`)) continue;
-    for (const skill of model.skills) if (!body.includes(`<li><a href="${pageFor(skill.name)}">/${skill.name}</a></li>`)) fail(`${path}: Skills menu is missing /${skill.name}`);
+    const menus = body.match(/<details class="menu">[\s\S]*?<\/details>/g) || [];
+    if (menus.length !== 1) fail(`${path}: expected one Skills menu, found ${menus.length}`);
+    const found = menus[0].match(/<li><a href="[^"]*">[^<]*<\/a><\/li>/g) || [];
+    if (found.join("\n") !== menuLinks.join("\n")) fail(`${path}: the Skills menu must link each skill once, in group order`);
+    if (body.indexOf(menus[0]) > body.indexOf("</header>")) fail(`${path}: the Skills menu must sit inside the header`);
   }
   if (!setup.includes("DISABLE_TELEMETRY=1") || !setup.includes(reviewLine)) fail("SKILL.md is missing the telemetry switch or the attorney-review line");
   const readme = readFileSync(join(root, "README.md"), "utf8");
