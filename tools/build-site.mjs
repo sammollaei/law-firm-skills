@@ -1166,7 +1166,7 @@ function assertSite(model) {
     }
   }
   const homeGraph = JSON.parse(files.get("docs/index.html").match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"].find((node) => node["@type"] === "WebSite");
-  if (!homeGraph || !homeGraph.author || homeGraph.author.name !== "Sam Mollaei" || homeGraph.author.sameAs[0] !== publisherProfile) fail("home page WebSite data must name the author with his profile");
+  if (!homeGraph || !homeGraph.author || homeGraph.author["@type"] !== "Person" || homeGraph.author.name !== "Sam Mollaei" || !Array.isArray(homeGraph.author.sameAs) || homeGraph.author.sameAs.length !== 1 || homeGraph.author.sameAs[0] !== publisherProfile) fail("home page WebSite data must name the author with his profile");
   if (!setup.includes("DISABLE_TELEMETRY=1") || !setup.includes(reviewLine)) fail("SKILL.md is missing the telemetry switch or the attorney-review line");
   const readme = readFileSync(join(root, "README.md"), "utf8");
   if (!readme.includes(publisherLine) || !readme.includes(reviewLine)) fail("README is missing the publisher or attorney-review line");
