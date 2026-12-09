@@ -879,7 +879,7 @@ The ${model.skillCount} skill names: ${names}.
 
 3. Check that Node.js 18 or later is installed (node --version). If it is missing, tell the user to install it from https://nodejs.org and stop.
 
-4. Install. Replace AGENT with your own agent name: claude-code, codex or cursor.
+4. Install with the command below. Do not use another installer and do not copy the files by hand. Replace AGENT with your own agent name: claude-code, codex or cursor.
 
 \`\`\`bash
 DISABLE_TELEMETRY=1 npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill '*' --agent AGENT --global --yes --copy
