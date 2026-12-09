@@ -30,7 +30,7 @@ Run it exactly as written: it names the 24 skills, so do not swap in a wildcard.
 
 The command needs network access and writes outside the workspace. If your sandbox blocks it, ask for permission, or give the user the command to run in their own terminal.
 
-5. Count the installed skill folders. Tell the user the number and the folder. If it is not 24 and nothing was skipped, say what failed. Do not report an install you have not checked.
+5. Check the result yourself. Read the installer's output for failures: it can exit without an error even when it installed nothing. Then count the installed folders that contain a SKILL.md file. Tell the user the number and the folder. If it is not 24 and nothing was skipped, say what failed. Do not report an install you have not checked.
 
 6. Tell the user how to start. Skills may need a new session to load. In Claude Code they type /morning. In Codex they type $morning. For a guided start, run law-firm-setup.
 
