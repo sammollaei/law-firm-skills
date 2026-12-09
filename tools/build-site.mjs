@@ -14,6 +14,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const checkOnly = process.argv.includes("--check");
 const origin = "https://lawfirmskills.com";
 const repo = "https://github.com/sammollaei/law-firm-skills";
+const publisherProfile = "https://x.com/SamMollaeiEsq";
 const publisherLine = "Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.";
 const reviewLine = "Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.";
 const colophon = "Not legal advice. Verify AI output before it touches a client file.";
@@ -173,7 +174,7 @@ function footer() {
 <a href="terms.html">Terms</a>
 <a href="support.html">Support</a>
 </nav>
-<p>${esc(publisherLine)} More from Sam at <a href="https://ai.tovlaw.com/">ai.tovlaw.com</a>.</p>
+<p>${esc(publisherLine).replace("Sam Mollaei", `<a href="${publisherProfile}" rel="me">Sam Mollaei</a>`)} More from Sam at <a href="https://ai.tovlaw.com/">ai.tovlaw.com</a>.</p>
 <p>${esc(reviewLine)}</p>
 </div>
 </footer>`;
@@ -444,7 +445,7 @@ ${rows(model.grouped.get(group.id))}
 </div>`).join("\n");
   const body = `<section class="hero">
 <h1>Free AI skills to run, manage and grow your law firm</h1>
-<p class="stand">${model.skillCount} skills for lawyers and law firm owners. Install in Claude Code or Codex with one line, or copy <a href="${repo}/releases/tag/v${model.version}">any skill's prompt</a> into Claude, ChatGPT, Gemini or Grok.</p>
+<p class="stand">${model.skillCount} skills for lawyers and law firm owners. Install in Claude Code or Codex with one line, or copy any skill's prompt into Claude, ChatGPT, Gemini or Grok.</p>
 <div class="install" id="install">
 <p class="install-label">In your agent's chat, send:</p>
 <div class="install-line">
@@ -859,7 +860,7 @@ function sitemap(model) {
 function homeMarkdown(model) {
   return `# Free AI skills to run, manage and grow your law firm
 
-${model.skillCount} skills for lawyers and law firm owners. Install in Claude Code or Codex with one line, or copy [any skill's prompt](${repo}/releases/tag/v${model.version}) into Claude, ChatGPT, Gemini or Grok.
+${model.skillCount} skills for lawyers and law firm owners. Install in Claude Code or Codex with one line, or copy any skill's prompt into Claude, ChatGPT, Gemini or Grok.
 
 In your agent's chat, send:
 
@@ -1161,6 +1162,10 @@ function assertSite(model) {
   for (const phrase of requiredPrivacy) if (!privacy.includes(phrase)) fail(`privacy missing: ${phrase}`);
   const terms = files.get("docs/terms.html");
   if (!terms.includes("does not replace those terms, guarantee a particular result")) fail("terms disclaimer changed");
+  for (const [path, body] of files) {
+    if (path.endsWith(".html") && !movedPages.some((name) => path === `docs/${name}.html`) && !body.includes(`Published by <a href="${publisherProfile}" rel="me">Sam Mollaei</a>.`)) fail(`${path}: footer must link the publisher's name to his profile`);
+  }
+  if (files.get("docs/index.html").includes("releases/tag")) fail("home page must not link the release from the second line");
   if (!terms.includes(publisherLine) || !terms.includes(reviewLine)) fail("terms missing required lines");
   const banned = [/testimonial/i, /clients say/i, /#1\b/, /\bEsq\b/, /10 law firms/i];
   for (const [path, body] of files) {

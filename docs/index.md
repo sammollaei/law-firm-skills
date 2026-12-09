@@ -1,6 +1,6 @@
 # Free AI skills to run, manage and grow your law firm
 
-24 skills for lawyers and law firm owners. Install in Claude Code or Codex with one line, or copy [any skill's prompt](https://github.com/sammollaei/law-firm-skills/releases/tag/v0.5.3) into Claude, ChatGPT, Gemini or Grok.
+24 skills for lawyers and law firm owners. Install in Claude Code or Codex with one line, or copy any skill's prompt into Claude, ChatGPT, Gemini or Grok.
 
 In your agent's chat, send:
 
