@@ -15,7 +15,7 @@ const checkOnly = process.argv.includes("--check");
 const origin = "https://lawfirmskills.com";
 const repo = "https://github.com/sammollaei/law-firm-skills";
 const publisherProfile = "https://x.com/SamMollaeiEsq";
-const bylineText = "Built and maintained by Sam Mollaei";
+const bylineText = "By Sam Mollaei, Esq., lawyer and owner of 10 law firms";
 const publisherLine = "Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.";
 const reviewLine = "Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.";
 const colophon = "Not legal advice. Verify AI output before it touches a client file.";
@@ -455,7 +455,7 @@ ${rows(model.grouped.get(group.id))}
 </div>
 <p class="fine"><span class="copy-status" id="home-install-status" role="status"></span> Your agent installs all ${model.skillCount} skills. Codex may ask you to approve the install. Then type <code>/morning</code> in Claude Code or <code>$morning</code> in Codex.</p>
 </div>
-<a class="byline" href="${publisherProfile}" rel="me"><img src="sam-mollaei.jpg" width="40" height="40" alt="Sam Mollaei"><span>${esc(bylineText)}</span></a>
+<a class="byline" href="${publisherProfile}" target="_blank" rel="me noopener"><img src="sam-mollaei.jpg" width="48" height="48" alt="Sam Mollaei"><span>${esc(bylineText)}</span></a>
 </section>
 <section class="section" id="skills">
 <h2>What you get</h2>
@@ -1168,12 +1168,13 @@ function assertSite(model) {
     if (path.endsWith(".html") && !movedPages.some((name) => path === `docs/${name}.html`) && !body.includes(`Published by <a href="${publisherProfile}" rel="me">Sam Mollaei</a>.`)) fail(`${path}: footer must link the publisher's name to his profile`);
   }
   const heroSections = home.match(/<section class="hero">[\s\S]*?<\/section>/g) || [];
-  const bylineHtml = `<a class="byline" href="${publisherProfile}" rel="me"><img src="sam-mollaei.jpg" width="40" height="40" alt="Sam Mollaei"><span>${esc(bylineText)}</span></a>`;
+  const bylineHtml = `<a class="byline" href="${publisherProfile}" target="_blank" rel="me noopener"><img src="sam-mollaei.jpg" width="48" height="48" alt="Sam Mollaei"><span>${esc(bylineText)}</span></a>`;
   if (heroSections.length !== 1 || !heroSections[0].endsWith(`</div>\n${bylineHtml}\n</section>`) || home.split('class="byline"').length !== 2) fail("the home page's first section must end with the install box followed by the one byline with the publisher's photo");
   if (!existsSync(join(root, "docs", "sam-mollaei.jpg"))) fail("docs/sam-mollaei.jpg is missing");
   if (files.get("docs/index.html").includes("releases/tag")) fail("home page must not link the release from the second line");
   if (!terms.includes(publisherLine) || !terms.includes(reviewLine)) fail("terms missing required lines");
-  const banned = [/testimonial/i, /clients say/i, /#1\b/, /\bEsq\b/, /10 law firms/i];
+  // Sam, 2026-12-09: "Esq" and "10 law firms" are allowed; he removed that part of this rule.
+  const banned = [/testimonial/i, /clients say/i, /#1\b/];
   for (const [path, body] of files) {
     if (typeof body !== "string" || !path.endsWith(".html")) continue;
     const h1 = body.match(/<h1[\s>]/g) || [];

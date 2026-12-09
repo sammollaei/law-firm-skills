@@ -105,7 +105,7 @@ p { margin: 0 0 16px; text-wrap: pretty; }
 .install-line button.copy { padding: 10px 22px; box-shadow: none; flex: none; }
 .install .fine { margin: 12px 0 0; }
 .byline { display: inline-flex; align-items: center; gap: 12px; margin-top: 32px; min-height: 44px; color: var(--muted); font-size: var(--t-sm); text-decoration: none; }
-.byline img { flex: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: var(--tint); }
+.byline img { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: var(--tint); box-shadow: 0 0 0 1px #d2d2d7; }
 .byline:hover { color: #0071e3; }
 .byline:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
