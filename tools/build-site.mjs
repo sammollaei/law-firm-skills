@@ -1129,7 +1129,7 @@ function assertSite(model) {
   if (blocks.length !== 1 || count(setup, /```/g) !== 2) fail("SKILL.md must hold exactly one code block");
   if (setup.includes("~~~") || /^(?: {4}|\t)/m.test(setup) || /<(pre|code)\b/i.test(setup)) fail("SKILL.md must not hold a second code block (tilde fence, indented block or HTML)");
   if (blocks[0].replace(/^```[a-z]*\n/, "").replace(/\n```$/, "") !== expectedCommand) fail("SKILL.md's code block must be the one install command, naming exactly the folders under skills/");
-  if (count(setup, /\bnpx\b/g) !== 1 || count(setup, /\bskills@/g) !== 1) fail("SKILL.md must hold exactly one install command");
+  if (setup.split("npx").length !== 2 || setup.split("skills@").length !== 2) fail("SKILL.md must hold exactly one install command");
   const menuHrefs = groupOrder.flatMap((id) => model.grouped.get(id)).map((skill) => `${pageFor(skill.name)} /${skill.name}`);
   if (menuHrefs.length !== model.skills.length) fail("the Skills menu groups do not cover every skill");
   menuHrefs.push(`skills.html All ${model.skillCount} skills on one page`);
