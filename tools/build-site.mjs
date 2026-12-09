@@ -1127,6 +1127,7 @@ function assertSite(model) {
   const blocks = setup.match(/```[a-z]*\n[\s\S]*?\n```/g) || [];
   const expectedCommand = `DISABLE_TELEMETRY=1 npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill ${skillNames} --agent AGENT --global --yes --copy`;
   if (blocks.length !== 1 || count(setup, /```/g) !== 2) fail("SKILL.md must hold exactly one code block");
+  if (setup.includes("~~~") || /^(?: {4}|\t)/m.test(setup) || /<(pre|code)\b/i.test(setup)) fail("SKILL.md must not hold a second code block (tilde fence, indented block or HTML)");
   if (blocks[0].replace(/^```[a-z]*\n/, "").replace(/\n```$/, "") !== expectedCommand) fail("SKILL.md's code block must be the one install command, naming exactly the folders under skills/");
   if (count(setup, /\bnpx\b/g) !== 1 || count(setup, /\bskills@/g) !== 1) fail("SKILL.md must hold exactly one install command");
   const menuHrefs = groupOrder.flatMap((id) => model.grouped.get(id)).map((skill) => `${pageFor(skill.name)} /${skill.name}`);
@@ -1139,7 +1140,7 @@ function assertSite(model) {
     if (count(body, /class="menu"/g) !== 1) fail(`${path}: expected one Skills menu on the page`);
     const menus = headers[0].match(/<details class="menu">[\s\S]*?<\/details>/g) || [];
     if (menus.length !== 1) fail(`${path}: the site header must hold the one Skills menu`);
-    const anchors = [...menus[0].matchAll(/<a\b[^>]*\bhref="([^"]*)"[^>]*>([^<]*)<\/a>/g)].map((match) => `${match[1]} ${match[2]}`);
+    const anchors = [...menus[0].matchAll(/<a(?: class="menu-all")? href="([^"]*)">([^<]*)<\/a>/g)].map((match) => `${match[1]} ${match[2]}`);
     if (count(menus[0], /<a\b/g) !== menuHrefs.length || anchors.join("\n") !== menuHrefs.join("\n")) fail(`${path}: the Skills menu must link each skill once, in group order, then the full list`);
   }
   if (!setup.includes("DISABLE_TELEMETRY=1") || !setup.includes(reviewLine)) fail("SKILL.md is missing the telemetry switch or the attorney-review line");
