@@ -873,7 +873,7 @@ The ${model.skillCount} skill names: ${names}.
 
 ## If you can run shell commands
 
-1. Find the folder you load this user's own skills from, so the skills work in every project. Claude Code uses ~/.claude/skills.
+1. Find the folder the installer writes this user's own skills to, so the skills work in every project. Claude Code: $CLAUDE_CONFIG_DIR/skills when that variable is set, otherwise ~/.claude/skills. Codex: ~/.agents/skills. Cursor: ~/.cursor/skills.
 
 2. Check that folder for name clashes. If a folder with one of the ${model.skillCount} names already exists, do not overwrite it. Tell the user which names clash and ask whether to replace them or skip them. With no clashes, go on without asking.
 
