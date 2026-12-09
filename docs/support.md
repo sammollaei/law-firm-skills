@@ -6,7 +6,68 @@ Skip to content
 
 Law Firm Skills
 
-Skills (skills.html)
+Skills
+
+Run the day
+
+- /morning (morning.html)
+
+- /email (email.html)
+
+- /todoist (todoist.html)
+
+- /meeting-prep (meeting.html)
+
+- /meeting (meeting-review.html)
+
+- /follow-up (follow-up.html)
+
+Manage the firm
+
+- /handoff (handoff.html)
+
+- /playbook (playbook.html)
+
+- /evaluate-team (evaluate-team.html)
+
+- /fix (fix.html)
+
+- /verify (verify.html)
+
+- /law-firm-build (law-firm-build.html)
+
+Grow the firm
+
+- /decide (decide.html)
+
+- /next (next.html)
+
+- /blind-spot (blind-spot.html)
+
+- /scale-plan (scale-plan.html)
+
+- /profit-plan (profit-plan.html)
+
+- /ship-or-kill (ship-or-kill.html)
+
+- /weekend (weekend.html)
+
+- /learn-from-the-best (learn-from-the-best.html)
+
+Stay informed
+
+- /watch (watch.html)
+
+- /link-review (link-review.html)
+
+- /friday (friday.html)
+
+Start here
+
+- /law-firm-setup (law-firm-setup.html)
+
+All 24 skills on one page
+
 GitHub (https://github.com/sammollaei/law-firm-skills)
 
 # Get help

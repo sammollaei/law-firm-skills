@@ -124,13 +124,37 @@ function num(index) {
   return `&#167; ${String(index + 1).padStart(2, "0")}`;
 }
 
+// Set once in build(), so every page's header can list the skills.
+let navModel = null;
+const groupOrder = ["run", "manage", "grow", "informed", "start"];
+
+function skillsMenu() {
+  if (!navModel) return `<a href="skills.html">Skills</a>`;
+  const groups = groupOrder.map((id) => navModel.groups.find((group) => group.id === id));
+  const columns = groups.map((group) => `<div class="menu-group">
+<p>${esc(group.title)}</p>
+<ul>
+${navModel.grouped.get(group.id).map((skill) => `<li><a href="${pageFor(skill.name)}">/${esc(skill.name)}</a></li>`).join("\n")}
+</ul>
+</div>`).join("\n");
+  return `<details class="menu">
+<summary>Skills</summary>
+<div class="menu-panel">
+<div class="menu-groups">
+${columns}
+</div>
+<a class="menu-all" href="skills.html">All ${navModel.skillCount} skills on one page</a>
+</div>
+</details>`;
+}
+
 function header() {
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="wrap header-inner">
 <a class="brand" href="./">Law Firm Skills</a>
 <nav aria-label="Main">
-<a href="skills.html">Skills</a>
+${skillsMenu()}
 <a href="${repo}">GitHub</a>
 </nav>
 </div>
@@ -413,15 +437,14 @@ function faqs() {
 function home(model) {
   const faq = faqs();
   const faqHtml = faq.map(([q, a]) => `<details><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join("\n");
-  const order = ["run", "manage", "grow", "informed", "start"];
-  const groups = order.map((id) => model.groups.find((group) => group.id === id));
+  const groups = groupOrder.map((id) => model.groups.find((group) => group.id === id));
   const list = groups.map((group) => `<div class="skill-group" id="${group.id}">
 <h3>${esc(group.title)}</h3>
 ${rows(model.grouped.get(group.id))}
 </div>`).join("\n");
   const body = `<section class="hero">
 <h1>Free AI skills to run, manage and grow your law firm</h1>
-<p class="stand">${model.skillCount} skills for lawyers and law firm owners. They work in Claude Code and Codex.</p>
+<p class="stand">${model.skillCount} skills for lawyers and law firm owners. Install in Claude Code or Codex with one line, or copy <a href="${repo}/releases/tag/v${model.version}">any skill's prompt</a> into Claude, ChatGPT, Gemini or Grok.</p>
 <div class="install" id="install">
 <p class="install-label">In your agent's chat, send:</p>
 <div class="install-line">
@@ -836,7 +859,7 @@ function sitemap(model) {
 function homeMarkdown(model) {
   return `# Free AI skills to run, manage and grow your law firm
 
-${model.skillCount} skills for lawyers and law firm owners. They work in Claude Code and Codex.
+${model.skillCount} skills for lawyers and law firm owners. Install in Claude Code or Codex with one line, or copy [any skill's prompt](${repo}/releases/tag/v${model.version}) into Claude, ChatGPT, Gemini or Grok.
 
 In your agent's chat, send:
 
@@ -1024,6 +1047,7 @@ ${reviewLine}
 
 function build() {
   const model = buildModel();
+  navModel = model;
   const og = {
     morning: ["preview-morning.png", "Work through today's tasks with the morning workflow. A fictional trial with no mailbox. Published by Sam Mollaei."],
     "meeting-prep": ["preview-meeting.png", "Prepare for a meeting with the meeting-prep workflow. A fictional brief. Published by Sam Mollaei."],
@@ -1091,13 +1115,22 @@ function assertSite(model) {
     if (!hero.includes(phrase)) fail(`first screen missing: ${phrase}`);
   }
   if (!hero.includes(setupLine)) fail("first screen is missing the one-line install");
-  const homeWords = home.replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+  const homeMain = home.slice(home.indexOf("<main"), home.indexOf("</main>"));
+  const homeWords = homeMain.replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
   if (homeWords > 700) fail(`home page is ${homeWords} words, over 700`);
   for (const skill of model.skills) if (!home.includes(`/${skill.name}</code>`)) fail(`home is missing /${skill.name}`);
   const setup = files.get("docs/SKILL.md");
   for (const skill of model.skills) if (!setup.includes(skill.name)) fail(`SKILL.md is missing ${skill.name}`);
   if (!setup.includes("Node.js 22.20")) fail("SKILL.md must state the installer's Node.js 22.20 requirement");
-  if (setup.includes("'*'")) fail("SKILL.md must name the skills, not use the wildcard");
+  if (setup.includes("*")) fail("SKILL.md must name the skills, not use a wildcard");
+  const setupCommands = setup.split("\n").filter((line) => line.includes("skills@1.7.2 add"));
+  if (setupCommands.length !== 1) fail("SKILL.md must hold exactly one install command");
+  const named = (setupCommands[0].match(/--skill (.+?) --agent/) || [])[1] || "";
+  if (named !== skillNames) fail("SKILL.md's install command must name exactly the folders under skills/");
+  for (const [path, body] of files) {
+    if (!path.endsWith(".html") || movedPages.some((name) => path === `docs/${name}.html`)) continue;
+    for (const skill of model.skills) if (!body.includes(`<li><a href="${pageFor(skill.name)}">/${skill.name}</a></li>`)) fail(`${path}: Skills menu is missing /${skill.name}`);
+  }
   if (!setup.includes("DISABLE_TELEMETRY=1") || !setup.includes(reviewLine)) fail("SKILL.md is missing the telemetry switch or the attorney-review line");
   const readme = readFileSync(join(root, "README.md"), "utf8");
   if (!readme.includes(publisherLine) || !readme.includes(reviewLine)) fail("README is missing the publisher or attorney-review line");

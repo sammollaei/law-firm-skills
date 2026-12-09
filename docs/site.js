@@ -21,6 +21,19 @@
     });
   });
 
+  var menu = document.querySelector("details.menu");
+  if (menu) {
+    document.addEventListener("click", function (event) {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary").focus();
+      }
+    });
+  }
+
   var filter = document.getElementById("skill-filter");
   if (!filter) return;
   var status = document.getElementById("filter-status");
