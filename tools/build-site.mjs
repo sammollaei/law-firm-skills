@@ -114,7 +114,9 @@ function installCommand(name) {
   return `npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill ${name} --agent claude-code codex --copy`;
 }
 
-const installAll = "npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill '*' --agent claude-code codex --copy";
+// Name every skill: the installer's '*' wildcard would also pick up docs/SKILL.md, the site's setup file.
+const skillNames = readdirSync(join(root, "skills")).filter((name) => existsSync(join(root, "skills", name, "SKILL.md"))).sort().join(" ");
+const installAll = `npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill ${skillNames} --agent claude-code codex --copy`;
 const setupLine = `set up ${origin}/SKILL.md`;
 const movedPages = ["about", "for-firm-owners", "for-solo-lawyers", "for-staff"];
 
@@ -882,10 +884,10 @@ The ${model.skillCount} skill names: ${names}.
 4. Install with the command below. Do not use another installer and do not copy the files by hand. Replace AGENT with your own agent name: claude-code, codex or cursor.
 
 \`\`\`bash
-DISABLE_TELEMETRY=1 npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill '*' --agent AGENT --global --yes --copy
+DISABLE_TELEMETRY=1 npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill ${skillNames} --agent AGENT --global --yes --copy
 \`\`\`
 
-To skip names the user wants to keep, replace '*' with the names to install, separated by spaces. Keep DISABLE_TELEMETRY=1; it turns off the installer's anonymous usage report.
+Run it exactly as written: it names the ${model.skillCount} skills, so do not swap in a wildcard. To skip names the user wants to keep, delete them from the command. Keep DISABLE_TELEMETRY=1; it turns off the installer's anonymous usage report.
 
 The command needs network access and writes outside the workspace. If your sandbox blocks it, ask for permission, or give the user the command to run in their own terminal.
 
@@ -1094,6 +1096,7 @@ function assertSite(model) {
   for (const skill of model.skills) if (!home.includes(`/${skill.name}</code>`)) fail(`home is missing /${skill.name}`);
   const setup = files.get("docs/SKILL.md");
   for (const skill of model.skills) if (!setup.includes(skill.name)) fail(`SKILL.md is missing ${skill.name}`);
+  if (setup.includes("'*'")) fail("SKILL.md must name the skills, not use the wildcard");
   if (!setup.includes("DISABLE_TELEMETRY=1") || !setup.includes(reviewLine)) fail("SKILL.md is missing the telemetry switch or the attorney-review line");
   const readme = readFileSync(join(root, "README.md"), "utf8");
   if (!readme.includes(publisherLine) || !readme.includes(reviewLine)) fail("README is missing the publisher or attorney-review line");

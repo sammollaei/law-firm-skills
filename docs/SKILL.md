@@ -23,10 +23,10 @@ The 24 skill names: blind-spot, decide, email, evaluate-team, fix, follow-up, fr
 4. Install with the command below. Do not use another installer and do not copy the files by hand. Replace AGENT with your own agent name: claude-code, codex or cursor.
 
 ```bash
-DISABLE_TELEMETRY=1 npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill '*' --agent AGENT --global --yes --copy
+DISABLE_TELEMETRY=1 npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill blind-spot decide email evaluate-team fix follow-up friday handoff law-firm-build law-firm-setup learn-from-the-best link-review meeting meeting-prep morning next playbook profit-plan scale-plan ship-or-kill todoist verify watch weekend --agent AGENT --global --yes --copy
 ```
 
-To skip names the user wants to keep, replace '*' with the names to install, separated by spaces. Keep DISABLE_TELEMETRY=1; it turns off the installer's anonymous usage report.
+Run it exactly as written: it names the 24 skills, so do not swap in a wildcard. To skip names the user wants to keep, delete them from the command. Keep DISABLE_TELEMETRY=1; it turns off the installer's anonymous usage report.
 
 The command needs network access and writes outside the workspace. If your sandbox blocks it, ask for permission, or give the user the command to run in their own terminal.
 

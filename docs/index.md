@@ -38,6 +38,6 @@ Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide 
 Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.
 
 Catalog: https://lawfirmskills.com/skills.html
-Manual install: npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill '*' --agent claude-code codex --copy
+Manual install: npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill blind-spot decide email evaluate-team fix follow-up friday handoff law-firm-build law-firm-setup learn-from-the-best link-review meeting meeting-prep morning next playbook profit-plan scale-plan ship-or-kill todoist verify watch weekend --agent claude-code codex --copy
 
 The skills CLI reports anonymous install telemetry unless you set DISABLE_TELEMETRY=1 or DO_NOT_TRACK=1. A ZIP download does not run that installer.

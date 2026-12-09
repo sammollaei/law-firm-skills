@@ -76,7 +76,7 @@ npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill morning --agent cl
 npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill morning --agent codex --copy
 
 # Install the complete collection for both hosts in this project.
-npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill '*' --agent claude-code codex --copy
+npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill blind-spot decide email evaluate-team fix follow-up friday handoff law-firm-build law-firm-setup learn-from-the-best link-review meeting meeting-prep morning next playbook profit-plan scale-plan ship-or-kill todoist verify watch weekend --agent claude-code codex --copy
 ```
 
 Run the host from this same project afterward. `--copy` preserves independent
