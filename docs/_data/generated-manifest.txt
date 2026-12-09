@@ -31,9 +31,9 @@ docs/.well-known/agent-skills/watch/SKILL.md
 docs/.well-known/agent-skills/watch/THIRD_PARTY_NOTICES.md
 docs/.well-known/agent-skills/watch/UPSTREAM_LICENSE
 docs/.well-known/agent-skills/weekend/SKILL.md
+docs/SKILL.md
 docs/_data/generated-manifest.txt
 docs/about.html
-docs/about.md
 docs/assets/icon.png
 docs/blind-spot.html
 docs/blind-spot.md
@@ -50,11 +50,8 @@ docs/fix.md
 docs/follow-up.html
 docs/follow-up.md
 docs/for-firm-owners.html
-docs/for-firm-owners.md
 docs/for-solo-lawyers.html
-docs/for-solo-lawyers.md
 docs/for-staff.html
-docs/for-staff.md
 docs/friday.html
 docs/friday.md
 docs/handoff.html

@@ -11,9 +11,10 @@ Not legal advice. Verify AI output before it touches a client file.
 Homepage: https://lawfirmskills.com/
 Icon: https://lawfirmskills.com/icon.png
 Listing images: https://lawfirmskills.com/listings/daily-plan.png https://lawfirmskills.com/listings/meeting-next-steps.png https://lawfirmskills.com/listings/skill-catalog.png
-Publisher: Sam Mollaei (https://lawfirmskills.com/about.html)
+Publisher: Sam Mollaei
 License: MIT
-Install: npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill '*' --agent claude-code codex --copy
+Install: in an agent that can run shell commands, send "set up https://lawfirmskills.com/SKILL.md". The file https://lawfirmskills.com/SKILL.md holds the steps.
+Manual install: npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill '*' --agent claude-code codex --copy
 The skills CLI reports anonymous install telemetry unless you set DISABLE_TELEMETRY=1 or DO_NOT_TRACK=1. A ZIP download does not run that installer.
 
 The file .well-known/agent-skills/index.json supports the draft Agent Skills discovery format, version 0.2.0. This site does not claim that a particular assistant uses it.
@@ -22,11 +23,8 @@ The file .well-known/agent-skills/index.json supports the draft Agent Skills dis
 
 - [Home](https://lawfirmskills.com/): free AI skills to run, manage and grow a law firm
 - [Skills](https://lawfirmskills.com/skills.html): the catalog
-- [Firm owners](https://lawfirmskills.com/for-firm-owners.html)
-- [Solo lawyers](https://lawfirmskills.com/for-solo-lawyers.html)
-- [Staff](https://lawfirmskills.com/for-staff.html)
-- [About](https://lawfirmskills.com/about.html)
-- [Install](https://lawfirmskills.com/installation.md)
+- [Set up](https://lawfirmskills.com/SKILL.md): the file an agent follows to install every skill
+- [Install guide](https://lawfirmskills.com/installation.md)
 - [Compatibility](https://lawfirmskills.com/compatibility.md)
 - [Privacy](https://lawfirmskills.com/privacy.html)
 - [Terms](https://lawfirmskills.com/terms.html)

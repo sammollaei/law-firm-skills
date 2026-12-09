@@ -1,28 +1,28 @@
 # Skills
 
-23 workflows plus law-firm-setup.
+24 skills.
 
-- [Choose a first workflow](https://lawfirmskills.com/law-firm-setup.html): Help a lawyer, law firm owner, or practice manager get started with Law Firm Skills. Choose a first workflow, show a fictional result, and explain supplied-data and already-connected-tool modes. Use when installing this collection or asking how to start. The skill name is law-firm-setup, not a generic setup skill.
-- [Work through today's tasks](https://lawfirmskills.com/morning.html): Review a law firm owner's inbox, messages, calendar, tasks, and operating metrics; complete already-authorized work, verify results, and brief the owner on decisions and gaps. Use for a morning catch-up or daily operating review.
-- [Work an email thread](https://lawfirmskills.com/email.html): Read an email thread, complete the work the user has authorized behind it, verify the result, and prepare an in-thread response. Use for handling law firm email; sends require applicable recipient and content authorization.
-- [Work the task list](https://lawfirmskills.com/todoist.html): Work a selected Todoist task or the user's due and overdue tasks, verify authorized outcomes before completion, and propose or perform permitted rescheduling. Use for task execution; status and audit requests remain read-only.
-- [Prepare for a meeting](https://lawfirmskills.com/meeting.html): Prepare a short law firm meeting brief from the agenda, prior decisions, current commitments, and verified numbers. Identify up to three decisions to obtain without sending messages or changing business systems.
-- [Review a meeting](https://lawfirmskills.com/meeting-review.html): Turn a law firm meeting recording or transcript into verified decisions, clear owners, and proposed actions, then complete only the work the user approves. Use for meeting reviews and action-item execution.
-- [Check what was promised](https://lawfirmskills.com/follow-up.html): Reconcile law firm team commitments against current replies and delivered results, identify blockers, and draft specific follow-ups for approval. Use to check agreed work without automatically sending reminders or closing tasks.
-- [Hand work to the next person](https://lawfirmskills.com/handoff.html): Prepare a brief so another session or authorized colleague can resume a law firm workflow with the decisions, evidence, open questions and next action.
-- [Write the steps down](https://lawfirmskills.com/playbook.html): Turn an established law firm process, approved example, or resolved operational problem into clear instructions with owners, exceptions, and completion evidence. Use for SOPs and handoffs; documenting a procedure does not authorize running it.
-- [Review a role against evidence](https://lawfirmskills.com/evaluate-team.html): Assess law firm team members against verified role expectations and comparable outcomes, disclose missing evidence, and prepare a reviewable performance report. Use for intake, paralegal, attorney, support, or operations role reviews.
-- [Audit a process and repair what you may](https://lawfirmskills.com/fix.html): Audit a defined project or internal process, verify defects, repair authorized reversible issues and rank the rest for a decision.
-- [Check a claim against the record](https://lawfirmskills.com/verify.html): Check completed work against explicit claims and primary evidence, then seek a fresh, independent review by a separately authorized AI reviewer of an approved evidence packet. Report passed, blocked, unverified, or unavailable without treating a success response as outcome proof.
-- [Specify a tool before you build it](https://lawfirmskills.com/law-firm-build.html): Turn a law firm's idea for a tool, workflow, document, or automation into a concrete specification, then implement and verify it after approval. Use when a request needs more than a simple edit or when the user wants to be interviewed first. The skill name is law-firm-build, not a generic build skill.
-- [Compare the options](https://lawfirmskills.com/decide.html): Compare options for a lawyer or law firm owner, test pivotal assumptions, recommend a choice, and state what would change it. Use for decisions, tradeoffs, pros and cons, or a requested quick judgment.
-- [Choose the next action](https://lawfirmskills.com/next.html): Compare the most worthwhile next actions across a lawyer's or law firm owner's active priorities, recommend one, or explain when to wait or stop. Use for prioritization across projects rather than execution of a chosen task.
-- [Find what is blocking a goal](https://lawfirmskills.com/blind-spot.html): Find overlooked assumptions and binding bottlenecks preventing a law firm from reaching a goal. Use for goal-level diagnosis, testing a growth premise, or deciding which constraint to tackle before building or hiring.
-- [Model a growth plan](https://lawfirmskills.com/scale-plan.html): Work backward from a law firm's growth target to model required demand, delivery capacity, cash timing, quality constraints, and owner workload. Use for growth planning across hourly, flat-fee, contingency, subscription, referral, or mixed practices.
-- [Separate profit from collected fees](https://lawfirmskills.com/profit-plan.html): Reconcile a law firm's accounting profit, collected fees, acquisition costs, and matter-cohort economics to propose evidence-based improvements. Use for practice profitability reviews and profit targets; analysis does not authorize financial actions.
-- [Continue, pause, or stop](https://lawfirmskills.com/ship-or-kill.html): Choose which projects to continue, pause or stop using a 90-day review of measured outcomes and current recommendations.
-- [Review one bottleneck](https://lawfirmskills.com/weekend.html): Choose one operational bottleneck for a focused weekend review, check the evidence and prepare a Monday decision brief.
-- [Study documented examples](https://lawfirmskills.com/learn-from-the-best.html): Study documented examples of one practice, compare them with the current workflow and propose up to three measurable improvements.
-- [Review a video](https://lawfirmskills.com/watch.html): Review a video using its transcript and visual evidence, extract useful ideas, and assess their relevance to a law firm's work. Use for training videos, software demos, webinars, or a question about a specific recording.
-- [Decide if a link is worth time](https://lawfirmskills.com/link-review.html): Evaluate articles, posts, repositories, tools, and other links against a law firm's goals and existing workflows. Recommend applying, scheduling, saving, skipping, or treating the source as unverified; use when the user asks whether a resource is worth their time.
-- [Review the week's saved links](https://lawfirmskills.com/friday.html): Review a lawyer's or law firm owner's saved links for a selected week, evaluate their practical value, and deliver a weekly reading and ideas report. Use for a Friday saved-links review; recommendations do not execute themselves.
+- [/law-firm-setup](https://lawfirmskills.com/law-firm-setup.html) - Picks your first skill and walks you through it on a made-up example.
+- [/morning](https://lawfirmskills.com/morning.html) - Reviews your inbox, messages and dashboards, completes the work you've authorized, and briefs you on what needs your attention.
+- [/email](https://lawfirmskills.com/email.html) - Reads an email thread, does the work behind it, and drafts the reply in the same thread.
+- [/todoist](https://lawfirmskills.com/todoist.html) - Works through your due and overdue tasks, verifies what's done, and reschedules the rest.
+- [/meeting-prep](https://lawfirmskills.com/meeting.html) - Builds a short brief before a meeting: the agenda, past decisions, open commitments and the numbers.
+- [/meeting](https://lawfirmskills.com/meeting-review.html) - Turns a meeting recording into clear decisions and proposed actions, then completes the work you approve.
+- [/follow-up](https://lawfirmskills.com/follow-up.html) - Checks what your team promised against what was delivered and drafts the follow-ups.
+- [/handoff](https://lawfirmskills.com/handoff.html) - Writes a brief so the next person or session can pick up the work without asking you.
+- [/playbook](https://lawfirmskills.com/playbook.html) - Turns a process your firm already runs into written steps with owners and exceptions.
+- [/evaluate-team](https://lawfirmskills.com/evaluate-team.html) - Reviews a team member against their role and the evidence, and says what's missing.
+- [/fix](https://lawfirmskills.com/fix.html) - Audits a project or process, repairs what's safe to repair, and ranks the rest for your decision.
+- [/verify](https://lawfirmskills.com/verify.html) - Checks finished work against the evidence, then has a second AI review it.
+- [/law-firm-build](https://lawfirmskills.com/law-firm-build.html) - Turns an idea into a clear specification, then builds and verifies it after your approval.
+- [/decide](https://lawfirmskills.com/decide.html) - Compares your options, tests the assumptions behind them, and recommends one.
+- [/next](https://lawfirmskills.com/next.html) - Weighs the next actions across your projects and recommends one, or tells you to wait or stop.
+- [/blind-spot](https://lawfirmskills.com/blind-spot.html) - Uncovers the overlooked assumptions and bottlenecks holding back a goal and says what to tackle first.
+- [/scale-plan](https://lawfirmskills.com/scale-plan.html) - Works backward from a growth target to the leads, staff and cash it takes.
+- [/profit-plan](https://lawfirmskills.com/profit-plan.html) - Separates real profit from collected fees and shows where to improve it.
+- [/ship-or-kill](https://lawfirmskills.com/ship-or-kill.html) - Reviews 90 days of results and says which projects to continue, pause or stop.
+- [/weekend](https://lawfirmskills.com/weekend.html) - Takes one bottleneck, checks the evidence, and hands you a decision brief for Monday.
+- [/learn-from-the-best](https://lawfirmskills.com/learn-from-the-best.html) - Studies how top performers do one thing and proposes up to three changes for your firm.
+- [/watch](https://lawfirmskills.com/watch.html) - Reviews a video, pulls out the useful ideas, and explains how they apply to your firm.
+- [/link-review](https://lawfirmskills.com/link-review.html) - Evaluates an article, post, repo or tool and tells you whether to use it, save it or skip it.
+- [/friday](https://lawfirmskills.com/friday.html) - Reviews your saved links and delivers a weekly report on which ideas deserve your attention.

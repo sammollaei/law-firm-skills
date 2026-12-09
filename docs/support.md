@@ -4,21 +4,9 @@ Support | Law Firm Skills
 
 Skip to content
 
-Law Firm SkillsFree AI skills for law firms
-By Sam Mollaei
+Law Firm Skills
 
 Skills (skills.html)
-Install (installation.md)
-For firms (for-firm-owners.html)
-About
-GitHub
-
-Menu
-
-About (about.html)
-For solo lawyers (for-solo-lawyers.html)
-For staff (for-staff.html)
-Privacy (privacy.html)
 GitHub (https://github.com/sammollaei/law-firm-skills)
 
 # Get help
@@ -44,34 +32,13 @@ Include the platform and version, skill name, steps to reproduce, expected resul
 
 Tell us which workflow helped and what remained difficult. Use fictional or anonymized examples that you have permission to share. A screenshot or claim is not permission to publish someone else's information.
 
-## Law Firm Skills
-
-Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.
-ai.tovlaw.com (https://ai.tovlaw.com/)
-Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.
-
-## Library
-
 Skills (skills.html)
-Install (installation.md)
-Changelog (releases.md)
-llms.txt (llms.txt)
-skills.json (skills.json)
-
-## Who it is for
-
-Firm owners (for-firm-owners.html)
-Solo lawyers (for-solo-lawyers.html)
-Staff and admin (for-staff.html)
-About (about.html)
 GitHub (https://github.com/sammollaei/law-firm-skills)
-
-## Notices
-
+Changelog (releases.md)
+Compatibility (compatibility.md)
 Privacy (privacy.html)
 Terms (terms.html)
 Support (support.html)
-Compatibility (compatibility.md)
-Third-party notices (https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/THIRD_PARTY_NOTICES.md)
 
-Not legal advice. Verify AI output before it touches a client file.
+Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services. More from Sam at ai.tovlaw.com (https://ai.tovlaw.com/).
+Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.

@@ -26,7 +26,7 @@ ROOT_FILES = {"README.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "CONTRIBUTING.md
 DOCS = {"installation.md", "configuration.md", "compatibility.md", "releases.md",
         "styles.css", "site.js", ".nojekyll", "robots.txt", "CNAME",
         "launch-kit.md", "validation.md", "claude-submission.md",
-        "_data/catalog.json",
+        "_data/catalog.json", "_data/lines.json",
         "preview-home.png", "preview-morning.png", "preview-meeting.png", "preview-handoff.png"}
 INTERNAL = {"launch-kit.md", "validation.md", "claude-submission.md"}
 MANIFEST = "docs/_data/generated-manifest.txt"
@@ -178,7 +178,8 @@ def check(root=ROOT):
                     raise ValueError("default prompt must name this skill")
             except (ValueError, IndexError, TypeError) as exc:
                 errors.append(f"invalid UI metadata: {item}: {exc}")
-        if path.name == "SKILL.md":
+        # docs/SKILL.md is the site's setup file, not a skill in the collection.
+        if path.name == "SKILL.md" and item != "docs/SKILL.md":
             try:
                 fm = metadata(text)
                 if fm["name"] != path.parent.name or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", fm["name"]):
