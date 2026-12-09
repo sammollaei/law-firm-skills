@@ -104,6 +104,10 @@ p { margin: 0 0 16px; text-wrap: pretty; }
 .install-line pre { flex: 1; margin: 0; padding: 0; background: none; border-radius: 0; font-size: var(--t-body); display: flex; align-items: center; user-select: all; }
 .install-line button.copy { padding: 10px 22px; box-shadow: none; flex: none; }
 .install .fine { margin: 12px 0 0; }
+.byline { display: inline-flex; align-items: center; gap: 12px; margin-top: 32px; min-height: 44px; color: var(--muted); font-size: var(--t-sm); text-decoration: none; }
+.byline img { flex: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: var(--tint); }
+.byline:hover { color: #0071e3; }
+.byline:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
 .chip, .chips a, .chips span { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 14px; border-radius: 980px; background: var(--tint); color: var(--muted); font-size: var(--t-sm); text-decoration: none; }
 .btn, button.copy {

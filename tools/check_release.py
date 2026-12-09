@@ -27,7 +27,8 @@ DOCS = {"installation.md", "configuration.md", "compatibility.md", "releases.md"
         "styles.css", "site.js", ".nojekyll", "robots.txt", "CNAME",
         "launch-kit.md", "validation.md", "claude-submission.md",
         "_data/catalog.json", "_data/lines.json",
-        "preview-home.png", "preview-morning.png", "preview-meeting.png", "preview-handoff.png"}
+        "preview-home.png", "preview-morning.png", "preview-meeting.png", "preview-handoff.png",
+        "sam-mollaei.jpg"}
 INTERNAL = {"launch-kit.md", "validation.md", "claude-submission.md"}
 MANIFEST = "docs/_data/generated-manifest.txt"
 PREVIEWS = {f"docs/{name}" for name in (
@@ -151,6 +152,11 @@ def check(root=ROOT):
                     errors.append(f"listing image too small: {item}")
             else:
                 errors.append(f"unclassified PNG: {item}")
+            continue
+        if item == "docs/sam-mollaei.jpg":
+            body = path.read_bytes()
+            if body[:3] != b"\xff\xd8\xff" or not 1024 <= len(body) <= 64 * 1024:
+                errors.append(f"invalid publisher photo (JPEG, 1 to 64 KiB): {item}")
             continue
         try:
             text = path.read_text(encoding="utf-8")
