@@ -1129,15 +1129,18 @@ function assertSite(model) {
   if (blocks.length !== 1 || count(setup, /```/g) !== 2) fail("SKILL.md must hold exactly one code block");
   if (blocks[0].replace(/^```[a-z]*\n/, "").replace(/\n```$/, "") !== expectedCommand) fail("SKILL.md's code block must be the one install command, naming exactly the folders under skills/");
   if (count(setup, /\bnpx\b/g) !== 1 || count(setup, /\bskills@/g) !== 1) fail("SKILL.md must hold exactly one install command");
-  const menuLinks = groupOrder.flatMap((id) => model.grouped.get(id)).map((skill) => `<li><a href="${pageFor(skill.name)}">/${skill.name}</a></li>`);
-  if (menuLinks.length !== model.skills.length) fail("the Skills menu groups do not cover every skill");
+  const menuHrefs = groupOrder.flatMap((id) => model.grouped.get(id)).map((skill) => `${pageFor(skill.name)} /${skill.name}`);
+  if (menuHrefs.length !== model.skills.length) fail("the Skills menu groups do not cover every skill");
+  menuHrefs.push(`skills.html All ${model.skillCount} skills on one page`);
   for (const [path, body] of files) {
     if (!path.endsWith(".html") || movedPages.some((name) => path === `docs/${name}.html`)) continue;
-    const menus = body.match(/<details class="menu">[\s\S]*?<\/details>/g) || [];
-    if (menus.length !== 1) fail(`${path}: expected one Skills menu, found ${menus.length}`);
-    const found = menus[0].match(/<li><a href="[^"]*">[^<]*<\/a><\/li>/g) || [];
-    if (found.join("\n") !== menuLinks.join("\n")) fail(`${path}: the Skills menu must link each skill once, in group order`);
-    if (body.indexOf(menus[0]) > body.indexOf("</header>")) fail(`${path}: the Skills menu must sit inside the header`);
+    const headers = body.match(/<header class="site-header">[\s\S]*?<\/header>/g) || [];
+    if (headers.length !== 1) fail(`${path}: expected one site header, found ${headers.length}`);
+    if (count(body, /class="menu"/g) !== 1) fail(`${path}: expected one Skills menu on the page`);
+    const menus = headers[0].match(/<details class="menu">[\s\S]*?<\/details>/g) || [];
+    if (menus.length !== 1) fail(`${path}: the site header must hold the one Skills menu`);
+    const anchors = [...menus[0].matchAll(/<a\b[^>]*\bhref="([^"]*)"[^>]*>([^<]*)<\/a>/g)].map((match) => `${match[1]} ${match[2]}`);
+    if (count(menus[0], /<a\b/g) !== menuHrefs.length || anchors.join("\n") !== menuHrefs.join("\n")) fail(`${path}: the Skills menu must link each skill once, in group order, then the full list`);
   }
   if (!setup.includes("DISABLE_TELEMETRY=1") || !setup.includes(reviewLine)) fail("SKILL.md is missing the telemetry switch or the attorney-review line");
   const readme = readFileSync(join(root, "README.md"), "utf8");
