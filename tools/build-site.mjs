@@ -1167,7 +1167,9 @@ function assertSite(model) {
   for (const [path, body] of files) {
     if (path.endsWith(".html") && !movedPages.some((name) => path === `docs/${name}.html`) && !body.includes(`Published by <a href="${publisherProfile}" rel="me">Sam Mollaei</a>.`)) fail(`${path}: footer must link the publisher's name to his profile`);
   }
-  if (!hero.includes(`<a class="byline" href="${publisherProfile}" rel="me"><img src="sam-mollaei.jpg" width="40" height="40" alt="Sam Mollaei"><span>${esc(bylineText)}</span></a>`)) fail("home page first section is missing the byline with the publisher's photo");
+  const heroSections = home.match(/<section class="hero">[\s\S]*?<\/section>/g) || [];
+  const bylineHtml = `<a class="byline" href="${publisherProfile}" rel="me"><img src="sam-mollaei.jpg" width="40" height="40" alt="Sam Mollaei"><span>${esc(bylineText)}</span></a>`;
+  if (heroSections.length !== 1 || !heroSections[0].endsWith(`</div>\n${bylineHtml}\n</section>`) || home.split('class="byline"').length !== 2) fail("the home page's first section must end with the install box followed by the one byline with the publisher's photo");
   if (!existsSync(join(root, "docs", "sam-mollaei.jpg"))) fail("docs/sam-mollaei.jpg is missing");
   if (files.get("docs/index.html").includes("releases/tag")) fail("home page must not link the release from the second line");
   if (!terms.includes(publisherLine) || !terms.includes(reviewLine)) fail("terms missing required lines");
