@@ -51,7 +51,9 @@ npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill morning --agent cl
 
 Choose only the host you use if preferred. Restart that host in the same project,
 then run `/morning` in Claude Code or `$morning` in Codex. For all workflows plus law-firm-setup,
-replace `morning` in the installer command with `'*'`. Review any overwrite
+use the command in [installation](docs/installation.md#one-command-install) that names all 24 skills,
+or send `set up https://lawfirmskills.com/SKILL.md` to your agent. Do not use the `'*'` wildcard:
+it also installs the site's setup file as a skill. Review any overwrite
 prompt if you already have a skill with the same name.
 
 Start with the [fictional morning test](docs/installation.md#test-morning).

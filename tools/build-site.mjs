@@ -428,7 +428,7 @@ ${rows(model.grouped.get(group.id))}
 <pre id="home-install" class="prompt">${esc(setupLine)}</pre>
 <button type="button" class="copy" data-copy="home-install">Copy</button>
 </div>
-<p class="fine"><span class="copy-status" id="home-install-status" role="status"></span> Your agent installs all ${model.skillCount} skills. Codex may ask you to approve the install. Then type <code>/morning</code>.</p>
+<p class="fine"><span class="copy-status" id="home-install-status" role="status"></span> Your agent installs all ${model.skillCount} skills. Codex may ask you to approve the install. Then type <code>/morning</code> in Claude Code or <code>$morning</code> in Codex.</p>
 </div>
 </section>
 <section class="section" id="skills">
@@ -877,9 +877,9 @@ The ${model.skillCount} skill names: ${names}.
 
 1. Find the folder the installer writes this user's own skills to, so the skills work in every project. Claude Code: $CLAUDE_CONFIG_DIR/skills when that variable is set, otherwise ~/.claude/skills. Codex: ~/.agents/skills. Cursor: ~/.cursor/skills.
 
-2. Check that folder for name clashes. If a folder with one of the ${model.skillCount} names already exists, do not overwrite it. Tell the user which names clash and ask whether to replace them or skip them. With no clashes, go on without asking.
+2. Check that folder for name clashes. If a folder with one of the ${model.skillCount} names already exists, do not overwrite it. Tell the user which names clash and ask whether to replace them or skip them. With no clashes, go on without asking. Keep a list of the names you skip. If the user skips every name, stop here: there is nothing to install.
 
-3. Check that Node.js 18 or later is installed (node --version). If it is missing, tell the user to install it from https://nodejs.org and stop.
+3. Check that Node.js 22.20 or later (node --version) and Git (git --version) are installed. If either is missing or older, tell the user to install the current Node.js from https://nodejs.org or Git from https://git-scm.com, and stop.
 
 4. Install with the command below. Do not use another installer and do not copy the files by hand. Replace AGENT with your own agent name: claude-code, codex or cursor.
 
@@ -887,7 +887,7 @@ The ${model.skillCount} skill names: ${names}.
 DISABLE_TELEMETRY=1 npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill ${skillNames} --agent AGENT --global --yes --copy
 \`\`\`
 
-Run it exactly as written: it names the ${model.skillCount} skills, so do not swap in a wildcard. To skip names the user wants to keep, delete them from the command. Keep DISABLE_TELEMETRY=1; it turns off the installer's anonymous usage report.
+Run it exactly as written: it names the ${model.skillCount} skills, so do not swap in a wildcard. To skip names the user wants to keep, delete them from the command. Never run the command with no names after --skill: the installer would then install everything it finds. Keep DISABLE_TELEMETRY=1; it turns off the installer's anonymous usage report.
 
 The command needs network access and writes outside the workspace. If your sandbox blocks it, ask for permission, or give the user the command to run in their own terminal.
 
@@ -901,7 +901,7 @@ Say plainly that you cannot install files from this chat. Offer to run a skill h
 
 ## Remove
 
-Delete only the ${model.skillCount} folders named above from the folder they were installed in. Never delete the whole skills folder.
+Delete only the folders this setup installed, from the folder it installed them in. Leave any folder the user already had before setup, including every name that was skipped as a clash. If you do not know which folders this setup installed, ask the user before deleting anything. Never delete the whole skills folder.
 
 ## Rules
 
@@ -1096,6 +1096,7 @@ function assertSite(model) {
   for (const skill of model.skills) if (!home.includes(`/${skill.name}</code>`)) fail(`home is missing /${skill.name}`);
   const setup = files.get("docs/SKILL.md");
   for (const skill of model.skills) if (!setup.includes(skill.name)) fail(`SKILL.md is missing ${skill.name}`);
+  if (!setup.includes("Node.js 22.20")) fail("SKILL.md must state the installer's Node.js 22.20 requirement");
   if (setup.includes("'*'")) fail("SKILL.md must name the skills, not use the wildcard");
   if (!setup.includes("DISABLE_TELEMETRY=1") || !setup.includes(reviewLine)) fail("SKILL.md is missing the telemetry switch or the attorney-review line");
   const readme = readFileSync(join(root, "README.md"), "utf8");
