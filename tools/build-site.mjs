@@ -426,7 +426,7 @@ ${rows(model.grouped.get(group.id))}
 <pre id="home-install" class="prompt">${esc(setupLine)}</pre>
 <button type="button" class="copy" data-copy="home-install">Copy</button>
 </div>
-<p class="fine"><span class="copy-status" id="home-install-status" role="status"></span> Your agent installs all ${model.skillCount} skills. Then type <code>/morning</code>.</p>
+<p class="fine"><span class="copy-status" id="home-install-status" role="status"></span> Your agent installs all ${model.skillCount} skills. Codex may ask you to approve the install. Then type <code>/morning</code>.</p>
 </div>
 </section>
 <section class="section" id="skills">
