@@ -12,4 +12,4 @@ Review the last 90 days. Intake reminders and a new call script both went live o
 
 Show the 10 percentage point combined change. Attribution between projects and annual dollar value remain unverified. Count the refund once, identify missing live proof, and propose a measurable next step without executing it.
 
-[MIT License](LICENSE).
+[MIT License](LICENSE.txt).

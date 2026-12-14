@@ -37,5 +37,5 @@ outside the installed skill folder. The bundled input is fictional.
 
 ## License
 
-Copyright (c) 2026 Sam Mollaei. [MIT License](LICENSE).
+Copyright (c) 2026 Sam Mollaei. [MIT License](LICENSE.txt).
 

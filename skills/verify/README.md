@@ -27,4 +27,4 @@ This is an acceptance example, not a claim that every host was live tested.
 
 ## License
 
-Copyright (c) 2026 Sam Mollaei. [MIT License](LICENSE).
+Copyright (c) 2026 Sam Mollaei. [MIT License](LICENSE.txt).

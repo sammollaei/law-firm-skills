@@ -12,4 +12,4 @@ Prepare a Monday brief on duplicate reminders. There are 80 tickets in the perio
 
 Report four of ten examined and 70 unread, with convenience sampling. Whole-population duplicate rate and savings are unknown. Give a next check without sending messages, changing reminders or scheduling a job.
 
-[MIT License](LICENSE).
+[MIT License](LICENSE.txt).

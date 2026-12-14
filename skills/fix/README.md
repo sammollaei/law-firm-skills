@@ -12,4 +12,4 @@ Report only. An internal manual links to guide-old.pdf, which the supplied inven
 
 Identify the broken link. Approval of either replacement is unknown. Preserve the alert, request evidence of the intended target, and make no edits.
 
-[MIT License](LICENSE).
+[MIT License](LICENSE.txt).

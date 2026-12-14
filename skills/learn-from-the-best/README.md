@@ -12,4 +12,4 @@ Benchmark our fictional intake reminder. It already includes date, time and a re
 
 Recognize existing useful features and unsupported attribution. Do not rank the firm as best or promise doubled attendance. Recommend keeping the reminder or a bounded opt-in experiment with a measurable outcome.
 
-[MIT License](LICENSE).
+[MIT License](LICENSE.txt).

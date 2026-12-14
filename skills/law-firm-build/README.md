@@ -31,5 +31,5 @@ live tested. Check the actual output and any missing-access disclosures.
 
 ## License
 
-Copyright (c) 2026 Sam Mollaei. [MIT License](LICENSE).
+Copyright (c) 2026 Sam Mollaei. [MIT License](LICENSE.txt).
 
