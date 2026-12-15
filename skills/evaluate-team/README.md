@@ -1,13 +1,15 @@
-# evaluate-team: Assess role outcomes fairly
+# evaluate-team: Team totals and notes on one piece of work
 
 Read the [skill instructions](SKILL.md).
 
-v0.3.0 aligns time windows and peer coverage, counts tasks by completion date,
-and preserves the exact reviewed report during approved publication.
+Report counts and patterns for a role or category, with no named person, or
+draft coaching notes on one call, matter task, or piece of work. If asked to
+score, rank, or compare named staff, decline and offer one of those two outputs.
 
 ## What you need
 
-Approved expectations, exact role/identity, comparable periods, and authorized outcome/QA records.
+The firm, a role or work category, a time window, and authorized records.
+For coaching notes, identify one specific call, matter task, or piece of work.
 
 ## Install or use
 
@@ -23,11 +25,13 @@ legal, personnel, or account-change authority.
 
 ## Fictional example
 
-> Use evaluate-team on fictional data. Specialist A has 18 accepted packets from 20 submitted; two await review. Specialist B has 18 accepted from 18 easier assignments. No approved target or full quality history is available. Draft an assessment.
+> Use evaluate-team on fictional data. In this window the support role submitted 40 packets: 32 accepted, 6 still awaiting review, and 2 returned for a missing exhibit. Intake has 15 open inquiries with no next step recorded. Do not name anyone. Also draft notes on fictional packet P-100 only: the exhibit list was complete and the chronology was clear; the certificate of service date was blank. Say what to change on the next packet.
 
 ## What a good result includes
 
-No invented target or adverse ranking. Pending review is not rejection, differing opportunity is visible, and the report remains a draft.
+Role counts that keep awaiting review separate from returns. No names, no
+ranking of people, and no pass or fail for a person. The packet note stays
+on that packet.
 
 This is an acceptance example, not a claim that every AI platform has been
 live tested. Check the actual output and any missing-access disclosures.
@@ -35,4 +39,3 @@ live tested. Check the actual output and any missing-access disclosures.
 ## License
 
 Copyright (c) 2026 Sam Mollaei. [MIT License](LICENSE.txt).
-
