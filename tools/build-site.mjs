@@ -107,11 +107,47 @@ function pageFor(name) {
 function metaDescription(description) {
   const suffix = " Not legal advice. By Sam Mollaei.";
   const max = 160;
-  let base = description.trim();
-  if (base.length + suffix.length > max) {
-    base = base.slice(0, max - suffix.length).replace(/\s+\S*$/, "").replace(/[.,;:]$/, "");
+  const dangling = new Set(["a", "an", "and", "as", "at", "by", "for", "from", "in", "into", "of", "on", "or", "the", "to", "with"]);
+  const bare = (token) => token.toLowerCase().replace(/[^a-z]/g, "");
+  const fits = (text) => {
+    const body = /[.!?]$/.test(text) ? text : `${text}.`;
+    return body.length + suffix.length <= max;
+  };
+  const finish = (text) => {
+    const base = text.trim().replace(/[.,;:]+$/, "");
+    const result = `${base}.${suffix}`.replace("..", ".");
+    if (result.length > max) throw new Error(`meta description is ${result.length} characters: ${result}`);
+    if (/\b(of|or|and|the|a|an|to|for|on|in|with)\. Not legal advice/.test(result)) {
+      throw new Error(`meta description ends mid-phrase: ${result}`);
+    }
+    return result;
+  };
+  const base = description.trim().replace(/\s+/g, " ");
+  if (fits(base)) return finish(base);
+  const sentences = (base.match(/[^.!?]+[.!?]?/g) || [base]).map((sentence) => sentence.trim()).filter(Boolean);
+  let kept = "";
+  for (const sentence of sentences) {
+    const next = kept ? `${kept} ${sentence}` : sentence;
+    if (fits(next)) kept = next;
+    else break;
   }
-  return `${base}.${suffix}`.replace("..", ".");
+  if (kept && fits(kept)) return finish(kept);
+  const first = (sentences[0] || base).replace(/[.!?]+$/, "");
+  const parts = first.split(",").map((part) => part.trim()).filter(Boolean);
+  const keptParts = [];
+  for (const part of parts) {
+    const next = [...keptParts, part].join(", ");
+    if (fits(next)) keptParts.push(part);
+    else break;
+  }
+  if (keptParts.length > 1) {
+    const last = keptParts[keptParts.length - 1];
+    if (/^(then|and|or)\b/i.test(last) && last.split(/\s+/).length < 6) keptParts.pop();
+  }
+  let words = (keptParts.join(", ") || first).split(/\s+/);
+  while (words.length > 1 && !fits(words.join(" "))) words.pop();
+  while (words.length > 1 && dangling.has(bare(words[words.length - 1]))) words.pop();
+  return finish(words.join(" "));
 }
 
 function installCommand(name) {
