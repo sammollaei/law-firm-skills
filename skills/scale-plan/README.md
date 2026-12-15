@@ -6,18 +6,6 @@ Read the [skill instructions](SKILL.md).
 
 Goal, fee model, demand, shared capacity, cash timing, and owner limits. Calculations are shown as open arithmetic.
 
-## Install or use
-
-Copy this entire folder, including its license and resources, into your host's
-documented skill directory. Check for an existing same-name skill first. Refresh
-skill discovery and explicitly select this workflow. For a chat-only host, supply
-the instructions and required references as context; that does not grant tools
-or account access.
-
-Start with the fictional example below. Connect real sources only through your
-approved environment. The skill does not grant sending, spending, publishing,
-legal, personnel, or account-change authority.
-
 ## Fictional example
 
 > Use scale-plan with the bundled fictional scenario. It reaches the monthly profit target on paper. Check whether delivery capacity, owner workload, and cash also support it before recommending growth.
@@ -33,7 +21,7 @@ Try the arithmetic by asking the assistant to apply the
 [calculation contract](references/calculations.md) to
 `examples/fictional-input.json`, then compare its figures with the ones the
 contract states. Real inputs belong
-outside the installed skill folder. The bundled input is fictional.
+outside this skill's folder. The bundled input is fictional.
 
 ## License
 

@@ -2,7 +2,7 @@
 
 Audit a defined project or internal process, verify defects, repair authorized reversible issues and rank the rest for a decision. Read the [workflow](SKILL.md).
 
-Use /law-firm-skills:fix in the Claude plugin, /fix in a standalone Claude Code install. For a chat-only host, supply the portable prompt and permitted inputs.
+Use /law-firm-skills:fix in the Claude plugin, /fix in a standalone Claude Code session. For a chat-only host, supply the portable prompt and permitted inputs.
 
 ## Fictional example
 

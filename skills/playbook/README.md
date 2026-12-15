@@ -6,18 +6,6 @@ Read the [skill instructions](SKILL.md).
 
 An approved process or example, its sources, operator, and observable completed result.
 
-## Install or use
-
-Copy this entire folder, including its license and resources, into your host's
-documented skill directory. Check for an existing same-name skill first. Refresh
-skill discovery and explicitly select this workflow. For a chat-only host, supply
-the instructions and required references as context; that does not grant tools
-or account access.
-
-Start with the fictional example below. Connect real sources only through your
-approved environment. The skill does not grant sending, spending, publishing,
-legal, personnel, or account-change authority.
-
 ## Fictional example
 
 > Use playbook for a fictional document handoff. Approved policy requires supervisor acceptance before a packet is marked complete. A later meeting suggestion says to skip review but has no approval. Draft the procedure and walk through a rejected packet.

@@ -37,7 +37,7 @@ Maintain three views:
    direct service costs. Show allocated overhead separately with its basis.
 
 Join using verified matter/transaction IDs and crosswalks, never fuzzy names.
-Deduplicate matter counts separately from receipt lines. Preserve installments,
+Deduplicate matter counts separately from receipt lines. Preserve payments in parts,
 reversals, losses, open matters, and unmatched items. Reconcile voids, reissues,
 and transfers upstream so the same money is not counted twice.
 
@@ -56,7 +56,7 @@ estimate around it. This arithmetic validates neither source truth nor identity
 joins. The cohort model uses open/settled/lost cases and USD cents; use
 transparent sourced calculations for other currencies or fee models instead of
 forcing incompatible data into it. Keep real input files outside the repository
-and installed skill folder.
+and this skill's folder.
 
 Compare a few credible levers: case mix/acquisition, attrition, throughput,
 fee realization, or avoidable cost. For at most three moves, give the baseline,

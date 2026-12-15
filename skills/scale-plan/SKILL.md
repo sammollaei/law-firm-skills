@@ -43,7 +43,7 @@ after realistic onboarding or adoption and with the right skills.
 Source each input with firm, period/cohort, definition, unit, denominator,
 record locator, retrieval date, and coverage. Keep unknowns and unmatched
 records visible. Use verified IDs, not client names, to join financial data.
-Store private evidence outside this repository and installed skill directory.
+Store private evidence outside this repository and this skill's directory.
 
 ## Compare three scenarios
 

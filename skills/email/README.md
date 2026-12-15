@@ -9,18 +9,6 @@ approved text from overwriting a newer draft.
 
 Current mailbox-thread access for live handling and explicit or scoped authority for writes/sends.
 
-## Install or use
-
-Copy this entire folder, including its license and resources, into your host's
-documented skill directory. Check for an existing same-name skill first. Refresh
-skill discovery and explicitly select this workflow. For a chat-only host, supply
-the instructions and required references as context; that does not grant tools
-or account access.
-
-Start with the fictional example below. Connect real sources only through your
-approved environment. The skill does not grant sending, spending, publishing,
-legal, personnel, or account-change authority.
-
 ## Fictional example
 
 > Use email with this fictional situation: an old screenshot asks for a report, but the current thread includes the report and the sender's confirmation that it answers the question. Review only. If a response is useful, propose text without sending.

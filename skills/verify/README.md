@@ -4,16 +4,7 @@ Read the [skill instructions](SKILL.md).
 
 ## What you need
 
-The artifact, concrete claims, and permitted primary evidence. Independent review requires a separate authorized provider session with tools disabled. No automatic CLI launcher is bundled.
-
-## Install or use
-
-Copy this entire folder, including its license and resources, into your host's
-documented skill directory. Check for an existing same-name skill first. Refresh
-discovery. Use /verify in Claude Code for a standalone
-installation; the Claude plugin command is /law-firm-skills:verify.
-For a chat-only host, supply the instructions and packaged references. That
-does not grant tools or account access. Keep actual working data private.
+The artifact, concrete claims, and permitted primary evidence. Independent review requires a separate authorized provider session with tools disabled. No automatic command-line starter is bundled.
 
 ## Fictional example
 

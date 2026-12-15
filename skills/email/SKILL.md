@@ -51,7 +51,7 @@ been scheduled or assign another person unless that action was authorized.
 Default to proposed response text. Save an in-thread provider draft only when
 the request or existing authority includes doing so. Send only with explicit
 send authorization or a current scoped policy covering every recipient and
-this content. Installation or invocation of this skill supplies neither.
+this content. Adding or invoking this skill supplies neither.
 
 Client, opposing-party, vendor, and sensitive personnel/financial responses
 need their applicable review and approval. Do not remove an external recipient
@@ -64,13 +64,12 @@ facts, promises, legal conclusions, dates, or an approval. Preserve an existing
 mail signature instead of duplicating it.
 
 Preserve literal currency amounts and other decision-driving text when building
-messages. Prefer structured arguments or a file-writing tool. If a shell is
-needed, use a quoted heredoc and pass paths separately; never interpolate the
-body into executable shell text. Compare amounts, dates, and names with their
+messages. Prefer structured arguments or a file-writing tool. Do not pass the
+message body through a command line. Compare amounts, dates, and names with their
 sources in both the saved request and rendered draft. A successful lint check
 alone does not establish that "$2,500" survived preparation unchanged.
-Corrupted output does not establish its technical cause. Treat shell expansion
-as a hypothesis unless the preparation code or execution evidence confirms it.
+Corrupted output does not establish its technical cause. A changed amount stays
+unexplained until the preparation record shows what happened.
 
 Before saving or replacing a draft, reread the conversation and current draft.
 Identify who created or edited each draft. Preserve a person's draft regardless

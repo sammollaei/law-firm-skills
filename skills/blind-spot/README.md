@@ -6,18 +6,6 @@ Read the [skill instructions](SKILL.md).
 
 A goal, baseline, time horizon, and evidence along the relevant workflow.
 
-## Install or use
-
-Copy this entire folder, including its license and resources, into your host's
-documented skill directory. Check for an existing same-name skill first. Refresh
-skill discovery and explicitly select this workflow. For a chat-only host, supply
-the instructions and required references as context; that does not grant tools
-or account access.
-
-Start with the fictional example below. Connect real sources only through your
-approved environment. The skill does not grant sending, spending, publishing,
-legal, personnel, or account-change authority.
-
 ## Fictional example
 
 > Use blind-spot for this fictional firm. It wants 20 additional accepted matters per month. Intake can already accept 30 more, but the review team has no spare capacity and the queue is growing. Advertising is the proposed fix. Assess the first constraint.

@@ -144,7 +144,7 @@ are different. Observed subtotals remain labeled observed.
 
 Each fee has a unique **receipt line** ID, stable matched case ID, source,
 cleared/unconfirmed status and amount. Cleared negative amounts represent
-documented reversals. Valid installments need separate line IDs. For a bank
+documented reversals. Valid payments in parts need separate line IDs. For a bank
 transaction spanning multiple cases, reconcile the line sum to that transaction
 upstream. Reissues with different IDs still require upstream reconciliation;
 these checks cannot recognize them by themselves.

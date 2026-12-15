@@ -6,18 +6,6 @@ Read the [skill instructions](SKILL.md).
 
 Relevant files, current system facts, and a desired outcome. Implementation needs approval for the concrete scope.
 
-## Install or use
-
-Copy this entire folder, including its license and resources, into your host's
-documented skill directory. Check for an existing same-name skill first. Refresh
-skill discovery and explicitly select this workflow. For a chat-only host, supply
-the instructions and required references as context; that does not grant tools
-or account access.
-
-Start with the fictional example below. Connect real sources only through your
-approved environment. The skill does not grant sending, spending, publishing,
-legal, personnel, or account-change authority.
-
 ## Fictional example
 
 > Use law-firm-build. I want a simple internal tracker for document requests at a fictional firm. It should show owner, requested date, status, and proof of receipt. Investigate and give me a specification before making changes.

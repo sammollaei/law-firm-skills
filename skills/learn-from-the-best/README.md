@@ -2,7 +2,7 @@
 
 Study documented examples of one practice, compare them with the current workflow and propose up to three measurable improvements. Read the [workflow](SKILL.md).
 
-Use /law-firm-skills:learn-from-the-best in the Claude plugin, /learn-from-the-best in a standalone Claude Code install. For a chat-only host, supply the portable prompt and permitted inputs.
+Use /law-firm-skills:learn-from-the-best in the Claude plugin, /learn-from-the-best in a standalone Claude Code session. For a chat-only host, supply the portable prompt and permitted inputs.
 
 ## Fictional example
 

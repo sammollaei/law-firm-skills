@@ -2,7 +2,7 @@
 
 Choose which projects to continue, pause or stop using a 90-day review of measured outcomes and current recommendations. Read the [workflow](SKILL.md).
 
-Use /law-firm-skills:ship-or-kill in the Claude plugin, /ship-or-kill in a standalone Claude Code install. For a chat-only host, supply the portable prompt and permitted inputs.
+Use /law-firm-skills:ship-or-kill in the Claude plugin, /ship-or-kill in a standalone Claude Code session. For a chat-only host, supply the portable prompt and permitted inputs.
 
 ## Fictional example
 

@@ -9,18 +9,6 @@ approval to its action, source revision, destination, and content.
 
 An accessible full transcript/recording and optional current work records.
 
-## Install or use
-
-Copy this entire folder, including its license and resources, into your host's
-documented skill directory. Check for an existing same-name skill first. Refresh
-skill discovery and explicitly select this workflow. For a chat-only host, supply
-the instructions and required references as context; that does not grant tools
-or account access.
-
-Start with the fictional example below. Connect real sources only through your
-approved environment. The skill does not grant sending, spending, publishing,
-legal, personnel, or account-change authority.
-
 ## Fictional example
 
 > Use meeting on this entire fictional transcript: [00:00] Manager: We should consider replacing intake software. [00:20] Coordinator: I will prepare a comparison by next Tuesday. [00:40] Manager: The earlier training task was cancelled. Review only; do not assign or send anything.

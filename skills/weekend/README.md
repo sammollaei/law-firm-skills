@@ -2,7 +2,7 @@
 
 Choose one operational bottleneck for a focused weekend review, check the evidence and prepare a Monday decision brief. Read the [workflow](SKILL.md).
 
-Use /law-firm-skills:weekend in the Claude plugin, /weekend in a standalone Claude Code install. For a chat-only host, supply the portable prompt and permitted inputs.
+Use /law-firm-skills:weekend in the Claude plugin, /weekend in a standalone Claude Code session. For a chat-only host, supply the portable prompt and permitted inputs.
 
 ## Fictional example
 
