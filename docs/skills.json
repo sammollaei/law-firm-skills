@@ -129,8 +129,8 @@
     {
       "name": "evaluate-team",
       "category": "manage",
-      "title": "Review a role against evidence",
-      "description": "Assess law firm team members against verified role expectations and comparable outcomes, disclose missing evidence, and prepare a reviewable performance report. Use for intake, paralegal, attorney, support, or operations role reviews.",
+      "title": "Count a role, or note one piece of work",
+      "description": "Summarize team-level totals and patterns with no named person, or draft coaching notes on one call, matter task, or piece of work. Use for intake, paralegal, attorney, support, or operations workload reviews. Decline requests to score, rank, or compare named staff.",
       "page": "https://lawfirmskills.com/evaluate-team.html",
       "markdown": "https://lawfirmskills.com/evaluate-team.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/evaluate-team/SKILL.md",

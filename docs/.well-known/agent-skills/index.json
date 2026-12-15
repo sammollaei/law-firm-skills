@@ -25,9 +25,9 @@
     {
       "name": "evaluate-team",
       "type": "skill-md",
-      "description": "Assess law firm team members against verified role expectations and comparable outcomes, disclose missing evidence, and prepare a reviewable performance report. Use for intake, paralegal, attorney, support, or operations role reviews.",
+      "description": "Summarize team-level totals and patterns with no named person, or draft coaching notes on one call, matter task, or piece of work. Use for intake, paralegal, attorney, support, or operations workload reviews. Decline requests to score, rank, or compare named staff.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/evaluate-team/SKILL.md",
-      "digest": "sha256:7e89346a3954a25dee68e82bb41aa1f2c64996e92ac3404113f73fe2409a22f0"
+      "digest": "sha256:faa13128362b8bbcb51a41cc7eafeb3273257b7c8999a109bdd0fc0bbfe5b993"
     },
     {
       "name": "fix",

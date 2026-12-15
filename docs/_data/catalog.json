@@ -218,18 +218,20 @@
     {
       "name": "evaluate-team",
       "category": "manage",
-      "title": "Review a role against evidence",
-      "audience": "The person preparing a review of intake, paralegal, attorney, support, or operations work.",
-      "when": "Use it when you have a role expectation and comparable outcomes, and you need the gaps shown.",
-      "example": "Fictional role at Example Practice: intake coordinator. Expectation: a complete intake form the same day. Supplied evidence: 4 of 10 fictional forms were complete. The other six are missing. Do not use a real employee's name or file. Prepare a reviewable report.",
+      "title": "Count a role, or note one piece of work",
+      "audience": "The person looking at a role's workload, or at one call, task, or piece of work.",
+      "when": "Use it for totals by role or category, or for notes on one specific piece of work. It will not score or rank a named person.",
+      "example": "Fictional support role at Example Practice. In this window the role submitted 40 packets: 32 accepted, 6 still awaiting review, and 2 returned for a missing exhibit. Also note fictional packet P-100 only: the exhibit list was complete and the certificate of service date was blank. Do not name a person.",
       "lookFor": [
-        "The expectation and the count are kept separate.",
-        "The six missing forms stay missing, not filled in.",
-        "No real person is named."
+        "Counts are by role, with no person's name.",
+        "Packets awaiting review stay separate from returns.",
+        "A request to rank named staff is declined.",
+        "The note on packet P-100 stays on that packet."
       ],
       "willNot": [
+        "It does not score, rank, or compare named staff.",
         "It does not make a hiring, firing, or pay decision.",
-        "It does not hide missing evidence.",
+        "It does not give a person a pass or a fail.",
         "It is not legal advice, and it does not promise a result."
       ],
       "related": ["playbook", "verify", "fix"],
