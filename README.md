@@ -98,7 +98,7 @@ skills, so check before copying or replacing a folder.
 | [todoist](skills/todoist/README.md) | Work selected tasks, verify completion, and preserve deadlines and recurrence. |
 | [blind-spot](skills/blind-spot/README.md) | Find the constraint or assumption preventing progress toward a goal. |
 | [decide](skills/decide/README.md) | Compare options fairly and explain the evidence behind a recommendation. |
-| [evaluate-team](skills/evaluate-team/README.md) | Assess role outcomes with comparable evidence and visible data gaps. |
+| [evaluate-team](skills/evaluate-team/README.md) | Count work by role, with no person's name, or note what to change on one piece of work. |
 | [email](skills/email/README.md) | Do the authorized work behind an email and prepare a verified response. |
 | [profit-plan](skills/profit-plan/README.md) | Separate accounting profit, collected fees, and matter-cohort economics. |
 | [follow-up](skills/follow-up/README.md) | Check agreed work and prepare the specific follow-up still needed. |

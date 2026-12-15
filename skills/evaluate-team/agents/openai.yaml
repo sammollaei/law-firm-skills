@@ -1,4 +1,4 @@
 interface:
-  display_name: "Review team outcomes"
-  short_description: "Assess role results with comparable evidence"
-  default_prompt: "Use $evaluate-team. Assess these role outcomes using verified results and show the evidence gaps."
+  display_name: "Review role totals"
+  short_description: "Count a role's work, or note one task"
+  default_prompt: "Use $evaluate-team. Summarize role totals with no person's name, or draft notes on one piece of work. Do not score or rank named staff."

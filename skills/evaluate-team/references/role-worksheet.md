@@ -1,24 +1,30 @@
 # Role evidence worksheet
 
-Use this as a question guide, not a predefined grading system. Establish
-targets and thresholds from the firm's approved role expectations.
+Use this as a question guide for team totals or for one piece of work.
+It is not a form for rating a person. Any target comes from the firm's
+approved process expectation for a role or a work type, not from a colleague.
 
-| Role | Possible outcomes to measure | Context needed before comparison |
+| Role or category | Totals to count | Context for reading the totals |
 |---|---|---|
-| Intake | Eligible inquiries progressed, attended appointments, accepted engagements | Opportunity quality, assignment, schedule, qualification criteria, QA |
-| Paralegal or case support | Accepted deliverables, timeliness, completeness, rework | Matter mix, stage, dependency waits, supervisor review |
-| Attorney | Accepted legal work, service quality, matter progress | Complexity, risk, allocation, supervision, approved evaluation standards |
-| Operations | Resolved issues, handoff reliability, process adoption | Scope, dependency ownership, downstream acceptance |
+| Intake | Eligible inquiries progressed, attended appointments, accepted engagements, inquiries with no next step | Opportunity mix, schedule coverage, qualification criteria, items waiting |
+| Paralegal or case support | Accepted deliverables, items still in review, returns for a missing piece, rework | Matter mix, stage, dependency waits, what the next similar item should change |
+| Attorney | Accepted work product, matter-stage progress, items waiting on a missing piece | Complexity, allocation, supervision points on that work, approved process expectations |
+| Operations | Resolved issues, handoff delays, repeated bottlenecks | Scope, dependency ownership, whether the next handoff has a receiving step |
 
-For each metric record role/person identifier, evaluation window/timezone,
-definition, unit, denominator, target and its source/date, actual result,
-attribution method, primary evidence, and coverage limitations.
+For a team total, record the role or category, the window and timezone, the
+definition, the unit, the denominator, the count, the evidence, and the
+coverage limits. Do not record a person's name or a rating.
 
-Fictional example: one support specialist has 18 accepted packets out of 20
-submitted. Two await review; neither is yet a rejection. Another has 18 accepted
-out of 18 submitted from a materially easier case mix. Those figures alone
-do not justify ranking them or comparing total productivity.
+For one piece of work, record the call, matter task, or deliverable, what
+in that work went well, and what to change next time. Do not record a score
+or a verdict on the person.
 
-If no approved target or comparable denominator exists, return the observed
-result and limitation. Do not silently manufacture a benchmark from the most
-active colleague or treat unanswered messages as evidence of poor performance.
+Fictional example: the support role submitted 40 packets. 32 were accepted,
+6 await review, and 2 were returned for a missing exhibit. Those figures
+describe the role's queue. They do not rank anyone. Packet P-100 had a
+complete exhibit list and a clear chronology, and a blank certificate of
+service date. The note on P-100 says to fill that date on the next packet.
+
+If a definition or a denominator is missing, return the observed count and
+the limitation. Do not invent a benchmark from another person, and do not
+treat unanswered messages as a verdict on someone.

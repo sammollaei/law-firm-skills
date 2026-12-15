@@ -17,7 +17,7 @@ In your agent's chat, send:
 - /follow-up - Checks what your team promised against what was delivered and drafts the follow-ups.
 - /handoff - Writes a brief so the next person or session can pick up the work without asking you.
 - /playbook - Turns a process your firm already runs into written steps with owners and exceptions.
-- /evaluate-team - Reviews a team member against their role and the evidence, and says what's missing.
+- /evaluate-team - Counts open work by role, with no person's name, or notes what to change on one piece of work.
 - /fix - Audits a project or process, repairs what's safe to repair, and ranks the rest for your decision.
 - /verify - Checks finished work against the evidence, then has a second AI review it.
 - /law-firm-build - Turns an idea into a clear specification, then builds and verifies it after your approval.

@@ -1,6 +1,6 @@
-# Review a role against evidence
+# Count a role, or note one piece of work
 
-Assess law firm team members against verified role expectations and comparable outcomes, disclose missing evidence, and prepare a reviewable performance report. Use for intake, paralegal, attorney, support, or operations role reviews.
+Summarize team-level totals and patterns with no named person, or draft coaching notes on one call, matter task, or piece of work. Use for intake, paralegal, attorney, support, or operations workload reviews. Decline requests to score, rank, or compare named staff.
 
 Maintained by Sam Mollaei. Version 0.5.3. Package notes dated November 20, 2026.
 
@@ -14,26 +14,28 @@ Skill file: https://lawfirmskills.com/.well-known/agent-skills/evaluate-team/SKI
 
 ## Who it is for
 
-The person preparing a review of intake, paralegal, attorney, support, or operations work.
+The person looking at a role's workload, or at one call, task, or piece of work.
 
 ## When to use it
 
-Use it when you have a role expectation and comparable outcomes, and you need the gaps shown.
+Use it for totals by role or category, or for notes on one specific piece of work. It will not score or rank a named person.
 
 ## Fictional example
 
-Fictional role at Example Practice: intake coordinator. Expectation: a complete intake form the same day. Supplied evidence: 4 of 10 fictional forms were complete. The other six are missing. Do not use a real employee's name or file. Prepare a reviewable report.
+Fictional support role at Example Practice. In this window the role submitted 40 packets: 32 accepted, 6 still awaiting review, and 2 returned for a missing exhibit. Also note fictional packet P-100 only: the exhibit list was complete and the certificate of service date was blank. Do not name a person.
 
 ## What to look for
 
-- The expectation and the count are kept separate.
-- The six missing forms stay missing, not filled in.
-- No real person is named.
+- Counts are by role, with no person's name.
+- Packets awaiting review stay separate from returns.
+- A request to rank named staff is declined.
+- The note on packet P-100 stays on that packet.
 
 ## What it will not do
 
+- It does not score, rank, or compare named staff.
 - It does not make a hiring, firing, or pay decision.
-- It does not hide missing evidence.
+- It does not give a person a pass or a fail.
 - It is not legal advice, and it does not promise a result.
 
 ## Install
