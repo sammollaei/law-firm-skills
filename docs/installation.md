@@ -27,11 +27,13 @@ context outside plugin files. Review updates before installing them.
 
 Source: [Anthropic plugin documentation](https://code.claude.com/docs/en/plugins).
 
+Listed in the [Claude plugin directory](https://claude.ai/plugins/id/a10bbf08-96a3-4bcc-8512-114e1d37376e%40anthropic-plugin-directory) (community listing, v0.5.8, December 15, 2026).
+
 ## ChatGPT and Codex plugin directory
 
 A skills-only plugin package is included in the release for the publisher
 submission flow. It contains `plugin.json` at the ZIP root and includes the
-law-firm-setup skill. **No public directory listing is live yet.** The website will link the
+law-firm-setup skill. The ChatGPT directory listing is **not live yet.** The website will link the
 actual listing after publisher verification, review, and host testing.
 
 Once a listing exists, ChatGPT users can install and select the plugin with
