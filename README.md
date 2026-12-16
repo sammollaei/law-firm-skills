@@ -37,8 +37,9 @@ The namespace distinguishes the plugin from a personal skill with the same name.
 These commands use this repository's marketplace; directory approval is separate.
 
 The release also includes a root-manifest plugin ZIP for OpenAI's publisher flow.
-ChatGPT and Claude directory listings are **not live yet**. Do not treat a ZIP
-or a submitted review as a published listing. See [compatibility](docs/compatibility.md).
+Listed in the [Claude plugin directory](https://claude.ai/plugins/id/a10bbf08-96a3-4bcc-8512-114e1d37376e%40anthropic-plugin-directory) (community listing, v0.5.8, December 15, 2026).
+The ChatGPT directory listing is **not live yet**. Do not treat a ZIP
+or a submitted review as a published ChatGPT listing. See [compatibility](docs/compatibility.md).
 
 ## Install individual skills in a project
 

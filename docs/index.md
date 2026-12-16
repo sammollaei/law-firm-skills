@@ -2,6 +2,8 @@
 
 24 skills for lawyers and law firm owners. Install in Claude Code or Codex with one line, or copy any skill's prompt into Claude, ChatGPT, Gemini or Grok.
 
+[Listed in the Claude plugin directory (community listing, v0.5.8, December 15, 2026)](https://claude.ai/plugins/id/a10bbf08-96a3-4bcc-8512-114e1d37376e%40anthropic-plugin-directory).
+
 In your agent's chat, send:
 
     set up https://lawfirmskills.com/SKILL.md
