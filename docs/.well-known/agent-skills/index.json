@@ -25,9 +25,9 @@
     {
       "name": "evaluate-team",
       "type": "skill-md",
-      "description": "Summarize team-level totals and patterns with no named person, or draft coaching notes on one call, matter task, or piece of work. Use for intake, paralegal, attorney, support, or operations workload reviews. Decline requests to score, rank, or compare named staff.",
+      "description": "Summarize team totals with no named person, or draft coaching notes on one piece of work. Use for intake, paralegal, attorney, support, or operations workload reviews. Decline requests to score, rank, or compare named staff.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/evaluate-team/SKILL.md",
-      "digest": "sha256:faa13128362b8bbcb51a41cc7eafeb3273257b7c8999a109bdd0fc0bbfe5b993"
+      "digest": "sha256:6f79ca9f347fc57cfbce03fde126bf43b31ecd7c3f601b812b4a53ad25b5d590"
     },
     {
       "name": "fix",

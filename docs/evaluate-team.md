@@ -1,6 +1,6 @@
 # Count a role, or note one piece of work
 
-Summarize team-level totals and patterns with no named person, or draft coaching notes on one call, matter task, or piece of work. Use for intake, paralegal, attorney, support, or operations workload reviews. Decline requests to score, rank, or compare named staff.
+Summarize team totals with no named person, or draft coaching notes on one piece of work. Use for intake, paralegal, attorney, support, or operations workload reviews. Decline requests to score, rank, or compare named staff.
 
 Maintained by Sam Mollaei. Version 0.5.3. Package notes dated November 20, 2026.
 
