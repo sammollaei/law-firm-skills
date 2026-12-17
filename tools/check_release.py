@@ -237,11 +237,8 @@ def check(root=ROOT):
                 errors.append(f"OpenAI directory URL must be {url}: {field}")
         if interface.get("longDescription") != LONG_DESCRIPTION:
             errors.append("OpenAI longDescription does not match the directory text")
-        if interface.get("screenshots") != [f"./assets/listings/{name}" for name in LISTING_NAMES]:
-            errors.append("OpenAI screenshots must be the three packaged listing images")
-        for value in interface.get("screenshots") or []:
-            if not isinstance(value, str) or value.removeprefix("./") not in expected:
-                errors.append("plugin screenshot is not a packaged file")
+        if "screenshots" in interface:
+            errors.append("OpenAI upload rejects interface.screenshots; leave it out")
         groupings = json.loads((root / "skills.sh.json").read_text())["groupings"]
         grouped = [skill for group in groupings for skill in group["skills"]]
         if len(grouped) != len(SKILLS) or set(grouped) != set(SKILLS):

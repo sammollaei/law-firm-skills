@@ -43,12 +43,7 @@
         ],
         "brandColor": "#153C43",
         "composerIcon": "./assets/icon.png",
-        "logo": "./assets/icon.png",
-        "screenshots": [
-          "./assets/listings/daily-plan.png",
-          "./assets/listings/meeting-next-steps.png",
-          "./assets/listings/skill-catalog.png"
-        ]
+        "logo": "./assets/icon.png"
       },
       "onboardingSkill": "./skills/law-firm-setup/SKILL.md",
       "publication": {

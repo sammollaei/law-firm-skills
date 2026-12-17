@@ -40,7 +40,7 @@ claude plugin install law-firm-skills@anthropic-plugin-directory --scope project
 A skills-only plugin package is included in the release for the publisher
 submission flow. It contains `plugin.json` at the ZIP root and includes the
 law-firm-setup skill. The ChatGPT directory listing is **not live yet.** The website will link the
-actual listing after publisher verification, review, and host testing.
+actual listing after OpenAI's review, host testing, and publication.
 
 Once a listing exists, ChatGPT users can install and select the plugin with
 the @ selector; Codex exposes installed skills through its skill selector.

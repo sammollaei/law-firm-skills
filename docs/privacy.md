@@ -70,7 +70,7 @@ All 24 skills on one page
 
 GitHub (https://github.com/sammollaei/law-firm-skills)
 
-Updated December 6, 2026
+Updated December 17, 2026
 # Privacy and data handling
 
 This notice describes Law Firm Skills, the open-source collection published by Sam Mollaei, and this project website.
@@ -86,6 +86,10 @@ The installed skills contain instructions, examples, and UI metadata. The Claude
 
 Your AI provider processes the prompts and files you give it under its own settings and policies. If you authorize a connected service, that service may also process relevant information. A skill may direct your assistant to use approved tools; the host controls their availability and permissions. Review those providers' terms before supplying confidential information. This collection does not provide email, calendar, CRM, or other account connections.
 The verify workflow asks for an explicitly approved evidence packet to be reviewed in a separate AI provider session. That provider processes the supplied packet under its own policies. The package does not launch that session automatically or grant it filesystem or account access. Local transcription in watch does not make subsequent cloud analysis local; users must approve the processing destination for each stage.
+
+## How long data is kept
+
+Sam Mollaei does not receive the prompts, files, or results you use with these skills, so this project keeps no copy of them and sets no retention period for them. Your AI host and any service you connect keep data for as long as their own settings and policies say; check and delete it there. Files a skill saves at your request stay under your control, in the storage you choose and under that storage's own rules; this project cannot see, keep, or delete them. GitHub sets how long public issues are kept.
 
 ## Website and installation
 

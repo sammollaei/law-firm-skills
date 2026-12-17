@@ -627,7 +627,7 @@ function movedPage(name) {
 
 function privacyPage() {
   const body = `<article class="prose">
-<p class="meta">Updated December 6, 2026</p>
+<p class="meta">Updated December 17, 2026</p>
 <h1>Privacy and data handling</h1>
 <p>This notice describes Law Firm Skills, the open-source collection published by Sam Mollaei, and this project website.</p>
 <p>Law Firm Skills is intended for lawyers, law firm owners and their staff and is not intended for people under 18.</p>
@@ -638,6 +638,8 @@ function privacyPage() {
 <h2>Your AI host and connected tools</h2>
 <p>Your AI provider processes the prompts and files you give it under its own settings and policies. If you authorize a connected service, that service may also process relevant information. A skill may direct your assistant to use approved tools; the host controls their availability and permissions. Review those providers' terms before supplying confidential information. This collection does not provide email, calendar, CRM, or other account connections.</p>
 <p>The verify workflow asks for an explicitly approved evidence packet to be reviewed in a separate AI provider session. That provider processes the supplied packet under its own policies. The package does not launch that session automatically or grant it filesystem or account access. Local transcription in watch does not make subsequent cloud analysis local; users must approve the processing destination for each stage.</p>
+<h2>How long data is kept</h2>
+<p>Sam Mollaei does not receive the prompts, files, or results you use with these skills, so this project keeps no copy of them and sets no retention period for them. Your AI host and any service you connect keep data for as long as their own settings and policies say; check and delete it there. Files a skill saves at your request stay under your control, in the storage you choose and under that storage's own rules; this project cannot see, keep, or delete them. GitHub sets how long public issues are kept.</p>
 <h2>Website and installation</h2>
 <p>This static website is hosted by GitHub Pages. It contains no project analytics, advertising scripts, forms, or cookies set by this project. GitHub receives ordinary web requests and handles them under its own privacy policy. Downloads and repository activity are also hosted by GitHub. The optional skills CLI installer is a separate third-party tool that reports install telemetry by default; its supported opt-out is DISABLE_TELEMETRY=1 or DO_NOT_TRACK=1. Manual ZIP downloads do not run that installer.</p>
 <h2>Support</h2>
@@ -893,8 +895,8 @@ function sitemap(model) {
     ["", model.siteUpdated],
     ...[...files.keys()]
       .filter((path) => path.startsWith("docs/") && path !== "docs/index.html" && (path.endsWith(".html") || path.endsWith(".md")) && !path.includes("/.well-known/") && !path.startsWith("docs/_data/") && !movedPages.some((name) => path === `docs/${name}.html`) && path !== "docs/SKILL.md")
-      .map((path) => [path.slice(5), model.siteUpdated]),
-    ["installation.md", model.packageDocumented],
+      .map((path) => [path.slice(5), path.startsWith("docs/privacy.") ? "2026-12-17" : model.siteUpdated]),
+    ["installation.md", "2026-12-17"],
     ["compatibility.md", model.packageDocumented],
     ["configuration.md", model.packageDocumented],
     ["releases.md", model.packageDocumented],
@@ -1231,7 +1233,9 @@ function assertSite(model) {
     "Do not post client records",
     publisherLine,
     reviewLine,
-    "Updated December 6, 2026",
+    "Updated December 17, 2026",
+    "<h2>How long data is kept</h2>",
+    "this project keeps no copy of them and sets no retention period for them",
     "intended for lawyers, law firm owners and their staff and is not intended for people under 18"
   ];
   for (const phrase of requiredPrivacy) if (!privacy.includes(phrase)) fail(`privacy missing: ${phrase}`);
