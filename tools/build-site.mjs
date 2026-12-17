@@ -6,7 +6,7 @@
  */
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, relative, sep } from "node:path";
 import { posix } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -1040,30 +1040,6 @@ ${publisherLine}
 `;
 }
 
-function legacySetupSkill() {
-  return `---
-name: setup
-description: Retired folder name. Law Firm Skills onboarding is law-firm-setup. This file remains so an older link still opens.
-license: MIT
-metadata:
-  author: Sam Mollaei
-  version: "0.5.3"
----
-
-# Moved to law-firm-setup
-
-This address kept the old name setup. The onboarding skill is law-firm-setup.
-
-Current skill file: ${origin}/.well-known/agent-skills/law-firm-setup/SKILL.md
-
-Human page: ${origin}/law-firm-setup.html
-
-Do not install this file as the workflow. Load law-firm-setup.
-
-${reviewLine}
-`;
-}
-
 function legacyBuildPage() {
   const body = `<article class="prose">
 <h1>This skill has moved</h1>
@@ -1093,30 +1069,6 @@ Skill file: ${origin}/.well-known/agent-skills/law-firm-build/SKILL.md
 ${reviewLine}
 
 ${publisherLine}
-`;
-}
-
-function legacyBuildSkill() {
-  return `---
-name: build
-description: Retired folder name. Law Firm Skills specification workflow is law-firm-build. This file remains so an older link still opens.
-license: MIT
-metadata:
-  author: Sam Mollaei
-  version: "0.5.3"
----
-
-# Moved to law-firm-build
-
-This address kept the old name build. The specification skill is law-firm-build.
-
-Current skill file: ${origin}/.well-known/agent-skills/law-firm-build/SKILL.md
-
-Human page: ${origin}/law-firm-build.html
-
-Do not install this file as the workflow. Load law-firm-build.
-
-${reviewLine}
 `;
 }
 
@@ -1164,8 +1116,6 @@ function build() {
   put("docs/llms-full.txt", llmsText(model, true));
   put("docs/.well-known/agent-skills/index.json", discoveryIndex(model.loaded));
   publishSkillCopies(model.loaded);
-  put("docs/.well-known/agent-skills/setup/SKILL.md", legacySetupSkill());
-  put("docs/.well-known/agent-skills/build/SKILL.md", legacyBuildSkill());
   putBytes("docs/icon.svg", readFileSync(join(root, "assets/icon.svg")));
   const iconPng = readFileSync(join(root, "assets/icon.png"));
   putBytes("docs/icon.png", iconPng);
@@ -1321,13 +1271,16 @@ function assertSite(model) {
   const movedBuild = files.get("docs/build.html");
   if (!movedBuild.includes("law-firm-build.html") || !movedBuild.includes("This skill has moved")) fail("build.html move notice");
   if (!files.get("docs/setup.md").includes(reviewLine)) fail("setup.md move notice");
-  const legacySkill = files.get("docs/.well-known/agent-skills/setup/SKILL.md");
-  if (!legacySkill.includes("name: setup") || !legacySkill.includes("law-firm-setup") || !legacySkill.includes(reviewLine)) {
-    fail("legacy setup skill notice");
-  }
-  const legacyBuild = files.get("docs/.well-known/agent-skills/build/SKILL.md");
-  if (!legacyBuild.includes("name: build") || !legacyBuild.includes("law-firm-build") || !legacyBuild.includes(reviewLine)) {
-    fail("legacy build skill notice");
+  // Stores list every SKILL.md they find, so only current skills may have a folder (Sam, 2026-12-17).
+  const skillRoot = "docs/.well-known/agent-skills";
+  const currentNames = new Set(model.loaded.map((skill) => skill.name));
+  for (const skill of model.loaded) if (!files.has(`${skillRoot}/${skill.name}/SKILL.md`)) fail(`${skill.name} has no published skill file`);
+  const onDisk = existsSync(join(root, skillRoot)) ? readdirSync(join(root, skillRoot), { recursive: true }).map((name) => join(skillRoot, String(name))) : [];
+  for (const path of new Set([...files.keys(), ...onDisk].map((name) => relative(root, join(root, name)).split(sep).join("/")))) {
+    if (!path.startsWith(`${skillRoot}/`) || path === `${skillRoot}/index.json`) continue;
+    const [folder, ...rest] = path.slice(skillRoot.length + 1).split("/");
+    if (!currentNames.has(folder)) fail(`${path} is not part of a current skill`);
+    if (rest.length > 1 && rest.at(-1) === "SKILL.md") fail(`${path} is a nested skill file`);
   }
   const llms = files.get("docs/llms.txt");
   for (const skill of model.skills) if (!llms.includes(`](${origin}/.well-known/agent-skills/${skill.name}/SKILL.md)`)) fail(`llms.txt missing ${skill.name}`);

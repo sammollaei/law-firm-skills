@@ -1,5 +1,4 @@
 docs/.well-known/agent-skills/blind-spot/SKILL.md
-docs/.well-known/agent-skills/build/SKILL.md
 docs/.well-known/agent-skills/decide/SKILL.md
 docs/.well-known/agent-skills/email/SKILL.md
 docs/.well-known/agent-skills/evaluate-team/SKILL.md
@@ -22,7 +21,6 @@ docs/.well-known/agent-skills/profit-plan/SKILL.md
 docs/.well-known/agent-skills/profit-plan/references/calculations.md
 docs/.well-known/agent-skills/scale-plan/SKILL.md
 docs/.well-known/agent-skills/scale-plan/references/calculations.md
-docs/.well-known/agent-skills/setup/SKILL.md
 docs/.well-known/agent-skills/ship-or-kill/SKILL.md
 docs/.well-known/agent-skills/todoist/SKILL.md
 docs/.well-known/agent-skills/verify/SKILL.md
