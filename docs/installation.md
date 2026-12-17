@@ -37,15 +37,14 @@ claude plugin install law-firm-skills@anthropic-plugin-directory --scope project
 
 ## ChatGPT and Codex plugin directory
 
-A skills-only plugin package is included in the release for the publisher
-submission flow. It contains `plugin.json` at the ZIP root and includes the
-law-firm-setup skill. The ChatGPT directory listing is **not live yet.** The website will link the
-actual listing after OpenAI's review, host testing, and publication.
-
-Once a listing exists, ChatGPT users can install and select the plugin with
+Listed in the [ChatGPT plugin directory](https://chatgpt.com/plugins/plugins_6ad1533246a0819190283c8bc840e288) (v0.5.3, December 17, 2026).
+Open the listing and select Connect. ChatGPT users can then select the plugin with
 the @ selector; Codex exposes installed skills through its skill selector.
-Until then, Codex's tested standalone installation below remains available.
-ChatGPT users can try the portable prompt fallback, which is not a native plugin.
+OpenAI reviewed and published the listing. The publisher has not yet tested the
+skills inside ChatGPT.
+
+Codex's tested standalone installation below remains available. The portable
+prompt fallback also works in ChatGPT, but it is not a native plugin.
 
 Sources: [OpenAI packaging](https://developers.openai.com/plugins/build/plugins)
 and [submission](https://developers.openai.com/plugins/deploy/submission).

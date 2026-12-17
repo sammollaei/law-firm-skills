@@ -38,8 +38,8 @@ These commands use this repository's marketplace; directory approval is separate
 
 The release also includes a root-manifest plugin ZIP for OpenAI's publisher flow.
 Listed in the [Claude plugin directory](https://claude.ai/plugins/id/a10bbf08-96a3-4bcc-8512-114e1d37376e%40anthropic-plugin-directory) (community listing, v0.5.8, December 15, 2026).
-The ChatGPT directory listing is **not live yet**. Do not treat a ZIP
-or a submitted review as a published ChatGPT listing. See [compatibility](docs/compatibility.md).
+Listed in the [ChatGPT plugin directory](https://chatgpt.com/plugins/plugins_6ad1533246a0819190283c8bc840e288) (v0.5.3, December 17, 2026).
+See [compatibility](docs/compatibility.md) for what was tested.
 
 ## Install individual skills in a project
 
