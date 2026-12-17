@@ -14,6 +14,10 @@ Requirements: Requires an authorized Todoist connector or authenticated interfac
 Finish the underlying authorized work, verify it, then reconcile the task.
 Preparing a call is not making it; sending a request is not receiving its result.
 
+Sensitive data: When you ask the user for material, tell them:
+"Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+If any appear anyway, do not repeat them. Say which kind you saw and continue without it.
+
 ## Resolve scope and intent
 
 A status question or audit is read-only. A request to work tasks authorizes

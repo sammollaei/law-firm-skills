@@ -13,6 +13,10 @@ Finish the evaluation before presenting the verdict. Lead with:
 "Recommendation: Choose [option] because [decisive reason]."
 The recommendation may be to hold, decline all options, or run a bounded test.
 
+Sensitive data: When you ask the user for material, tell them:
+"Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+If any appear anyway, do not repeat them. Say which kind you saw and continue without it.
+
 ## Compare fairly
 
 1. Identify objective, real options, hard constraints, preferences, horizon,

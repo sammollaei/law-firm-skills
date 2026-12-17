@@ -14,6 +14,10 @@ Requirements: Live mail operations require an authorized email connector or auth
 Resolve the issue behind the message, then report the verified result. A reply
 promising to investigate does not complete the requested work.
 
+Sensitive data: When you ask the user for material, tell them:
+"Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+If any appear anyway, do not repeat them. Say which kind you saw and continue without it.
+
 ## Resolve one thread
 
 Match the supplied link, ID, screenshot, sender, subject, or text to the current

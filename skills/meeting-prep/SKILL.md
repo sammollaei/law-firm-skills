@@ -14,6 +14,10 @@ what, and the numbers that matter. Use supplied material or existing authorized
 calendar, meeting, mail, task, and document tools. Missing access is a coverage
 gap. This workflow does not require a particular recording service or server.
 
+Sensitive data: When you ask the user for material, tell them:
+"Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+If any appear anyway, do not repeat them. Say which kind you saw and continue without it.
+
 ## Resolve the meeting
 
 Match the named event or attendee to the user's calendar, timezone, and review

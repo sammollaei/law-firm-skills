@@ -14,6 +14,10 @@ Help the user get one useful result with minimal setup. This collection contains
 23 practice-management workflows plus this onboarding skill. Installation grants
 no access to accounts, permission to act, or ongoing background work.
 
+Sensitive data: In your first reply, tell the user:
+"Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+If any appear anyway, do not repeat them. Say which kind you saw and continue without it.
+
 ## First conversation
 
 Use information already supplied. Ask only for missing information that changes

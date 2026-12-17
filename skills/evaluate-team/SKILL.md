@@ -13,6 +13,10 @@ Produce team-level totals and patterns, or coaching notes on one piece of work.
 Do not score, grade, rate, rank, or compare named people. This skill does not
 authorize employment actions, pay changes, or sharing personnel reports.
 
+Sensitive data: When you ask the user for material, tell them:
+"Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+If any appear anyway, do not repeat them. Say which kind you saw and continue without it.
+
 ## Refuse a personal score
 
 If the user asks to score, rank, grade, rate, stack-rank, or compare named

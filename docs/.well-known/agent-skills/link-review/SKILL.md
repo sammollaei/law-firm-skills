@@ -12,6 +12,10 @@ metadata:
 Return a decision grounded in the source and the user's situation. Reviewing
 a resource does not authorize implementing it or changing an account.
 
+Sensitive data: When you ask the user for material, tell them:
+"Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+If any appear anyway, do not repeat them. Say which kind you saw and continue without it.
+
 ## Consume and compare
 
 Resolve every supplied URL and the relevant firm goal. Read the complete primary

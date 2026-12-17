@@ -13,6 +13,10 @@ Turn saved resources into a weekly decision about what deserves attention.
 Run when requested. This skill does not install a recurring schedule or impose
 a particular workweek, religion, or timezone.
 
+Sensitive data: When you ask the user for material, tell them:
+"Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+If any appear anyway, do not repeat them. Say which kind you saw and continue without it.
+
 ## Select the week and sources
 
 Use the user's timezone and requested week. If no date is given, use the current

@@ -285,6 +285,8 @@ change. The [compatibility matrix](compatibility.md) records what was tested.
 
 In ChatGPT, Claude chat, Gemini chat, Grok chat, or another assistant that accepts
 text, paste the selected workflow instructions and permitted input material.
+Do not paste or upload health records, Social Security numbers, card numbers or
+passwords. Remove them before you paste anything.
 Include required references; generated `NAME-prompt.md` files combine them.
 Ask the assistant to follow the workflow for this conversation. This is a
 prompt fallback, not a claim of native installation or automatic invocation.

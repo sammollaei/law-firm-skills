@@ -12,6 +12,10 @@ metadata:
 Write the shortest procedure another person can follow without repeatedly
 asking the owner what to do. Preserve the decisions and exceptions that matter.
 
+Sensitive data: When you ask the user for material, tell them:
+"Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+If any appear anyway, do not repeat them. Say which kind you saw and continue without it.
+
 ## Establish the job
 
 Resolve firm/account, process, operator, trigger, and finished result. Find an

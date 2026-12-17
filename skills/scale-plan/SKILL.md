@@ -14,6 +14,10 @@ Requirements: Requires authorized operating data or supplied assumptions. The op
 Recommend a feasible sequence for growth under the firm's actual constraints.
 Holding volume steady or removing work can be preferable to more acquisition.
 
+Sensitive data: When you ask the user for material, tell them:
+"Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+If any appear anyway, do not repeat them. Say which kind you saw and continue without it.
+
 ## Define the target
 
 Resolve entity/brands, practice segments, fee models, currency, accounting

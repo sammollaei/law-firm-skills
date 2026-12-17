@@ -18,6 +18,10 @@ See [attribution](THIRD_PARTY_NOTICES.md). No downloader or transcription
 service is bundled; use the host's existing media capabilities or user-supplied
 transcripts and timestamped frames. Tool availability determines coverage.
 
+Sensitive data: When you ask the user for material, tell them:
+"Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+If any appear anyway, do not repeat them. Say which kind you saw and continue without it.
+
 ## Establish the source
 
 Resolve the exact URL or file and requested scope. Reuse evidence already

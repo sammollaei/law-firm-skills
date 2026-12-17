@@ -13,6 +13,10 @@ Verify the work the user identifies. This workflow does not authorize repairs,
 publication, messages, business-system changes, or transferring confidential
 material to another provider. It supplements the user's existing review rules.
 
+Sensitive data: When you ask the user for material, tell them:
+"Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+If any appear anyway, do not repeat them. Say which kind you saw and continue without it.
+
 ## Check the outcome yourself
 
 Identify the exact artifact or version and the claims being made. Assign stable

@@ -12,6 +12,10 @@ metadata:
 Write a brief the next reader can use without opening the entire conversation.
 Use the user's requested scope and audience. Default to returning it in chat.
 
+Sensitive data: When you ask the user for material, tell them:
+"Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+If any appear anyway, do not repeat them. Say which kind you saw and continue without it.
+
 Start with the intended outcome and the last verified state. Identify the
 artifact and revision when known. Cite a permitted record or describe the
 observation that establishes completion. Attribute claims that lack proof. An unverified outcome can still have happened.

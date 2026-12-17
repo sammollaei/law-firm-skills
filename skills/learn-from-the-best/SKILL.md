@@ -11,6 +11,10 @@ metadata:
 
 Narrow the craft to a specific artifact and result, such as an appointment reminder and attendance rate. Read the user's permitted current version. Record its baseline or state that it is unknown.
 
+Sensitive data: When you ask the user for material, tell them:
+"Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+If any appear anyway, do not repeat them. Say which kind you saw and continue without it.
+
 Identify comparators using documented outcomes with dates, populations and conditions. Inspect primary material such as a published study, an example form or a recording the user may review. Capture a precise source location and explain what the example demonstrates. A popular account, promotional claim or unavailable source supplies no verified outcome.
 
 Look for techniques repeated independently or supported by a controlled comparison. Separate a shared practice from evidence that it caused the result. Report differences in audience, staffing, consent and resources that affect transfer. A promising anecdote can justify a small test; it cannot establish who is best.

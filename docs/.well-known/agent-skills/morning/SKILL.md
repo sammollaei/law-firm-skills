@@ -12,6 +12,10 @@ metadata:
 Finish the work the user has authorized and return a brief they can act on.
 Separate finished outcomes, waiting work, and decisions reserved to the user.
 
+Sensitive data: When you ask the user for material, tell them:
+"Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+If any appear anyway, do not repeat them. Say which kind you saw and continue without it.
+
 ## Establish coverage and authority
 
 Resolve the firm, timezone, review window, current priorities, and available
