@@ -16,6 +16,13 @@ const origin = "https://lawfirmskills.com";
 const repo = "https://github.com/sammollaei/law-firm-skills";
 const claudeDirectoryUrl = "https://claude.ai/plugins/id/a10bbf08-96a3-4bcc-8512-114e1d37376e%40anthropic-plugin-directory";
 const claudeDirectoryNote = "Listed in the Claude plugin directory (community listing, v0.5.8, December 15, 2026)";
+const chatgptDirectoryUrl = "https://chatgpt.com/plugins/plugins_6ad1533246a0819190283c8bc840e288";
+const chatgptDirectoryNote = "Listed in the ChatGPT plugin directory (v0.5.3, December 17, 2026)";
+
+function directoryListingsHtml() {
+  return `<a href="${claudeDirectoryUrl}">Listed in the Claude plugin directory</a> (community listing, v0.5.8, December 15, 2026). <a href="${chatgptDirectoryUrl}">Listed in the ChatGPT plugin directory</a> (v0.5.3, December 17, 2026).`;
+}
+
 const publisherProfile = "https://x.com/SamMollaeiEsq";
 const publisherHandle = "@SamMollaeiEsq";
 const creditLine = `Law Firm Skills is by Sam Mollaei: ${publisherProfile}`;
@@ -368,7 +375,7 @@ ${copyBlock("install-cmd", "Copy install command", install)}
 /plugin install law-firm-skills@sam-mollaei</pre>
 <p class="fine">Those two lines run inside Claude Code. ${skill.name === "law-firm-setup" || skill.name === "law-firm-build"
     ? `Release v${esc(model.version)} packages the previous folder as <a href="${repo}/releases/download/v${model.version}/${skill.name === "law-firm-build" ? "build" : "setup"}.zip">${skill.name === "law-firm-build" ? "build" : "setup"}.zip</a>. It does not include ${esc(skill.name)}.zip. A later release has to add that asset. Current source is on main.`
-    : `<a href="${repo}/releases/download/v${model.version}/${skill.name}.zip">Download the ${esc(skill.name)} folder from release v${esc(model.version)}</a>.`} <a href="${claudeDirectoryUrl}">Listed in the Claude plugin directory</a> (community listing, v0.5.8, December 15, 2026).</p>
+    : `<a href="${repo}/releases/download/v${model.version}/${skill.name}.zip">Download the ${esc(skill.name)} folder from release v${esc(model.version)}</a>.`} ${directoryListingsHtml()}</p>
 <h2>Privacy</h2>
 <p>This page does not connect a mailbox, a calendar, or a case system. A trial uses only text you paste. Your AI host processes what you submit under its own policy. ${esc(reviewLine)}</p>
 ${extraPrivacy}
@@ -504,7 +511,7 @@ ${rows(model.grouped.get(group.id))}
 <button type="button" class="copy" data-copy="home-install">Copy</button>
 </div>
 <p class="fine"><span class="copy-status" id="home-install-status" role="status"></span> Your agent installs all ${model.skillCount} skills. Codex may ask you to approve the install. Then type <code>/morning</code> in Claude Code or <code>$morning</code> in Codex.</p>
-<p class="fine"><a href="${claudeDirectoryUrl}">Listed in the Claude plugin directory</a> (community listing, v0.5.8, December 15, 2026).</p>
+<p class="fine">${directoryListingsHtml()}</p>
 </div>
 <a class="byline" href="${publisherProfile}" target="_blank" rel="me noopener"><img src="sam-mollaei.jpg" width="48" height="48" alt="Sam Mollaei"><span>${esc(bylineText)}</span></a>
 </section>
@@ -853,6 +860,8 @@ function llmsText(model, full) {
     `Homepage: ${origin}/`,
     `Claude plugin directory: ${claudeDirectoryUrl}`,
     claudeDirectoryNote + ".",
+    `ChatGPT plugin directory: ${chatgptDirectoryUrl}`,
+    chatgptDirectoryNote + ".",
     `Icon: ${origin}/icon.png`,
     `Listing images: ${origin}/listings/daily-plan.png ${origin}/listings/meeting-next-steps.png ${origin}/listings/skill-catalog.png`,
     "Publisher: Sam Mollaei",
@@ -921,6 +930,7 @@ function homeMarkdown(model) {
 ${model.skillCount} skills for lawyers and law firm owners. Install in Claude Code or Codex with one line, or copy any skill's prompt into Claude, ChatGPT, Gemini or Grok.
 
 [${claudeDirectoryNote}](${claudeDirectoryUrl}).
+[${chatgptDirectoryNote}](${chatgptDirectoryUrl}).
 
 In your agent's chat, send:
 
@@ -1180,6 +1190,21 @@ function assertSite(model) {
     if (!hero.includes(phrase)) fail(`first screen missing: ${phrase}`);
   }
   if (!hero.includes(setupLine)) fail("first screen is missing the one-line install");
+  const listings = directoryListingsHtml();
+  if (!hero.includes(listings)) fail("home page is missing the Claude and ChatGPT directory listings");
+  for (const skill of model.skills) {
+    const page = files.get(`docs/${pageFor(skill.name)}`);
+    if (!page.includes(listings)) fail(`${skill.name} page is missing the Claude and ChatGPT directory listings`);
+  }
+  const indexMd = files.get("docs/index.md");
+  if (!indexMd.includes(`[${claudeDirectoryNote}](${claudeDirectoryUrl}).`) || !indexMd.includes(`[${chatgptDirectoryNote}](${chatgptDirectoryUrl}).`)) {
+    fail("index.md is missing a directory listing");
+  }
+  for (const name of ["docs/llms.txt", "docs/llms-full.txt"]) {
+    const body = files.get(name);
+    if (!body.includes(`Claude plugin directory: ${claudeDirectoryUrl}`) || !body.includes(`${claudeDirectoryNote}.`)) fail(`${name} is missing the Claude directory listing`);
+    if (!body.includes(`ChatGPT plugin directory: ${chatgptDirectoryUrl}`) || !body.includes(`${chatgptDirectoryNote}.`)) fail(`${name} is missing the ChatGPT directory listing`);
+  }
   const homeMain = home.slice(home.indexOf("<main"), home.indexOf("</main>"));
   const homeWords = homeMain.replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
   if (homeWords > 700) fail(`home page is ${homeWords} words, over 700`);
