@@ -28,6 +28,12 @@ context outside plugin files. Review updates before installing them.
 Source: [Anthropic plugin documentation](https://code.claude.com/docs/en/plugins).
 
 Listed in the [Claude plugin directory](https://claude.ai/plugins/id/a10bbf08-96a3-4bcc-8512-114e1d37376e%40anthropic-plugin-directory) (community listing, v0.5.8, December 15, 2026).
+To install that listing from a terminal, run this in your project. Tested with
+Claude Code 2.1.334:
+
+```sh
+claude plugin install law-firm-skills@anthropic-plugin-directory --scope project
+```
 
 ## ChatGPT and Codex plugin directory
 
@@ -46,17 +52,16 @@ and [submission](https://developers.openai.com/plugins/deploy/submission).
 
 ## Install the pinned Claude directory edition from GitHub
 
-In a new project, run the commands below in a terminal. Keep the checkout
-available to Claude Code for this local marketplace. If the full marketplace
-is already installed, choose a separate test profile to try the other edition.
+In a new project, run the commands below in a terminal. The second command
+starts Claude Code with this exact version loaded for that session only; use it
+again each time. Use a project where no other edition of Law Firm Skills is installed.
 
 ```sh
-git clone --depth 1 --branch v0.5.3-claude https://github.com/sammollaei/law-firm-skills.git law-firm-skills-directory
-claude plugin marketplace add ./law-firm-skills-directory
-claude plugin install law-firm-skills@sam-mollaei --scope project
+git clone --depth 1 --branch v0.5.8-claude https://github.com/sammollaei/law-firm-skills.git law-firm-skills-directory
+claude --plugin-dir ./law-firm-skills-directory
 ```
 
-Restart Claude Code and try `/law-firm-skills:handoff` with fictional notes.
+Try `/law-firm-skills:handoff` with fictional notes.
 
 ## One-command install
 
