@@ -20,7 +20,7 @@ SKILLS = (
 )
 VERSION = "0.5.3"
 ROOT_FILES = {"README.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "CONTRIBUTING.md", ".gitignore",
-              "plugin.json", "skills.sh.json", ".claude-plugin/plugin.json",
+              "plugin.json", "gemini-extension.json", "skills.sh.json", ".claude-plugin/plugin.json",
               ".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json", "assets/icon.svg", "assets/icon.png",
               ".github/workflows/site.yml"}
 DOCS = {"installation.md", "configuration.md", "compatibility.md", "releases.md",
@@ -211,9 +211,10 @@ def check(root=ROOT):
     if not errors:
         plugin = json.loads((root / "plugin.json").read_text())
         claude = json.loads((root / ".claude-plugin/plugin.json").read_text())
+        gemini = json.loads((root / "gemini-extension.json").read_text())
         marketplace = json.loads((root / ".claude-plugin/marketplace.json").read_text())
         interface = plugin["extensions"]["com.openai"]["interface"]
-        if any(p["version"] != VERSION or p["name"] != "law-firm-skills" for p in (plugin, claude)):
+        if any(p["version"] != VERSION or p["name"] != "law-firm-skills" for p in (plugin, claude, gemini)):
             errors.append("plugin version or name mismatch")
         if marketplace["plugins"][0]["source"] != "./":
             errors.append("marketplace source must be this repository")
