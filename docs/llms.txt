@@ -11,6 +11,8 @@ Not legal advice. Verify AI output before it touches a client file.
 Homepage: https://lawfirmskills.com/
 Claude plugin directory: https://claude.ai/plugins/id/a10bbf08-96a3-4bcc-8512-114e1d37376e%40anthropic-plugin-directory
 Listed in the Claude plugin directory (community listing, v0.5.8, December 15, 2026).
+ChatGPT plugin directory: https://chatgpt.com/plugins/plugins_6ad1533246a0819190283c8bc840e288
+Listed in the ChatGPT plugin directory (v0.5.3, December 17, 2026).
 Icon: https://lawfirmskills.com/icon.png
 Listing images: https://lawfirmskills.com/listings/daily-plan.png https://lawfirmskills.com/listings/meeting-next-steps.png https://lawfirmskills.com/listings/skill-catalog.png
 Publisher: Sam Mollaei
