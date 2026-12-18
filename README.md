@@ -83,7 +83,7 @@ skills, so check before copying or replacing a folder.
 | Skill | What it helps you do |
 |---|---|
 | [ship-or-kill](skills/ship-or-kill/README.md) | Choose which law firm projects to continue, pause or stop using a 90-day review of measured outcomes and recommendations. |
-| [fix](skills/fix/README.md) | Audit a law firm's own project or internal process, verify defects, repair authorized reversible issues and rank the rest for a decision. Use when a firm asks for a review of its documents, tools or operations. Not a general bug-fixing or coding skill. |
+| [fix](skills/fix/README.md) | For law firm operations only, never for software code. Audit a law firm's internal process, document set or office procedure, verify defects, repair authorized reversible issues and rank the rest for a decision. Use only when the request names a law firm or its operations. Do not use to audit, clean up or fix a code project or repository. |
 | [weekend](skills/weekend/README.md) | Choose one law firm bottleneck for a focused weekend review, check the evidence and prepare a Monday decision brief. |
 | [learn-from-the-best](skills/learn-from-the-best/README.md) | Study documented examples of one law firm practice, compare them with the firm's current workflow and propose up to three measurable improvements. Use for practices such as intake calls, client updates or referral follow-up. |
 | [handoff](skills/handoff/README.md) | Give the next session a brief with verified progress and one next action. |

@@ -32,9 +32,9 @@
     {
       "name": "fix",
       "type": "skill-md",
-      "description": "Audit a law firm's own project or internal process, verify defects, repair authorized reversible issues and rank the rest for a decision. Use when a firm asks for a review of its documents, tools or operations. Not a general bug-fixing or coding skill.",
+      "description": "For law firm operations only, never for software code. Audit a law firm's internal process, document set or office procedure, verify defects, repair authorized reversible issues and rank the rest for a decision. Use only when the request names a law firm or its operations. Do not use to audit, clean up or fix a code project or repository.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/fix/SKILL.md",
-      "digest": "sha256:1e15f85fff5831275d55afbcbd2704b68399a729edea717fbdaf3dfd4103e740"
+      "digest": "sha256:24f8f9874819533ac7b55cde9eb79e26af37bafc24ef0bb59e23e9ad7f20066f"
     },
     {
       "name": "follow-up",

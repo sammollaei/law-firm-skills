@@ -192,6 +192,9 @@ def check(root=ROOT):
                     errors.append(f"invalid name: {item}")
                 if not 1 <= len(fm["description"]) <= 1024 or fm["license"] != "MIT":
                     errors.append(f"invalid description/license: {item}")
+                # ": " or "#" in a description breaks strict YAML parsers and this repo's own line parsers.
+                if ": " in fm["description"] or " #" in fm["description"] or fm["description"].startswith("#"):
+                    errors.append(f"description must not contain ': ' or '#': {item}")
                 if len(text.splitlines()) > 500:
                     errors.append(f"oversized entrypoint: {item}")
                 if f'  version: "{VERSION}"' not in text:

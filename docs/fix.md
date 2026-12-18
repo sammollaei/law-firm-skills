@@ -1,6 +1,6 @@
 # Audit a process and repair what you may
 
-Audit a law firm's own project or internal process, verify defects, repair authorized reversible issues and rank the rest for a decision. Use when a firm asks for a review of its documents, tools or operations. Not a general bug-fixing or coding skill.
+For law firm operations only, never for software code. Audit a law firm's internal process, document set or office procedure, verify defects, repair authorized reversible issues and rank the rest for a decision. Use only when the request names a law firm or its operations. Do not use to audit, clean up or fix a code project or repository.
 
 Maintained by Sam Mollaei. Version 0.5.3. Package notes dated November 20, 2026.
 
