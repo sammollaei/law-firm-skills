@@ -1,6 +1,6 @@
 # Study documented examples
 
-Study documented examples of one practice, compare them with the current workflow and propose up to three measurable improvements.
+Study documented examples of one law firm practice, compare them with the firm's current workflow and propose up to three measurable improvements. Use for practices such as intake calls, client updates or referral follow-up.
 
 Maintained by Sam Mollaei. Version 0.5.3. Package notes dated November 20, 2026.
 

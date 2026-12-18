@@ -1,6 +1,6 @@
 ---
 name: todoist
-description: Work a selected Todoist task or the user's due and overdue tasks, verify authorized outcomes before completion, and propose or perform permitted rescheduling. Use for task execution; status and audit requests remain read-only.
+description: Work a lawyer's or law firm owner's selected Todoist task or due and overdue tasks, verify authorized outcomes before completion, and propose or perform permitted rescheduling. Use for task execution; status and audit requests remain read-only.
 license: MIT
 metadata:
   author: Sam Mollaei

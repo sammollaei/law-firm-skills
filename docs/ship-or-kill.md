@@ -1,6 +1,6 @@
 # Continue, pause, or stop
 
-Choose which projects to continue, pause or stop using a 90-day review of measured outcomes and current recommendations.
+Choose which law firm projects to continue, pause or stop using a 90-day review of measured outcomes and recommendations.
 
 Maintained by Sam Mollaei. Version 0.5.3. Package notes dated November 20, 2026.
 

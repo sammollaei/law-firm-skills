@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Check completed work against explicit claims and primary evidence, then seek a fresh, independent review by a separately authorized AI reviewer of an approved evidence packet. Report passed, blocked, unverified, or unavailable without treating a success response as outcome proof.
+description: Check completed law firm work against explicit claims and primary evidence, then seek a fresh, independent review by a separately authorized AI reviewer of an approved evidence packet. Report passed, blocked, unverified, or unavailable without treating a success response as outcome proof. Use when a firm asks to verify a deliverable or operational change. Not a general code-review or test-running skill.
 license: MIT
 metadata:
   author: Sam Mollaei

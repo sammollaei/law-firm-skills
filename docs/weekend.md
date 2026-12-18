@@ -1,6 +1,6 @@
 # Review one bottleneck
 
-Choose one operational bottleneck for a focused weekend review, check the evidence and prepare a Monday decision brief.
+Choose one law firm bottleneck for a focused weekend review, check the evidence and prepare a Monday decision brief.
 
 Maintained by Sam Mollaei. Version 0.5.3. Package notes dated November 20, 2026.
 

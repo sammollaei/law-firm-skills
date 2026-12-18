@@ -1,6 +1,6 @@
 ---
 name: email
-description: Read an email thread, complete the work the user has authorized behind it, verify the result, and prepare an in-thread response. Use for handling law firm email; sends require applicable recipient and content authorization.
+description: Read a law firm email thread, complete the work the user has authorized behind it, verify the result, and prepare an in-thread response. Use for handling law firm email; sends require applicable recipient and content authorization.
 license: MIT
 metadata:
   author: Sam Mollaei

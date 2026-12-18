@@ -1,6 +1,6 @@
 # Weekend operations review
 
-Choose one operational bottleneck for a focused weekend review, check the evidence and prepare a Monday decision brief. Read the [workflow](SKILL.md).
+Choose one law firm bottleneck for a focused weekend review, check the evidence and prepare a Monday decision brief. Read the [workflow](SKILL.md).
 
 Use /law-firm-skills:weekend in the Claude plugin, /weekend in a standalone Claude Code install, or $weekend in Codex. For a chat-only host, supply the portable prompt and permitted inputs.
 

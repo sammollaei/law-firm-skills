@@ -82,10 +82,10 @@ skills, so check before copying or replacing a folder.
 
 | Skill | What it helps you do |
 |---|---|
-| [ship-or-kill](skills/ship-or-kill/README.md) | Choose which projects to continue, pause or stop using a 90-day review of measured outcomes and current recommendations. |
-| [fix](skills/fix/README.md) | Audit a defined project or internal process, verify defects, repair authorized reversible issues and rank the rest for a decision. |
-| [weekend](skills/weekend/README.md) | Choose one operational bottleneck for a focused weekend review, check the evidence and prepare a Monday decision brief. |
-| [learn-from-the-best](skills/learn-from-the-best/README.md) | Study documented examples of one practice, compare them with the current workflow and propose up to three measurable improvements. |
+| [ship-or-kill](skills/ship-or-kill/README.md) | Choose which law firm projects to continue, pause or stop using a 90-day review of measured outcomes and recommendations. |
+| [fix](skills/fix/README.md) | Audit a law firm's own project or internal process, verify defects, repair authorized reversible issues and rank the rest for a decision. Use when a firm asks for a review of its documents, tools or operations. Not a general bug-fixing or coding skill. |
+| [weekend](skills/weekend/README.md) | Choose one law firm bottleneck for a focused weekend review, check the evidence and prepare a Monday decision brief. |
+| [learn-from-the-best](skills/learn-from-the-best/README.md) | Study documented examples of one law firm practice, compare them with the firm's current workflow and propose up to three measurable improvements. Use for practices such as intake calls, client updates or referral follow-up. |
 | [handoff](skills/handoff/README.md) | Give the next session a brief with verified progress and one next action. |
 | [morning](skills/morning/README.md) | Review inboxes, messages, tasks, and metrics; finish authorized work and surface owner decisions. |
 | [watch](skills/watch/README.md) | Evaluate training videos and demos using transcripts and visual evidence. |

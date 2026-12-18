@@ -1,6 +1,6 @@
 ---
 name: ship-or-kill
-description: Choose which projects to continue, pause or stop using a 90-day review of measured outcomes and current recommendations.
+description: Choose which law firm projects to continue, pause or stop using a 90-day review of measured outcomes and recommendations.
 license: MIT
 metadata:
   author: Sam Mollaei

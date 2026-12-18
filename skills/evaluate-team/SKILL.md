@@ -1,6 +1,6 @@
 ---
 name: evaluate-team
-description: Summarize team totals with no named person, or draft coaching notes on one piece of work. Use for intake, paralegal, attorney, support, or operations workload reviews. Decline requests to score, rank, or compare named staff.
+description: Summarize a law firm team's workload totals with no named person, or draft coaching notes on one piece of work. Use for intake, paralegal, attorney, support, or operations workload reviews. Decline requests to score, rank, or compare named staff.
 license: MIT
 metadata:
   author: Sam Mollaei

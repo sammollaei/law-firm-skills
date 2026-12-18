@@ -1,6 +1,6 @@
 # Audit a process and repair what you may
 
-Audit a defined project or internal process, verify defects, repair authorized reversible issues and rank the rest for a decision.
+Audit a law firm's own project or internal process, verify defects, repair authorized reversible issues and rank the rest for a decision. Use when a firm asks for a review of its documents, tools or operations. Not a general bug-fixing or coding skill.
 
 Maintained by Sam Mollaei. Version 0.5.3. Package notes dated November 20, 2026.
 

@@ -1,6 +1,6 @@
 # Benchmark a practice
 
-Study documented examples of one practice, compare them with the current workflow and propose up to three measurable improvements. Read the [workflow](SKILL.md).
+Study documented examples of one law firm practice, compare them with the firm's current workflow and propose up to three measurable improvements. Use for practices such as intake calls, client updates or referral follow-up. Read the [workflow](SKILL.md).
 
 Use /law-firm-skills:learn-from-the-best in the Claude plugin, /learn-from-the-best in a standalone Claude Code install, or $learn-from-the-best in Codex. For a chat-only host, supply the portable prompt and permitted inputs.
 

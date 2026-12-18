@@ -116,21 +116,21 @@ function pageFor(name) {
 // Used when the skill's own first sentence does not fit in 160 characters with the
 // legal-advice suffix. Each one is a complete sentence about what the lawyer gets.
 const shortMeta = {
-  email: "Read an email thread, complete the authorized work behind it, and prepare a reply.",
-  fix: "Audit a project or internal process, verify the defects, and rank the rest for a decision.",
+  email: "Read a law firm email thread, complete the authorized work behind it, and prepare a reply.",
+  fix: "Audit a law firm project or internal process, verify the defects, and rank the rest for a decision.",
   "follow-up": "Check commitments against replies and results, and draft the follow-ups that still need approval.",
   friday: "Review a week's saved links, judge their practical value, and deliver a reading and ideas report.",
   handoff: "Prepare a brief the next session can resume from, with the decisions, evidence, open questions, and next action.",
   "law-firm-build": "Turn an idea for a tool or workflow into a specification, then build and verify it after approval.",
-  "learn-from-the-best": "Study documented examples of one practice, compare them with the current workflow, and propose up to three improvements.",
+  "learn-from-the-best": "Study examples of one law firm practice, compare them with the current workflow, and propose up to three improvements.",
   meeting: "Turn a meeting recording into verified decisions, clear owners, and the actions the user approves.",
   morning: "Review the inbox, calendar, and tasks, finish work already authorized, and brief the owner on decisions.",
   next: "Compare the next actions across open priorities and recommend one, or explain when to wait or stop.",
   playbook: "Turn a process into written steps with owners, exceptions, and proof that the work is done.",
   "profit-plan": "Separate accounting profit, collected fees, and matter results, and propose improvements the evidence supports.",
   "scale-plan": "Work backward from a growth target to the demand, capacity, cash timing, and owner workload it requires.",
-  todoist: "Work due and overdue tasks, verify the outcome before closing one, and reschedule only what is allowed.",
-  verify: "Check finished work against the claims and the evidence, then have a separate reviewer test an approved packet.",
+  todoist: "Work a law firm owner's due and overdue tasks, verify the outcome before closing one, and reschedule only what is allowed.",
+  verify: "Check finished law firm work against the claims and the evidence, then have a separate reviewer test an approved packet.",
   watch: "Review a video from its transcript and pictures, and judge which ideas matter to the firm's work."
 };
 

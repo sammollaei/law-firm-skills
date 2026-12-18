@@ -1,6 +1,6 @@
 ---
 name: weekend
-description: Choose one operational bottleneck for a focused weekend review, check the evidence and prepare a Monday decision brief.
+description: Choose one law firm bottleneck for a focused weekend review, check the evidence and prepare a Monday decision brief.
 license: MIT
 metadata:
   author: Sam Mollaei

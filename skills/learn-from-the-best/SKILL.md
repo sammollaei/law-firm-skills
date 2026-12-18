@@ -1,6 +1,6 @@
 ---
 name: learn-from-the-best
-description: Study documented examples of one practice, compare them with the current workflow and propose up to three measurable improvements.
+description: Study documented examples of one law firm practice, compare them with the firm's current workflow and propose up to three measurable improvements. Use for practices such as intake calls, client updates or referral follow-up.
 license: MIT
 metadata:
   author: Sam Mollaei

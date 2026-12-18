@@ -18,23 +18,23 @@
     {
       "name": "email",
       "type": "skill-md",
-      "description": "Read an email thread, complete the work the user has authorized behind it, verify the result, and prepare an in-thread response. Use for handling law firm email; sends require applicable recipient and content authorization.",
+      "description": "Read a law firm email thread, complete the work the user has authorized behind it, verify the result, and prepare an in-thread response. Use for handling law firm email; sends require applicable recipient and content authorization.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/email/SKILL.md",
-      "digest": "sha256:0b2bf37d9c158d07e42eda0717a39f214ee08561cf5dc8b7ccb5472609bdde0d"
+      "digest": "sha256:9e5603eff204e40e10d2fbc537a26761fd4a067e248cb4472214d1452420f477"
     },
     {
       "name": "evaluate-team",
       "type": "skill-md",
-      "description": "Summarize team totals with no named person, or draft coaching notes on one piece of work. Use for intake, paralegal, attorney, support, or operations workload reviews. Decline requests to score, rank, or compare named staff.",
+      "description": "Summarize a law firm team's workload totals with no named person, or draft coaching notes on one piece of work. Use for intake, paralegal, attorney, support, or operations workload reviews. Decline requests to score, rank, or compare named staff.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/evaluate-team/SKILL.md",
-      "digest": "sha256:c2dd9b1bdd040e8a8df9da9f8e3f86dbcb97d68039b08c4654643b1e624690a1"
+      "digest": "sha256:356fe2e6e742ebc087d43a16ba6288a57a07831051fb34da042d58156cd9fde7"
     },
     {
       "name": "fix",
       "type": "skill-md",
-      "description": "Audit a defined project or internal process, verify defects, repair authorized reversible issues and rank the rest for a decision.",
+      "description": "Audit a law firm's own project or internal process, verify defects, repair authorized reversible issues and rank the rest for a decision. Use when a firm asks for a review of its documents, tools or operations. Not a general bug-fixing or coding skill.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/fix/SKILL.md",
-      "digest": "sha256:c50cfec3b9b5ff01e48e47ade1a4fea5e058c09a55137e9dfb1a57eaebf1c3ac"
+      "digest": "sha256:1e15f85fff5831275d55afbcbd2704b68399a729edea717fbdaf3dfd4103e740"
     },
     {
       "name": "follow-up",
@@ -74,9 +74,9 @@
     {
       "name": "learn-from-the-best",
       "type": "skill-md",
-      "description": "Study documented examples of one practice, compare them with the current workflow and propose up to three measurable improvements.",
+      "description": "Study documented examples of one law firm practice, compare them with the firm's current workflow and propose up to three measurable improvements. Use for practices such as intake calls, client updates or referral follow-up.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/learn-from-the-best/SKILL.md",
-      "digest": "sha256:91d411f93998d2fa769f9713187661099e38a4a5cfa725db4aa42c3d9378f297"
+      "digest": "sha256:14db018c0a5db1d7936a671d4bf501e1da912afc8ed9b6a28913f4f1f0edba0d"
     },
     {
       "name": "link-review",
@@ -137,23 +137,23 @@
     {
       "name": "ship-or-kill",
       "type": "skill-md",
-      "description": "Choose which projects to continue, pause or stop using a 90-day review of measured outcomes and current recommendations.",
+      "description": "Choose which law firm projects to continue, pause or stop using a 90-day review of measured outcomes and recommendations.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/ship-or-kill/SKILL.md",
-      "digest": "sha256:a8faccbe89299d9019fe26f9120e01da905d95d39fea7a63703980b6b0427754"
+      "digest": "sha256:d65fea36b8adbeb6e61cde14271ea713165edcb2cd374345df460d99c6eedf4c"
     },
     {
       "name": "todoist",
       "type": "skill-md",
-      "description": "Work a selected Todoist task or the user's due and overdue tasks, verify authorized outcomes before completion, and propose or perform permitted rescheduling. Use for task execution; status and audit requests remain read-only.",
+      "description": "Work a lawyer's or law firm owner's selected Todoist task or due and overdue tasks, verify authorized outcomes before completion, and propose or perform permitted rescheduling. Use for task execution; status and audit requests remain read-only.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/todoist/SKILL.md",
-      "digest": "sha256:0e14b48c412c232b831a2005cf8b8239040e187c85ddd13f1b79fb35f7f79bf9"
+      "digest": "sha256:2bc62f023431c8c78681d0a7ca17e69618d6eedec31d015e26598f8058320a00"
     },
     {
       "name": "verify",
       "type": "skill-md",
-      "description": "Check completed work against explicit claims and primary evidence, then seek a fresh, independent review by a separately authorized AI reviewer of an approved evidence packet. Report passed, blocked, unverified, or unavailable without treating a success response as outcome proof.",
+      "description": "Check completed law firm work against explicit claims and primary evidence, then seek a fresh, independent review by a separately authorized AI reviewer of an approved evidence packet. Report passed, blocked, unverified, or unavailable without treating a success response as outcome proof. Use when a firm asks to verify a deliverable or operational change. Not a general code-review or test-running skill.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/verify/SKILL.md",
-      "digest": "sha256:ef85d5768e4a345698cbb2a676b9ffdb5ba95a77f23d8e0ebfda2cae34813562"
+      "digest": "sha256:dfeb53ce3d06d06dcd779fc493df8bae0c99439b84d1237b29a0db84ef64ecb3"
     },
     {
       "name": "watch",
@@ -165,9 +165,9 @@
     {
       "name": "weekend",
       "type": "skill-md",
-      "description": "Choose one operational bottleneck for a focused weekend review, check the evidence and prepare a Monday decision brief.",
+      "description": "Choose one law firm bottleneck for a focused weekend review, check the evidence and prepare a Monday decision brief.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/weekend/SKILL.md",
-      "digest": "sha256:b7fa6af5dbe3686ae544d79d8e790925b743b7065f7544938822ddd04a92a4f0"
+      "digest": "sha256:8db689f38ccf6959c259c311680af94c9ec16f2d522c54934568c079dda4db32"
     }
   ]
 }
