@@ -71,7 +71,7 @@ All 24 skills on one page
 For firms (for-firms.html)
 GitHub (https://github.com/sammollaei/law-firm-skills)
 
-Updated December 17, 2026
+Updated December 20, 2026
 # Privacy and data handling
 
 This notice describes Law Firm Skills, the open-source collection published by Sam Mollaei, and this project website.
@@ -95,6 +95,11 @@ Sam Mollaei does not receive the prompts, files, or results you use with these s
 ## Website and installation
 
 This static website is hosted by GitHub Pages. It contains no project analytics, advertising scripts, forms, or cookies set by this project. GitHub receives ordinary web requests and handles them under its own privacy policy. Downloads and repository activity are also hosted by GitHub. The optional skills CLI installer is a separate third-party tool that reports install telemetry by default; its supported opt-out is DISABLE_TELEMETRY=1 or DO_NOT_TRACK=1. Manual ZIP downloads do not run that installer.
+
+## Optional remote MCP server
+
+This repository includes source for an optional remote MCP server designed to serve at mcp.lawfirmskills.com after it is deployed. The server is zero-login and read-only. It is stateless: it stores no prompts, no client files, no cookies, and no account records. It returns published skill catalog data and SKILL.md text so a lawyer or agent can look up a workflow or try a fictional example. Using that server is optional. Installing the skills or visiting this website does not require it.
+When the optional MCP server is used, it runs on Cloudflare Workers. Cloudflare processes standard HTTP request metadata for that request, such as IP address and request headers, under Cloudflare's own policies. Sam Mollaei does not receive a stored copy of MCP prompts or client documents from this Worker. This website, lawfirmskills.com, remains static GitHub Pages with zero tracking.
 
 ## Support
 

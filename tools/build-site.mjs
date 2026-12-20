@@ -730,7 +730,7 @@ function forFirmsPage() {
 
 function privacyPage() {
   const body = `<article class="prose">
-<p class="meta">Updated December 17, 2026</p>
+<p class="meta">Updated December 20, 2026</p>
 <h1>Privacy and data handling</h1>
 <p>This notice describes Law Firm Skills, the open-source collection published by Sam Mollaei, and this project website.</p>
 <p>Law Firm Skills is intended for lawyers, law firm owners and their staff and is not intended for people under 18.</p>
@@ -745,6 +745,9 @@ function privacyPage() {
 <p>Sam Mollaei does not receive the prompts, files, or results you use with these skills, so this project keeps no copy of them and sets no retention period for them. Your AI host and any service you connect keep data for as long as their own settings and policies say; check and delete it there. Files a skill saves at your request stay under your control, in the storage you choose and under that storage's own rules; this project cannot see, keep, or delete them. GitHub sets how long public issues are kept.</p>
 <h2>Website and installation</h2>
 <p>This static website is hosted by GitHub Pages. It contains no project analytics, advertising scripts, forms, or cookies set by this project. GitHub receives ordinary web requests and handles them under its own privacy policy. Downloads and repository activity are also hosted by GitHub. The optional skills CLI installer is a separate third-party tool that reports install telemetry by default; its supported opt-out is DISABLE_TELEMETRY=1 or DO_NOT_TRACK=1. Manual ZIP downloads do not run that installer.</p>
+<h2>Optional remote MCP server</h2>
+<p>This repository includes source for an optional remote MCP server designed to serve at mcp.lawfirmskills.com after it is deployed. The server is zero-login and read-only. It is stateless: it stores no prompts, no client files, no cookies, and no account records. It returns published skill catalog data and SKILL.md text so a lawyer or agent can look up a workflow or try a fictional example. Using that server is optional. Installing the skills or visiting this website does not require it.</p>
+<p>When the optional MCP server is used, it runs on Cloudflare Workers. Cloudflare processes standard HTTP request metadata for that request, such as IP address and request headers, under Cloudflare's own policies. Sam Mollaei does not receive a stored copy of MCP prompts or client documents from this Worker. This website, lawfirmskills.com, remains static GitHub Pages with zero tracking.</p>
 <h2>Support</h2>
 <p>GitHub issues for this public project are public. Share a fictional reproduction, platform version, and error message with sensitive details removed. Do not post client records, personal information, credentials, or actual financial data. Public support content is handled by GitHub under its policies and can be read by the maintainer and others. This package does not maintain a separate user-data database.</p>
 <p>For a privacy question, open a general issue without confidential details through the <a href="support.html">support page</a>. If information is already public on GitHub, use GitHub's reporting and account controls as appropriate. Changes to this project's data handling will be reflected in an updated notice.</p>
@@ -1012,7 +1015,7 @@ function sitemap(model) {
     ["", model.siteUpdated],
     ...[...files.keys()]
       .filter((path) => path.startsWith("docs/") && path !== "docs/index.html" && (path.endsWith(".html") || path.endsWith(".md")) && !path.includes("/.well-known/") && !path.startsWith("docs/_data/") && !movedPages.some((name) => path === `docs/${name}.html`) && path !== "docs/SKILL.md")
-      .map((path) => [path.slice(5), path.startsWith("docs/privacy.") ? "2026-12-17" : model.siteUpdated]),
+      .map((path) => [path.slice(5), path.startsWith("docs/privacy.") ? "2026-12-20" : model.siteUpdated]),
     ["installation.md", "2026-12-17"],
     ["compatibility.md", "2026-12-20"],
     ["configuration.md", model.packageDocumented],
@@ -1382,7 +1385,13 @@ function assertSite(model) {
     "Do not post client records",
     publisherLine,
     reviewLine,
-    "Updated December 17, 2026",
+    "Updated December 20, 2026",
+    "<h2>Optional remote MCP server</h2>",
+    "mcp.lawfirmskills.com",
+    "zero-login and read-only",
+    "stores no prompts, no client files, no cookies, and no account records",
+    "Cloudflare processes standard HTTP request metadata",
+    "remains static GitHub Pages with zero tracking",
     "<h2>How long data is kept</h2>",
     "this project keeps no copy of them and sets no retention period for them",
     "intended for lawyers, law firm owners and their staff and is not intended for people under 18"

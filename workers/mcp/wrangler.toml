@@ -1,0 +1,43 @@
+# Law Firm Skills MCP Worker
+# Published by Sam Mollaei. MIT License.
+# Zero-auth, read-only, stateless. No database, cookies, or client-document storage.
+
+name = "law-firm-skills-mcp"
+main = "src/index.js"
+compatibility_date = "2026-12-20"
+workers_dev = true
+
+[vars]
+# Upstream published artifacts. Tests override these with local fixture URLs.
+SKILLS_JSON_URL = "https://lawfirmskills.com/skills.json"
+CATALOG_JSON_URL = "https://raw.githubusercontent.com/sammollaei/law-firm-skills/main/docs/_data/catalog.json"
+SKILL_MD_BASE_URL = "https://raw.githubusercontent.com/sammollaei/law-firm-skills/main/skills"
+SITE_ORIGIN = "https://lawfirmskills.com"
+GITHUB_REPO = "https://github.com/sammollaei/law-firm-skills"
+CACHE_TTL_SECONDS = "600"
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.05
+
+# Custom domain mcp.lawfirmskills.com
+# Keep this commented until lawfirmskills.com DNS is on Cloudflare and the
+# hostname is ready. wrangler deploy still works on *.workers.dev without it.
+# After DNS is on Cloudflare, uncomment one of the blocks below, then deploy.
+#
+# Preferred: Workers Custom Domain
+# [[routes]]
+# pattern = "mcp.lawfirmskills.com"
+# custom_domain = true
+#
+# Alternative: zone route
+# [[routes]]
+# pattern = "mcp.lawfirmskills.com/*"
+# zone_name = "lawfirmskills.com"

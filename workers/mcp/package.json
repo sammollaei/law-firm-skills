@@ -1,0 +1,13 @@
+{
+  "name": "law-firm-skills-mcp",
+  "version": "0.5.3",
+  "private": true,
+  "description": "Zero-auth, read-only MCP server for Law Firm Skills, published by Sam Mollaei.",
+  "license": "MIT",
+  "author": "Sam Mollaei",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "dev": "npx wrangler dev"
+  }
+}

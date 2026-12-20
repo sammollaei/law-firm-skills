@@ -118,7 +118,10 @@ def check(root=ROOT):
     actual = set()
     for path in root.rglob("*"):
         rel = path.relative_to(root)
-        if any(p in {".git", "__pycache__"} for p in rel.parts):
+        if any(p in {".git", "__pycache__", "node_modules", ".wrangler"} for p in rel.parts):
+            continue
+        # workers/ is deployable source, not part of the plugin ZIP allowlist.
+        if rel.parts and rel.parts[0] == "workers":
             continue
         if path.is_symlink():
             errors.append(f"symlink excluded: {rel}")
