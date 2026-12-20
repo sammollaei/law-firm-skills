@@ -34,7 +34,7 @@
       "type": "skill-md",
       "description": "For law firm operations only, never for software code. Audit a law firm's internal process, document set or office procedure, verify defects, repair authorized reversible issues and rank the rest for a decision. Use only when the request names a law firm or its operations. Do not use to audit, clean up or fix a code project or repository.",
       "url": "https://lawfirmskills.com/.well-known/agent-skills/fix/SKILL.md",
-      "digest": "sha256:24f8f9874819533ac7b55cde9eb79e26af37bafc24ef0bb59e23e9ad7f20066f"
+      "digest": "sha256:8d350a7e50df4e9140dc1fb8b6f9a44f105518b39fa5090fd88697084efea2be"
     },
     {
       "name": "follow-up",

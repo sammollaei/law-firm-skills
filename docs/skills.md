@@ -12,8 +12,8 @@
 - [/handoff](https://lawfirmskills.com/handoff.html) - Writes a brief so the next person or session can pick up the work without asking you.
 - [/playbook](https://lawfirmskills.com/playbook.html) - Turns a process your firm already runs into written steps with owners and exceptions.
 - [/evaluate-team](https://lawfirmskills.com/evaluate-team.html) - Counts open work by role, with no person's name, or notes what to change on one piece of work.
-- [/fix](https://lawfirmskills.com/fix.html) - Audits a project or process, repairs what's safe to repair, and ranks the rest for your decision.
-- [/verify](https://lawfirmskills.com/verify.html) - Checks finished work against the evidence, then has a second AI review it.
+- [/fix](https://lawfirmskills.com/fix.html) - Audits a firm process or document set, repairs what's safe to repair, and ranks the rest for your decision.
+- [/verify](https://lawfirmskills.com/verify.html) - Checks finished firm work against the evidence, then asks for an independent second review.
 - [/law-firm-build](https://lawfirmskills.com/law-firm-build.html) - Turns an idea into a clear specification, then builds and verifies it after your approval.
 - [/decide](https://lawfirmskills.com/decide.html) - Compares your options, tests the assumptions behind them, and recommends one.
 - [/next](https://lawfirmskills.com/next.html) - Weighs the next actions across your projects and recommends one, or tells you to wait or stop.
