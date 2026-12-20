@@ -17,3 +17,6 @@ jobs:
         run: node tools/build-site.mjs --check
       - name: Release allowlist
         run: python3 tools/test_release.py
+      - name: MCP Worker tests
+        run: npm test
+        working-directory: workers/mcp

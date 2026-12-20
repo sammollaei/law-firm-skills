@@ -1,0 +1,675 @@
+/**
+ * Law Firm Skills remote MCP server.
+ * Published by Sam Mollaei. MIT License.
+ * Zero-auth, read-only, stateless Streamable HTTP JSON-RPC 2.0.
+ */
+
+export const REVIEW_NOTICE =
+  "Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.";
+
+export const PUBLISHER_LINE =
+  "Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.";
+
+const SERVER_NAME = "law-firm-skills-mcp";
+const SERVER_VERSION = "0.5.3";
+const DEFAULT_PROTOCOL = "2025-03-26";
+const KNOWN_PROTOCOLS = new Set([
+  "2024-11-05",
+  "2025-03-26",
+  "2025-06-18",
+  "2025-11-25"
+]);
+
+const PAGE_EXCEPTIONS = {
+  "meeting-prep": "meeting.html",
+  meeting: "meeting-review.html"
+};
+
+const SLUG_ALIASES = {
+  "meeting-review": "meeting",
+  "meeting-review.html": "meeting",
+  "meeting.html": "meeting-prep"
+};
+
+const ROLE_ALIASES = {
+  solo: "solo",
+  "managing-partner": "partner",
+  partner: "partner",
+  "legal-ops": "staff",
+  staff: "staff",
+  all: "all"
+};
+
+const PUBLIC_ROLES = {
+  solo: "solo",
+  partner: "managing-partner",
+  staff: "legal-ops"
+};
+
+const TOOLS = [
+  {
+    name: "search_skills",
+    description:
+      "Search the 24 Law Firm Skills by optional keyword, role, or category. Returns slug, title, summary, roles, estimated minutes, web URL, and GitHub source URL.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        query: {
+          type: "string",
+          description: "Optional keyword matched against slug, title, summary, and category."
+        },
+        role: {
+          type: "string",
+          description: "Optional role filter: solo, managing-partner, or legal-ops."
+        },
+        category: {
+          type: "string",
+          description: "Optional category or workflow group: start, run, manage, grow, or informed."
+        },
+        workflow: {
+          type: "string",
+          description: "Alias for category."
+        }
+      },
+      additionalProperties: false
+    }
+  },
+  {
+    name: "get_skill",
+    description:
+      "Fetch one Law Firm Skill by slug, including full SKILL.md text, metadata, web URL, GitHub source URL, and the attorney-review notice.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        slug: {
+          type: "string",
+          description: "Skill slug. meeting and meeting-review both resolve to the meeting skill."
+        }
+      },
+      required: ["slug"],
+      additionalProperties: false
+    }
+  },
+  {
+    name: "get_fictional_example",
+    description:
+      "Fetch one skill's fictional sample input, what good output looks like, and a ready-to-paste combined prompt so the skill can be tried with zero real client data.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        slug: {
+          type: "string",
+          description: "Skill slug. meeting and meeting-review both resolve to the meeting skill."
+        }
+      },
+      required: ["slug"],
+      additionalProperties: false
+    }
+  },
+  {
+    name: "list_by_role",
+    description:
+      "List Law Firm Skills grouped or filtered by role: solo, managing-partner, legal-ops, or all.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        role: {
+          type: "string",
+          description: "solo, managing-partner, legal-ops, or all. Defaults to all."
+        }
+      },
+      additionalProperties: false
+    }
+  }
+];
+
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers":
+    "Content-Type, Accept, Authorization, MCP-Protocol-Version, Mcp-Session-Id, Last-Event-ID",
+  "Access-Control-Expose-Headers": "MCP-Protocol-Version, Mcp-Session-Id",
+  "Access-Control-Max-Age": "86400"
+};
+
+function jsonResponse(body, status = 200, extraHeaders = {}) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      ...CORS_HEADERS,
+      ...extraHeaders
+    }
+  });
+}
+
+function emptyResponse(status, extraHeaders = {}) {
+  return new Response(null, {
+    status,
+    headers: {
+      ...CORS_HEADERS,
+      ...extraHeaders
+    }
+  });
+}
+
+function rpcError(id, code, message, data) {
+  const error = { code, message };
+  if (data !== undefined) error.data = data;
+  return { jsonrpc: "2.0", id: id ?? null, error };
+}
+
+function rpcResult(id, result) {
+  return { jsonrpc: "2.0", id, result };
+}
+
+function ttlSeconds(env) {
+  const parsed = Number(env.CACHE_TTL_SECONDS || 600);
+  if (!Number.isFinite(parsed) || parsed < 1) return 600;
+  return Math.min(Math.max(Math.floor(parsed), 60), 900);
+}
+
+function configFromEnv(env = {}) {
+  return {
+    skillsJsonUrl: env.SKILLS_JSON_URL || "https://lawfirmskills.com/skills.json",
+    catalogJsonUrl:
+      env.CATALOG_JSON_URL ||
+      "https://raw.githubusercontent.com/sammollaei/law-firm-skills/main/docs/_data/catalog.json",
+    skillMdBaseUrl:
+      env.SKILL_MD_BASE_URL ||
+      "https://raw.githubusercontent.com/sammollaei/law-firm-skills/main/skills",
+    siteOrigin: (env.SITE_ORIGIN || "https://lawfirmskills.com").replace(/\/$/, ""),
+    githubRepo: (env.GITHUB_REPO || "https://github.com/sammollaei/law-firm-skills").replace(/\/$/, ""),
+    cacheTtl: ttlSeconds(env)
+  };
+}
+
+function pageFor(slug) {
+  return PAGE_EXCEPTIONS[slug] || `${slug}.html`;
+}
+
+function webUrl(siteOrigin, slug) {
+  return `${siteOrigin}/${pageFor(slug)}`;
+}
+
+function sourceUrl(githubRepo, slug) {
+  return `${githubRepo}/blob/main/skills/${slug}/SKILL.md`;
+}
+
+function publicRoles(roles) {
+  return (roles || []).map((role) => PUBLIC_ROLES[role] || role);
+}
+
+function resolveSlug(raw) {
+  if (typeof raw !== "string") return "";
+  const trimmed = raw.trim().replace(/^\/+/, "").replace(/\.md$/i, "");
+  if (!trimmed) return "";
+  return SLUG_ALIASES[trimmed] || SLUG_ALIASES[trimmed.toLowerCase()] || trimmed;
+}
+
+function resolveRole(raw, { allowAll = false } = {}) {
+  if (raw === undefined || raw === null || raw === "") return allowAll ? "all" : null;
+  if (typeof raw !== "string") return undefined;
+  const key = raw.trim().toLowerCase();
+  const mapped = ROLE_ALIASES[key];
+  if (!mapped) return undefined;
+  if (mapped === "all" && !allowAll) return undefined;
+  return mapped;
+}
+
+function skillSummary(skill, catalogEntry, cfg) {
+  const roles = publicRoles(skill.roles || catalogEntry?.roles || []);
+  return {
+    slug: skill.name,
+    title: skill.title || catalogEntry?.title || skill.name,
+    summary: skill.description || catalogEntry?.when || "",
+    roles,
+    estimated_minutes: skill.estimated_minutes ?? catalogEntry?.estimated_minutes ?? null,
+    category: skill.category || catalogEntry?.category || null,
+    web_url: skill.page || webUrl(cfg.siteOrigin, skill.name),
+    github_url: skill.source || sourceUrl(cfg.githubRepo, skill.name)
+  };
+}
+
+async function cachedFetch(url, cfg, ctx, fetchImpl) {
+  const cacheTtl = cfg.cacheTtl;
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  const cacheKey = new Request(url, { method: "GET" });
+  if (cache) {
+    const hit = await cache.match(cacheKey);
+    if (hit) return hit;
+  }
+  let response;
+  try {
+    response = await fetchImpl(url, {
+      method: "GET",
+      headers: { Accept: "application/json, text/plain, text/markdown;q=0.9, */*;q=0.8" },
+      cf: { cacheTtl, cacheEverything: true }
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    throw Object.assign(new Error(`Upstream fetch failed for ${url}: ${message}`), { status: 502 });
+  }
+  if (!response.ok) {
+    throw Object.assign(new Error(`Upstream ${response.status} for ${url}`), {
+      status: 502,
+      upstreamStatus: response.status
+    });
+  }
+  if (cache) {
+    const stored = new Response(response.clone().body, response);
+    stored.headers.set("Cache-Control", `public, max-age=${cacheTtl}`);
+    const put = cache.put(cacheKey, stored);
+    if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(put);
+    else await put;
+  }
+  return response;
+}
+
+async function readJson(url, cfg, ctx, fetchImpl) {
+  const response = await cachedFetch(url, cfg, ctx, fetchImpl);
+  try {
+    return await response.json();
+  } catch {
+    throw Object.assign(new Error(`Upstream JSON was invalid for ${url}`), { status: 502 });
+  }
+}
+
+async function readText(url, cfg, ctx, fetchImpl) {
+  const response = await cachedFetch(url, cfg, ctx, fetchImpl);
+  return response.text();
+}
+
+async function loadCatalog(cfg, ctx, fetchImpl) {
+  const [skillsDoc, catalogDoc] = await Promise.all([
+    readJson(cfg.skillsJsonUrl, cfg, ctx, fetchImpl),
+    readJson(cfg.catalogJsonUrl, cfg, ctx, fetchImpl)
+  ]);
+  if (!skillsDoc || !Array.isArray(skillsDoc.skills)) {
+    throw Object.assign(new Error("skills.json is missing a skills array"), { status: 502 });
+  }
+  if (!catalogDoc || !Array.isArray(catalogDoc.skills)) {
+    throw Object.assign(new Error("catalog.json is missing a skills array"), { status: 502 });
+  }
+  const catalogByName = new Map(catalogDoc.skills.map((entry) => [entry.name, entry]));
+  return { skillsDoc, catalogDoc, catalogByName };
+}
+
+function findSkill(skills, slug) {
+  return skills.find((skill) => skill.name === slug) || null;
+}
+
+function matchesQuery(skill, catalogEntry, query) {
+  if (!query) return true;
+  const hay = [
+    skill.name,
+    skill.title,
+    skill.description,
+    skill.category,
+    catalogEntry?.title,
+    catalogEntry?.when,
+    catalogEntry?.audience
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+  return query
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
+    .every((part) => hay.includes(part));
+}
+
+function requireObject(params, method) {
+  if (params === undefined || params === null) return {};
+  if (typeof params !== "object" || Array.isArray(params)) {
+    const error = new Error(`${method} params must be an object`);
+    error.rpc = { code: -32602, message: "Invalid params", data: { method } };
+    throw error;
+  }
+  return params;
+}
+
+function toolArgs(params) {
+  const body = requireObject(params, "tools/call");
+  if (typeof body.name !== "string" || !body.name) {
+    const error = new Error("tools/call requires a tool name");
+    error.rpc = { code: -32602, message: "Invalid params", data: { missing: "name" } };
+    throw error;
+  }
+  const args = body.arguments === undefined || body.arguments === null ? {} : body.arguments;
+  if (typeof args !== "object" || Array.isArray(args)) {
+    const error = new Error("tools/call arguments must be an object");
+    error.rpc = { code: -32602, message: "Invalid params", data: { field: "arguments" } };
+    throw error;
+  }
+  return { name: body.name, args };
+}
+
+function missingSlugError() {
+  const error = new Error("Missing required argument: slug");
+  error.rpc = { code: -32602, message: "Invalid params", data: { missing: "slug" } };
+  return error;
+}
+
+function unknownSlugError(slug) {
+  const error = new Error(`Unknown skill slug: ${slug}`);
+  error.rpc = { code: -32602, message: "Unknown skill slug", data: { slug } };
+  return error;
+}
+
+async function loadSkillText(slug, cfg, ctx, fetchImpl) {
+  const url = `${cfg.skillMdBaseUrl.replace(/\/$/, "")}/${slug}/SKILL.md`;
+  try {
+    return await readText(url, cfg, ctx, fetchImpl);
+  } catch (error) {
+    if (error.upstreamStatus === 404) throw unknownSlugError(slug);
+    throw error;
+  }
+}
+
+async function callTool(name, args, cfg, ctx, fetchImpl) {
+  const { skillsDoc, catalogByName } = await loadCatalog(cfg, ctx, fetchImpl);
+
+  if (name === "search_skills") {
+    const role = resolveRole(args.role);
+    if (args.role !== undefined && args.role !== null && args.role !== "" && role === undefined) {
+      const error = new Error("Unknown role");
+      error.rpc = {
+        code: -32602,
+        message: "Invalid params",
+        data: { role: args.role, allowed: ["solo", "managing-partner", "legal-ops"] }
+      };
+      throw error;
+    }
+    const category = (args.category || args.workflow || "").toString().trim().toLowerCase();
+    const query = typeof args.query === "string" ? args.query.trim() : "";
+    const matches = skillsDoc.skills
+      .filter((skill) => {
+        const catalogEntry = catalogByName.get(skill.name);
+        if (role && !(skill.roles || []).includes(role)) return false;
+        if (category && String(skill.category || "").toLowerCase() !== category) return false;
+        return matchesQuery(skill, catalogEntry, query);
+      })
+      .map((skill) => skillSummary(skill, catalogByName.get(skill.name), cfg));
+    return {
+      count: matches.length,
+      skills: matches,
+      notice: REVIEW_NOTICE
+    };
+  }
+
+  if (name === "get_skill") {
+    if (typeof args.slug !== "string" || !args.slug.trim()) throw missingSlugError();
+    const slug = resolveSlug(args.slug);
+    const skill = findSkill(skillsDoc.skills, slug);
+    if (!skill) throw unknownSlugError(args.slug);
+    const catalogEntry = catalogByName.get(slug);
+    const text = await loadSkillText(slug, cfg, ctx, fetchImpl);
+    return {
+      ...skillSummary(skill, catalogEntry, cfg),
+      skill_md: text,
+      metadata: {
+        name: skill.name,
+        title: skill.title,
+        category: skill.category,
+        version: skill.version || skillsDoc.version,
+        roles: publicRoles(skill.roles),
+        estimated_minutes: skill.estimated_minutes,
+        sensitive_data_warning: skill.sensitive_data_warning === true,
+        license: skillsDoc.license || "MIT",
+        publisher: skillsDoc.publisher || "Sam Mollaei"
+      },
+      notice: REVIEW_NOTICE,
+      publisher: PUBLISHER_LINE
+    };
+  }
+
+  if (name === "get_fictional_example") {
+    if (typeof args.slug !== "string" || !args.slug.trim()) throw missingSlugError();
+    const slug = resolveSlug(args.slug);
+    const skill = findSkill(skillsDoc.skills, slug);
+    const catalogEntry = catalogByName.get(slug);
+    if (!skill || !catalogEntry) throw unknownSlugError(args.slug);
+    const text = await loadSkillText(slug, cfg, ctx, fetchImpl);
+    const lookFor = Array.isArray(catalogEntry.lookFor) ? catalogEntry.lookFor : [];
+    const example = catalogEntry.example || "";
+    const combined = [
+      text.trim(),
+      "",
+      "## Fictional example",
+      "",
+      example,
+      "",
+      "## What good output looks like",
+      "",
+      ...lookFor.map((item) => `- ${item}`),
+      "",
+      REVIEW_NOTICE
+    ].join("\n");
+    return {
+      ...skillSummary(skill, catalogEntry, cfg),
+      fictional_example: example,
+      what_good_output_looks_like: lookFor,
+      will_not: Array.isArray(catalogEntry.willNot) ? catalogEntry.willNot : [],
+      combined_prompt: combined,
+      notice: REVIEW_NOTICE,
+      sensitive_data_warning:
+        "Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+    };
+  }
+
+  if (name === "list_by_role") {
+    const role = resolveRole(args.role, { allowAll: true });
+    if (role === undefined) {
+      const error = new Error("Unknown role");
+      error.rpc = {
+        code: -32602,
+        message: "Invalid params",
+        data: { role: args.role, allowed: ["solo", "managing-partner", "legal-ops", "all"] }
+      };
+      throw error;
+    }
+    const summaries = skillsDoc.skills.map((skill) =>
+      skillSummary(skill, catalogByName.get(skill.name), cfg)
+    );
+    if (role !== "all") {
+      const catalogRole = role;
+      const skills = summaries.filter((skill) =>
+        (skillsDoc.skills.find((item) => item.name === skill.slug)?.roles || []).includes(catalogRole)
+      );
+      return {
+        role: PUBLIC_ROLES[catalogRole],
+        count: skills.length,
+        skills,
+        notice: REVIEW_NOTICE
+      };
+    }
+    const groups = {
+      solo: [],
+      "managing-partner": [],
+      "legal-ops": []
+    };
+    for (const skill of skillsDoc.skills) {
+      const summary = skillSummary(skill, catalogByName.get(skill.name), cfg);
+      for (const catalogRole of skill.roles || []) {
+        const publicRole = PUBLIC_ROLES[catalogRole];
+        if (publicRole) groups[publicRole].push(summary);
+      }
+    }
+    return {
+      role: "all",
+      groups,
+      notice: REVIEW_NOTICE
+    };
+  }
+
+  const error = new Error(`Unknown tool: ${name}`);
+  error.rpc = { code: -32601, message: "Unknown tool", data: { name } };
+  throw error;
+}
+
+function toolResult(payload) {
+  return {
+    content: [{ type: "text", text: JSON.stringify(payload, null, 2) }],
+    structuredContent: payload,
+    isError: false
+  };
+}
+
+async function handleRpc(message, cfg, ctx, fetchImpl) {
+  if (!message || typeof message !== "object" || Array.isArray(message)) {
+    return rpcError(null, -32600, "Invalid Request");
+  }
+  if (message.jsonrpc !== "2.0" || typeof message.method !== "string") {
+    return rpcError(message.id ?? null, -32600, "Invalid Request");
+  }
+
+  const isNotification = !Object.prototype.hasOwnProperty.call(message, "id");
+  const id = isNotification ? undefined : message.id;
+
+  try {
+    if (message.method === "notifications/initialized" || message.method === "initialized") {
+      return null;
+    }
+    if (isNotification) return null;
+
+    if (message.method === "initialize") {
+      const params = requireObject(message.params, "initialize");
+      const requested = typeof params.protocolVersion === "string" ? params.protocolVersion : DEFAULT_PROTOCOL;
+      const protocolVersion = KNOWN_PROTOCOLS.has(requested) ? requested : DEFAULT_PROTOCOL;
+      return rpcResult(id, {
+        protocolVersion,
+        capabilities: { tools: { listChanged: false } },
+        serverInfo: {
+          name: SERVER_NAME,
+          title: "Law Firm Skills",
+          version: SERVER_VERSION
+        },
+        instructions:
+          "Read-only catalog of Law Firm Skills by Sam Mollaei. Use fictional examples. " + REVIEW_NOTICE
+      });
+    }
+
+    if (message.method === "ping") {
+      return rpcResult(id, {});
+    }
+
+    if (message.method === "tools/list") {
+      return rpcResult(id, { tools: TOOLS });
+    }
+
+    if (message.method === "tools/call") {
+      const { name, args } = toolArgs(message.params);
+      const payload = await callTool(name, args, cfg, ctx, fetchImpl);
+      return rpcResult(id, toolResult(payload));
+    }
+
+    return rpcError(id, -32601, "Method not found", { method: message.method });
+  } catch (error) {
+    if (error && error.rpc) {
+      return rpcError(id, error.rpc.code, error.rpc.message, error.rpc.data);
+    }
+    const detail = error instanceof Error ? error.message : String(error);
+    console.error(JSON.stringify({ message: "mcp handler error", error: detail }));
+    return rpcError(id, -32603, "Internal error", { detail });
+  }
+}
+
+function metadataPayload(cfg) {
+  return {
+    name: "Law Firm Skills MCP",
+    publisher: "Sam Mollaei",
+    license: "MIT",
+    version: SERVER_VERSION,
+    protocol: "mcp-streamable-http",
+    endpoint: "/mcp",
+    auth: "none",
+    read_only: true,
+    tools: TOOLS.map((tool) => tool.name),
+    catalog: cfg.skillsJsonUrl,
+    notice: REVIEW_NOTICE,
+    publisher_line: PUBLISHER_LINE
+  };
+}
+
+export async function handleRequest(request, env = {}, ctx = {}, fetchImpl = fetch) {
+  const url = new URL(request.url);
+  const cfg = configFromEnv(env);
+
+  if (request.method === "OPTIONS") {
+    return emptyResponse(204);
+  }
+
+  if (request.method === "GET" && (url.pathname === "/" || url.pathname === "")) {
+    return jsonResponse(metadataPayload(cfg));
+  }
+
+  if (request.method === "GET" && url.pathname === "/health") {
+    return jsonResponse({
+      ok: true,
+      status: "ok",
+      service: SERVER_NAME,
+      version: SERVER_VERSION,
+      read_only: true,
+      auth: "none"
+    });
+  }
+
+  if (url.pathname !== "/mcp") {
+    return jsonResponse({ error: "Not found" }, 404);
+  }
+
+  if (request.method === "GET") {
+    return jsonResponse(
+      {
+        error: "Use POST /mcp with a JSON-RPC 2.0 body.",
+        endpoint: "/mcp"
+      },
+      405,
+      { Allow: "POST, OPTIONS" }
+    );
+  }
+
+  if (request.method !== "POST") {
+    return jsonResponse({ error: "Method not allowed" }, 405, { Allow: "POST, OPTIONS" });
+  }
+
+  let raw;
+  try {
+    raw = await request.text();
+  } catch {
+    return jsonResponse(rpcError(null, -32700, "Parse error"), 400);
+  }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return jsonResponse(rpcError(null, -32700, "Parse error"), 400);
+  }
+
+  if (Array.isArray(parsed)) {
+    if (!parsed.length) {
+      return jsonResponse(rpcError(null, -32600, "Invalid Request"), 400);
+    }
+    const replies = [];
+    for (const item of parsed) {
+      const reply = await handleRpc(item, cfg, ctx, fetchImpl);
+      if (reply) replies.push(reply);
+    }
+    if (!replies.length) return emptyResponse(202);
+    return jsonResponse(replies);
+  }
+
+  const reply = await handleRpc(parsed, cfg, ctx, fetchImpl);
+  if (!reply) return emptyResponse(202);
+  return jsonResponse(reply);
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    return handleRequest(request, env, ctx, fetch);
+  }
+};
