@@ -46,11 +46,20 @@ const PUBLIC_ROLES = {
   staff: "legal-ops"
 };
 
+const READ_ONLY_ANNOTATIONS = {
+  readOnlyHint: true,
+  destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: false
+};
+
 const TOOLS = [
   {
     name: "search_skills",
+    title: "Search Law Firm Skills",
     description:
       "Search the 24 Law Firm Skills by optional keyword, role, or category. Returns slug, title, summary, roles, estimated minutes, web URL, and GitHub source URL.",
+    annotations: READ_ONLY_ANNOTATIONS,
     inputSchema: {
       type: "object",
       properties: {
@@ -76,8 +85,10 @@ const TOOLS = [
   },
   {
     name: "get_skill",
+    title: "Get Law Firm Skill",
     description:
       "Fetch one Law Firm Skill by slug, including full SKILL.md text, metadata, web URL, GitHub source URL, and the attorney-review notice.",
+    annotations: READ_ONLY_ANNOTATIONS,
     inputSchema: {
       type: "object",
       properties: {
@@ -92,8 +103,10 @@ const TOOLS = [
   },
   {
     name: "get_fictional_example",
+    title: "Get Fictional Skill Example",
     description:
       "Fetch one skill's fictional sample input, what good output looks like, and a ready-to-paste combined prompt so the skill can be tried with zero real client data.",
+    annotations: READ_ONLY_ANNOTATIONS,
     inputSchema: {
       type: "object",
       properties: {
@@ -108,8 +121,10 @@ const TOOLS = [
   },
   {
     name: "list_by_role",
+    title: "List Skills by Role",
     description:
       "List Law Firm Skills grouped or filtered by role: solo, managing-partner, legal-ops, or all.",
+    annotations: READ_ONLY_ANNOTATIONS,
     inputSchema: {
       type: "object",
       properties: {
