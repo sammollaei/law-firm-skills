@@ -3,7 +3,7 @@
 Practical AI workflows for lawyers and law firm owners.
 
 Review the morning's priorities, turn meetings into completed work, evaluate
-ideas, document handoffs, and plan the firm's growth. These 23 skills give an
+ideas, document handoffs, and plan the firm's growth. These 24 skills give an
 AI assistant a repeatable method, clear approval boundaries, and a standard
 for checking whether the work is actually done.
 
@@ -154,7 +154,7 @@ spending, filing, hiring, or changing a business system.
 Share the collection's repository page for the full catalog or a skill's folder
 page for one workflow. Keep the entire skill folder together when copying it,
 including its license and any references. This makes it possible to use one
-skill without installing the other 22.
+skill without installing the other 23.
 
 Latest release: **v0.5.3**, with 23 workflows plus law-firm-setup. See the
 [release notes](docs/releases.md) and [Claude directory submission guide](internal/claude-submission.md).

@@ -9,6 +9,8 @@ In your agent's chat, send:
 
     set up https://lawfirmskills.com/SKILL.md
 
+Firm rollout and safety: https://lawfirmskills.com/for-firms.html
+
 ## What you get
 
 - /law-firm-setup - Picks your first skill and walks you through it on a made-up example.

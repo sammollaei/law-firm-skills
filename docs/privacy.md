@@ -68,6 +68,7 @@ Start here
 
 All 24 skills on one page
 
+For firms (for-firms.html)
 GitHub (https://github.com/sammollaei/law-firm-skills)
 
 Updated December 17, 2026
@@ -102,6 +103,7 @@ For a privacy question, open a general issue without confidential details throug
 Provider references: GitHub privacy (https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) and skills CLI documentation (https://skills.sh/docs/cli).
 
 Skills (skills.html)
+For firms (for-firms.html)
 GitHub (https://github.com/sammollaei/law-firm-skills)
 Changelog (releases.md)
 Compatibility (compatibility.md)

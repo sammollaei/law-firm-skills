@@ -54,4 +54,4 @@ https://lawfirmskills.com/privacy.html
 
 ## License
 
-https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/weekend/LICENSE
+https://github.com/sammollaei/law-firm-skills/blob/main/skills/weekend/LICENSE

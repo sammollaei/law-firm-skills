@@ -23,9 +23,11 @@
 <meta name="twitter:image" content="https://lawfirmskills.com/preview-home.png">
 <meta name="twitter:image:alt" content="Law Firm Skills, published by Sam Mollaei.">
 <link rel="stylesheet" href="styles.css">
+<link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon.png" type="image/png" sizes="512x512">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HowTo","name":"Specify a tool before you build it","description":"Turn a law firm's idea for a tool, workflow, document, or automation into a concrete specification, then implement and verify it after approval. Use when a request needs more than a simple edit or when the user wants to be interviewed first. The skill name is law-firm-build, not a generic build skill.","url":"https://lawfirmskills.com/law-firm-build.html","author":{"@type":"Person","name":"Sam Mollaei","url":"https://ai.tovlaw.com/","sameAs":["https://x.com/SamMollaeiEsq"]},"publisher":{"@type":"Person","name":"Sam Mollaei","url":"https://ai.tovlaw.com/","sameAs":["https://x.com/SamMollaeiEsq"]},"license":"https://opensource.org/licenses/MIT","step":[{"@type":"HowToStep","position":1,"name":"Copy a fictional example","text":"Paste the fictional example into a chat you already use."},{"@type":"HowToStep","position":2,"name":"Review the draft","text":"Read the draft and compare it with the checks on the page."},{"@type":"HowToStep","position":3,"name":"Install if you want the workflow in your assistant","text":"npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill law-firm-build --agent claude-code codex --copy"}]},{"@type":"SoftwareSourceCode","name":"law-firm-build","description":"Turn a law firm's idea for a tool, workflow, document, or automation into a concrete specification, then implement and verify it after approval. Use when a request needs more than a simple edit or when the user wants to be interviewed first. The skill name is law-firm-build, not a generic build skill.","url":"https://lawfirmskills.com/law-firm-build.html","codeRepository":"https://github.com/sammollaei/law-firm-skills/tree/v0.5.3/skills/law-firm-build","programmingLanguage":"Markdown","license":"https://opensource.org/licenses/MIT","version":"0.5.3","author":{"@type":"Person","name":"Sam Mollaei","url":"https://ai.tovlaw.com/","sameAs":["https://x.com/SamMollaeiEsq"]},"publisher":{"@type":"Person","name":"Sam Mollaei","url":"https://ai.tovlaw.com/","sameAs":["https://x.com/SamMollaeiEsq"]}}]}</script>
+<link rel="alternate" type="application/rss+xml" title="Law Firm Skills" href="rss.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HowTo","name":"Specify a tool before you build it","description":"Turn a law firm's idea for a tool, workflow, document, or automation into a concrete specification, then implement and verify it after approval. Use when a request needs more than a simple edit or when the user wants to be interviewed first. The skill name is law-firm-build, not a generic build skill.","url":"https://lawfirmskills.com/law-firm-build.html","author":{"@type":"Person","name":"Sam Mollaei","url":"https://ai.tovlaw.com/","sameAs":["https://x.com/SamMollaeiEsq"]},"publisher":{"@type":"Person","name":"Sam Mollaei","url":"https://ai.tovlaw.com/","sameAs":["https://x.com/SamMollaeiEsq"]},"license":"https://opensource.org/licenses/MIT","step":[{"@type":"HowToStep","position":1,"name":"Copy a fictional example","text":"Paste the fictional example into a chat you already use."},{"@type":"HowToStep","position":2,"name":"Review the draft","text":"Read the draft and compare it with the checks on the page."},{"@type":"HowToStep","position":3,"name":"Install if you want the workflow in your assistant","text":"npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill law-firm-build --agent claude-code codex --copy"}]},{"@type":"SoftwareSourceCode","name":"law-firm-build","description":"Turn a law firm's idea for a tool, workflow, document, or automation into a concrete specification, then implement and verify it after approval. Use when a request needs more than a simple edit or when the user wants to be interviewed first. The skill name is law-firm-build, not a generic build skill.","url":"https://lawfirmskills.com/law-firm-build.html","codeRepository":"https://github.com/sammollaei/law-firm-skills/tree/main/skills/law-firm-build","programmingLanguage":"Markdown","license":"https://opensource.org/licenses/MIT","version":"0.5.3","author":{"@type":"Person","name":"Sam Mollaei","url":"https://ai.tovlaw.com/","sameAs":["https://x.com/SamMollaeiEsq"]},"publisher":{"@type":"Person","name":"Sam Mollaei","url":"https://ai.tovlaw.com/","sameAs":["https://x.com/SamMollaeiEsq"]}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -90,6 +92,7 @@
 <a class="menu-all" href="skills.html">All 24 skills on one page</a>
 </div>
 </details>
+<a href="for-firms.html">For firms</a>
 <a href="https://github.com/sammollaei/law-firm-skills">GitHub</a>
 </nav>
 </div>
@@ -113,11 +116,25 @@
 <h2>When to use it</h2>
 <p>Use it when a request needs more than a small edit, or when you want to be interviewed before anything is built.</p>
 <h2>A fictional example</h2>
-<p>Example Practice is made up. Do not paste a real client, employee, or firm record.</p>
-<div class="toolbar"><button type="button" class="copy secondary" data-copy="example-text">Copy example</button><span class="copy-status" id="example-text-status" role="status"></span></div>
+<p>Example Practice is made up. Do not paste a real client, employee, or firm record. Do not paste or upload health records, Social Security numbers, card numbers or passwords.</p>
+<div class="toolbar">
+<button type="button" class="copy" data-copy-bundle="law-firm-build" data-example="example-text">Copy skill + fictional example</button>
+<button type="button" class="copy secondary" data-copy="example-text">Copy example</button>
+<span class="copy-status" id="skill-plus-example-status" role="status"></span>
+<span class="copy-status" id="example-text-status" role="status"></span>
+</div>
 <pre id="example-text" class="prompt">Fictional Example Practice wants a checklist for opening a matter. Interview me and write a specification first. Do not build it until I approve the spec.</pre>
-<h3>What to look for</h3>
+<p class="fine">The combined copy includes the skill file from this site and the fictional example. If copy is blocked, open <a href=".well-known/agent-skills/law-firm-build/SKILL.md">the skill file</a> and paste the example below it.</p>
+<div class="preview">
+<div>
+<h3>Sample input</h3>
+<pre class="prompt">Fictional Example Practice wants a checklist for opening a matter. Interview me and write a specification first. Do not build it until I approve the spec.</pre>
+</div>
+<div>
+<h3>What good output looks like</h3>
 <ul><li>You get a specification before a build.</li><li>Nothing is built in the first answer.</li><li>Open questions are listed.</li></ul>
+</div>
+</div>
 <p>Check the answer you actually get. This page does not promise that every assistant will do this.</p>
 <h2>What it will not do</h2>
 <ul><li>It does not build before you approve the specification.</li><li>It does not change a production system in this example.</li><li>It is not legal advice, and it does not promise a result.</li></ul>
@@ -135,7 +152,7 @@
 <p><a href="privacy.html">Read the privacy notice</a>.</p>
 <h2>Source and license</h2>
 <p><a href=".well-known/agent-skills/law-firm-build/SKILL.md">Read the skill file on this site</a>. <a href="https://github.com/sammollaei/law-firm-skills/blob/main/skills/law-firm-build/SKILL.md">Read it on GitHub</a>.</p>
-<p><a href="https://github.com/sammollaei/law-firm-skills/blob/main/skills/law-firm-build/LICENSE">MIT license for law-firm-build</a> <a href="https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/THIRD_PARTY_NOTICES.md">Collection third-party notices</a></p>
+<p><a href="https://github.com/sammollaei/law-firm-skills/blob/main/skills/law-firm-build/LICENSE">MIT license for law-firm-build</a> <a href="https://github.com/sammollaei/law-firm-skills/blob/main/THIRD_PARTY_NOTICES.md">Collection third-party notices</a></p>
 <h2>Related workflows</h2>
 <div class="related"><a href="playbook.html"><span>Related</span><strong>Write the steps down</strong></a><a href="decide.html"><span>Related</span><strong>Compare the options</strong></a><a href="fix.html"><span>Related</span><strong>Audit a process and repair what you may</strong></a></div>
 </div>
@@ -144,6 +161,7 @@
 <div class="wrap">
 <nav aria-label="Footer">
 <a href="skills.html">Skills</a>
+<a href="for-firms.html">For firms</a>
 <a href="https://github.com/sammollaei/law-firm-skills">GitHub</a>
 <a href="releases.md">Changelog</a>
 <a href="compatibility.md">Compatibility</a>

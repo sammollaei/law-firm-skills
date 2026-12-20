@@ -68,6 +68,7 @@ Start here
 
 All 24 skills on one page
 
+For firms (for-firms.html)
 GitHub (https://github.com/sammollaei/law-firm-skills)
 
 # Get help
@@ -94,6 +95,7 @@ Include the platform and version, skill name, steps to reproduce, expected resul
 Tell us which workflow helped and what remained difficult. Use fictional or anonymized examples that you have permission to share. A screenshot or claim is not permission to publish someone else's information.
 
 Skills (skills.html)
+For firms (for-firms.html)
 GitHub (https://github.com/sammollaei/law-firm-skills)
 Changelog (releases.md)
 Compatibility (compatibility.md)

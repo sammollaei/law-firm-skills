@@ -158,6 +158,11 @@ def check(root=ROOT):
             if body[:3] != b"\xff\xd8\xff" or not 1024 <= len(body) <= 64 * 1024:
                 errors.append(f"invalid publisher photo (JPEG, 1 to 64 KiB): {item}")
             continue
+        if item == "docs/favicon.ico":
+            body = path.read_bytes()
+            if len(body) < 22 or body[2:4] != b"\x01\x00" or body[4:6] != b"\x01\x00":
+                errors.append(f"invalid favicon.ico: {item}")
+            continue
         try:
             text = path.read_text(encoding="utf-8")
         except (UnicodeError, OSError):

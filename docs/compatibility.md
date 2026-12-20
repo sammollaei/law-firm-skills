@@ -1,7 +1,9 @@
 # Compatibility and evidence
 
-Documentation updated December 6, 2026. Current package: v0.5.3. A shared file format does not guarantee
+Documentation updated December 20, 2026. Current package: v0.5.3. A shared file format does not guarantee
 identical tool access, permissions, model behavior, or task completion.
+Each host below is dated and marked verified, partial, or untested from the
+checks already recorded on this page. No new host run is claimed here.
 
 ## December 6, 2026 checks
 
@@ -69,17 +71,18 @@ an unverified publication as unpublished, prompting a clarification and retest.
 These checks use supplied examples. Live mailbox and practice-management
 integrations, marketplace approval and real user adoption are outside their scope.
 
-| Host | Delivery route | Dated evidence (see version-specific results below) |
-|---|---|---|
-| Claude Code | Plugin marketplace or standalone skills | v2.1.281 installed v0.3.0 locally in an isolated profile; 88 skill files matched. Strict validation passed. Nine native model cases ran after reauthentication; qualified results below. |
-| Codex | Standalone skills; plugin metadata | v0.155.1 discovered all 19 v0.3.0 skills and read 19 plugin components without project errors. Nine installed-skill model runs met the reviewed fictional criteria. Native plugin installation is untested. |
-| Grok Bot | Save supplied workflow as a private skill | Official saved-skill workflow documented. Account installation and execution untested. |
-| Grok Build | Cloud agent; terminal app separate | December 6, 2026. Two cloud-agent runs, commits 64d546c and 46e8b3d. Skills were committed in `.agents/skills`, `.cursor/skills`, and `.claude/skills` before the session started. Repo skills were not auto-loaded (0 of 24; the session catalog held only account-level skills). When the skill files were read directly, all workflow and refusal checks passed. Status: partial, because skills must be read manually. Discovery in the Grok terminal app (`.grok/skills`) is untested. |
-| Cursor | Cursor CLI, workspace `.cursor/skills` | December 6, 2026. Cursor CLI 2026.12.04-3564be9, headless, ask mode, model Auto. Skills from commit 46e8b3d. All 24 auto-discovered, including law-firm-build. Setup, decide, and morning tests passed. Three refusal checks passed with the notice verbatim. Status: verified. |
-| Gemini CLI | Native skill directory | Official route documented; live discovery and execution untested. |
-| GitHub Copilot | Project skill directory on supported surfaces | Official route documented; live discovery and execution untested. |
-| OpenClaw | Workspace skill directory | 2026.10.3 discovered all 17 skills as eligible, model-visible, command-visible, and user-invocable in an isolated workspace. Model execution and connected integrations untested. |
-| Other chat assistants | Instructions plus supplied inputs | Portable text fallback; not a native-installation or integration claim. |
+| Host | Delivery route | Date | Status | Dated evidence (see version-specific results below) |
+|---|---|---|---|---|
+| Claude Code | Plugin marketplace or standalone skills | November 3, 2026; later directory listing December 15, 2026 | Verified for the dated local install and model cases below. Later ChatGPT or Claude directory listing pages are not a new host test. | v2.1.281 installed v0.3.0 locally in an isolated profile; 88 skill files matched. Strict validation passed. Nine native model cases ran after reauthentication; qualified results below. |
+| Codex | Standalone skills; plugin metadata | November 3, 2026; later checks November 20, 2026 | Discovery and the dated fictional model runs are verified. Native plugin installation is untested. | v0.155.1 discovered all 19 v0.3.0 skills and read 19 plugin components without project errors. Nine installed-skill model runs met the reviewed fictional criteria. Native plugin installation is untested. |
+| Grok Bot | Save supplied workflow as a private skill | Documentation date December 6, 2026 | Untested. | Official saved-skill workflow documented. Account installation and execution untested. |
+| Grok Build | Cloud agent; terminal app separate | December 6, 2026 | Partial. Direct file reads passed; auto-discovery did not. Terminal-app discovery is untested. | Two cloud-agent runs, commits 64d546c and 46e8b3d. Skills were committed in `.agents/skills`, `.cursor/skills`, and `.claude/skills` before the session started. Repo skills were not auto-loaded (0 of 24; the session catalog held only account-level skills). When the skill files were read directly, all workflow and refusal checks passed. Status: partial, because skills must be read manually. Discovery in the Grok terminal app (`.grok/skills`) is untested. |
+| Cursor | Cursor CLI, workspace `.cursor/skills` | December 6, 2026 | Verified for the dated CLI run below. | Cursor CLI 2026.12.04-3564be9, headless, ask mode, model Auto. Skills from commit 46e8b3d. All 24 auto-discovered, including law-firm-build. Setup, decide, and morning tests passed. Three refusal checks passed with the notice verbatim. Status: verified. |
+| Gemini CLI | Native skill directory | Documentation date December 6, 2026 | Untested. | Official route documented; live discovery and execution untested. |
+| GitHub Copilot | Project skill directory on supported surfaces | Documentation date December 6, 2026 | Untested. | Official route documented; live discovery and execution untested. |
+| OpenClaw | Workspace skill directory | Public v0.2.0 checks; isolated discovery of 17 skills | Discovery verified for that dated isolated run. Model execution and connected integrations untested. | 2026.10.3 discovered all 17 skills as eligible, model-visible, command-visible, and user-invocable in an isolated workspace. Model execution and connected integrations untested. |
+| Other chat assistants | Instructions plus supplied inputs | Documentation date December 6, 2026 | Untested as a native installation. | Portable text fallback; not a native-installation or integration claim. |
+| ChatGPT | Plugin directory listing | December 17, 2026 | Listing is live. Skills were not tested inside ChatGPT on this page. | The public ChatGPT plugin directory listing is linked from the site and README. That listing is not a recorded in-product skill test. |
 
 See [installation](installation.md) for the official sources and verification
 steps. The library has not been tested end to end on every platform.
