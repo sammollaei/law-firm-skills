@@ -68,6 +68,7 @@ Start here
 
 All 24 skills on one page
 
+For firms (for-firms.html)
 GitHub (https://github.com/sammollaei/law-firm-skills)
 
 # Terms and license
@@ -84,6 +85,7 @@ Your AI provider, connected services, GitHub, and any installer have their own t
 See privacy (privacy.html) for data handling and support (support.html) for questions and bug reports.
 
 Skills (skills.html)
+For firms (for-firms.html)
 GitHub (https://github.com/sammollaei/law-firm-skills)
 Changelog (releases.md)
 Compatibility (compatibility.md)

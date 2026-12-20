@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Law Firm Skills</title>
+    <link>https://lawfirmskills.com/</link>
+    <description>Free AI skills for lawyers and law firm owners, published by Sam Mollaei. Not legal advice.</description>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 20 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Firm Rollout and Safety Guide</title>
+      <link>https://lawfirmskills.com/for-firms.html</link>
+      <guid>https://lawfirmskills.com/for-firms.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>How a law firm can pilot Law Firm Skills with fictional data, MIT terms, and attorney review.</description>
+    </item>
+    <item>
+      <title>Choose a first workflow (/law-firm-setup)</title>
+      <link>https://lawfirmskills.com/law-firm-setup.html</link>
+      <guid>https://lawfirmskills.com/law-firm-setup.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Help a lawyer, law firm owner, or practice manager get started with Law Firm Skills. Choose a first workflow, show a fictional result, and explain supplied-data and already-connected-tool modes. Use when installing this collection or asking how to start. The skill name is law-firm-setup, not a generic setup skill.</description>
+    </item>
+    <item>
+      <title>Work through today's tasks (/morning)</title>
+      <link>https://lawfirmskills.com/morning.html</link>
+      <guid>https://lawfirmskills.com/morning.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Review a law firm owner's inbox, messages, calendar, tasks, and operating metrics; complete already-authorized work, verify results, and brief the owner on decisions and gaps. Use for a morning catch-up or daily operating review.</description>
+    </item>
+    <item>
+      <title>Work an email thread (/email)</title>
+      <link>https://lawfirmskills.com/email.html</link>
+      <guid>https://lawfirmskills.com/email.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Read a law firm email thread, complete the work the user has authorized behind it, verify the result, and prepare an in-thread response. Use for handling law firm email; sends require applicable recipient and content authorization.</description>
+    </item>
+    <item>
+      <title>Work the task list (/todoist)</title>
+      <link>https://lawfirmskills.com/todoist.html</link>
+      <guid>https://lawfirmskills.com/todoist.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Work a lawyer's or law firm owner's selected Todoist task or due and overdue tasks, verify authorized outcomes before completion, and propose or perform permitted rescheduling. Use for task execution; status and audit requests remain read-only.</description>
+    </item>
+    <item>
+      <title>Prepare for a meeting (/meeting-prep)</title>
+      <link>https://lawfirmskills.com/meeting.html</link>
+      <guid>https://lawfirmskills.com/meeting.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Prepare a short law firm meeting brief from the agenda, prior decisions, current commitments, and verified numbers. Identify up to three decisions to obtain without sending messages or changing business systems.</description>
+    </item>
+    <item>
+      <title>Review a meeting (/meeting)</title>
+      <link>https://lawfirmskills.com/meeting-review.html</link>
+      <guid>https://lawfirmskills.com/meeting-review.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Turn a law firm meeting recording or transcript into verified decisions, clear owners, and proposed actions, then complete only the work the user approves. Use for meeting reviews and action-item execution.</description>
+    </item>
+    <item>
+      <title>Check what was promised (/follow-up)</title>
+      <link>https://lawfirmskills.com/follow-up.html</link>
+      <guid>https://lawfirmskills.com/follow-up.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Reconcile law firm team commitments against current replies and delivered results, identify blockers, and draft specific follow-ups for approval. Use to check agreed work without automatically sending reminders or closing tasks.</description>
+    </item>
+    <item>
+      <title>Hand work to the next person (/handoff)</title>
+      <link>https://lawfirmskills.com/handoff.html</link>
+      <guid>https://lawfirmskills.com/handoff.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Prepare a brief so another session or authorized colleague can resume a law firm workflow with the decisions, evidence, open questions and next action.</description>
+    </item>
+    <item>
+      <title>Write the steps down (/playbook)</title>
+      <link>https://lawfirmskills.com/playbook.html</link>
+      <guid>https://lawfirmskills.com/playbook.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Turn an established law firm process, approved example, or resolved operational problem into clear instructions with owners, exceptions, and completion evidence. Use for SOPs and handoffs; documenting a procedure does not authorize running it.</description>
+    </item>
+    <item>
+      <title>Count a role, or note one piece of work (/evaluate-team)</title>
+      <link>https://lawfirmskills.com/evaluate-team.html</link>
+      <guid>https://lawfirmskills.com/evaluate-team.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Summarize a law firm team's workload totals with no named person, or draft coaching notes on one piece of work. Use for intake, paralegal, attorney, support, or operations workload reviews. Decline requests to score, rank, or compare named staff.</description>
+    </item>
+    <item>
+      <title>Audit a process and repair what you may (/fix)</title>
+      <link>https://lawfirmskills.com/fix.html</link>
+      <guid>https://lawfirmskills.com/fix.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>For law firm operations only, never for software code. Audit a law firm's internal process, document set or office procedure, verify defects, repair authorized reversible issues and rank the rest for a decision. Use only when the request names a law firm or its operations. Do not use to audit, clean up or fix a code project or repository.</description>
+    </item>
+    <item>
+      <title>Check a claim against the record (/verify)</title>
+      <link>https://lawfirmskills.com/verify.html</link>
+      <guid>https://lawfirmskills.com/verify.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Check completed law firm work against explicit claims and primary evidence, then seek a fresh, independent review by a separately authorized AI reviewer of an approved evidence packet. Report passed, blocked, unverified, or unavailable without treating a success response as outcome proof. Use when a firm asks to verify a deliverable or operational change. Not a general code-review or test-running skill.</description>
+    </item>
+    <item>
+      <title>Specify a tool before you build it (/law-firm-build)</title>
+      <link>https://lawfirmskills.com/law-firm-build.html</link>
+      <guid>https://lawfirmskills.com/law-firm-build.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Turn a law firm's idea for a tool, workflow, document, or automation into a concrete specification, then implement and verify it after approval. Use when a request needs more than a simple edit or when the user wants to be interviewed first. The skill name is law-firm-build, not a generic build skill.</description>
+    </item>
+    <item>
+      <title>Compare the options (/decide)</title>
+      <link>https://lawfirmskills.com/decide.html</link>
+      <guid>https://lawfirmskills.com/decide.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Compare options for a lawyer or law firm owner, test pivotal assumptions, recommend a choice, and state what would change it. Use for decisions, tradeoffs, pros and cons, or a requested quick judgment.</description>
+    </item>
+    <item>
+      <title>Choose the next action (/next)</title>
+      <link>https://lawfirmskills.com/next.html</link>
+      <guid>https://lawfirmskills.com/next.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Compare the most worthwhile next actions across a lawyer's or law firm owner's active priorities, recommend one, or explain when to wait or stop. Use for prioritization across projects rather than execution of a chosen task.</description>
+    </item>
+    <item>
+      <title>Find what is blocking a goal (/blind-spot)</title>
+      <link>https://lawfirmskills.com/blind-spot.html</link>
+      <guid>https://lawfirmskills.com/blind-spot.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Find overlooked assumptions and binding bottlenecks preventing a law firm from reaching a goal. Use for goal-level diagnosis, testing a growth premise, or deciding which constraint to tackle before building or hiring.</description>
+    </item>
+    <item>
+      <title>Model a growth plan (/scale-plan)</title>
+      <link>https://lawfirmskills.com/scale-plan.html</link>
+      <guid>https://lawfirmskills.com/scale-plan.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Work backward from a law firm's growth target to model required demand, delivery capacity, cash timing, quality constraints, and owner workload. Use for growth planning across hourly, flat-fee, contingency, subscription, referral, or mixed practices.</description>
+    </item>
+    <item>
+      <title>Separate profit from collected fees (/profit-plan)</title>
+      <link>https://lawfirmskills.com/profit-plan.html</link>
+      <guid>https://lawfirmskills.com/profit-plan.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Reconcile a law firm's accounting profit, collected fees, acquisition costs, and matter-cohort economics to propose evidence-based improvements. Use for practice profitability reviews and profit targets; analysis does not authorize financial actions.</description>
+    </item>
+    <item>
+      <title>Continue, pause, or stop (/ship-or-kill)</title>
+      <link>https://lawfirmskills.com/ship-or-kill.html</link>
+      <guid>https://lawfirmskills.com/ship-or-kill.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Choose which law firm projects to continue, pause or stop using a 90-day review of measured outcomes and recommendations.</description>
+    </item>
+    <item>
+      <title>Review one bottleneck (/weekend)</title>
+      <link>https://lawfirmskills.com/weekend.html</link>
+      <guid>https://lawfirmskills.com/weekend.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Choose one law firm bottleneck for a focused weekend review, check the evidence and prepare a Monday decision brief.</description>
+    </item>
+    <item>
+      <title>Study documented examples (/learn-from-the-best)</title>
+      <link>https://lawfirmskills.com/learn-from-the-best.html</link>
+      <guid>https://lawfirmskills.com/learn-from-the-best.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Study documented examples of one law firm practice, compare them with the firm's current workflow and propose up to three measurable improvements. Use for practices such as intake calls, client updates or referral follow-up.</description>
+    </item>
+    <item>
+      <title>Review a video (/watch)</title>
+      <link>https://lawfirmskills.com/watch.html</link>
+      <guid>https://lawfirmskills.com/watch.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Review a video using its transcript and visual evidence, extract useful ideas, and assess their relevance to a law firm's work. Use for training videos, software demos, webinars, or a question about a specific recording.</description>
+    </item>
+    <item>
+      <title>Decide if a link is worth time (/link-review)</title>
+      <link>https://lawfirmskills.com/link-review.html</link>
+      <guid>https://lawfirmskills.com/link-review.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Evaluate articles, posts, repositories, tools, and other links against a law firm's goals and existing workflows. Recommend applying, scheduling, saving, skipping, or treating the source as unverified; use when the user asks whether a resource is worth their time.</description>
+    </item>
+    <item>
+      <title>Review the week's saved links (/friday)</title>
+      <link>https://lawfirmskills.com/friday.html</link>
+      <guid>https://lawfirmskills.com/friday.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Review a lawyer's or law firm owner's saved links for a selected week, evaluate their practical value, and deliver a weekly reading and ideas report. Use for a Friday saved-links review; recommendations do not execute themselves.</description>
+    </item>
+  </channel>
+</rss>

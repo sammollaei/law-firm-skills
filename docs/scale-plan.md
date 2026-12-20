@@ -55,4 +55,4 @@ https://lawfirmskills.com/privacy.html
 
 ## License
 
-https://github.com/sammollaei/law-firm-skills/blob/v0.5.3/skills/scale-plan/LICENSE
+https://github.com/sammollaei/law-firm-skills/blob/main/skills/scale-plan/LICENSE

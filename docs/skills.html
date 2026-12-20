@@ -23,8 +23,10 @@
 <meta name="twitter:image" content="https://lawfirmskills.com/preview-home.png">
 <meta name="twitter:image:alt" content="Law Firm Skills, published by Sam Mollaei.">
 <link rel="stylesheet" href="styles.css">
+<link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon.png" type="image/png" sizes="512x512">
+<link rel="alternate" type="application/rss+xml" title="Law Firm Skills" href="rss.xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Law Firm Skills catalog","url":"https://lawfirmskills.com/skills.html","publisher":{"@type":"Person","name":"Sam Mollaei","url":"https://ai.tovlaw.com/","sameAs":["https://x.com/SamMollaeiEsq"]},"mainEntity":{"@type":"ItemList","numberOfItems":23,"itemListElement":[{"@type":"ListItem","position":1,"name":"Work through today's tasks","url":"https://lawfirmskills.com/morning.html"},{"@type":"ListItem","position":2,"name":"Work an email thread","url":"https://lawfirmskills.com/email.html"},{"@type":"ListItem","position":3,"name":"Work the task list","url":"https://lawfirmskills.com/todoist.html"},{"@type":"ListItem","position":4,"name":"Prepare for a meeting","url":"https://lawfirmskills.com/meeting.html"},{"@type":"ListItem","position":5,"name":"Review a meeting","url":"https://lawfirmskills.com/meeting-review.html"},{"@type":"ListItem","position":6,"name":"Check what was promised","url":"https://lawfirmskills.com/follow-up.html"},{"@type":"ListItem","position":7,"name":"Hand work to the next person","url":"https://lawfirmskills.com/handoff.html"},{"@type":"ListItem","position":8,"name":"Write the steps down","url":"https://lawfirmskills.com/playbook.html"},{"@type":"ListItem","position":9,"name":"Count a role, or note one piece of work","url":"https://lawfirmskills.com/evaluate-team.html"},{"@type":"ListItem","position":10,"name":"Audit a process and repair what you may","url":"https://lawfirmskills.com/fix.html"},{"@type":"ListItem","position":11,"name":"Check a claim against the record","url":"https://lawfirmskills.com/verify.html"},{"@type":"ListItem","position":12,"name":"Specify a tool before you build it","url":"https://lawfirmskills.com/law-firm-build.html"},{"@type":"ListItem","position":13,"name":"Compare the options","url":"https://lawfirmskills.com/decide.html"},{"@type":"ListItem","position":14,"name":"Choose the next action","url":"https://lawfirmskills.com/next.html"},{"@type":"ListItem","position":15,"name":"Find what is blocking a goal","url":"https://lawfirmskills.com/blind-spot.html"},{"@type":"ListItem","position":16,"name":"Model a growth plan","url":"https://lawfirmskills.com/scale-plan.html"},{"@type":"ListItem","position":17,"name":"Separate profit from collected fees","url":"https://lawfirmskills.com/profit-plan.html"},{"@type":"ListItem","position":18,"name":"Continue, pause, or stop","url":"https://lawfirmskills.com/ship-or-kill.html"},{"@type":"ListItem","position":19,"name":"Review one bottleneck","url":"https://lawfirmskills.com/weekend.html"},{"@type":"ListItem","position":20,"name":"Study documented examples","url":"https://lawfirmskills.com/learn-from-the-best.html"},{"@type":"ListItem","position":21,"name":"Review a video","url":"https://lawfirmskills.com/watch.html"},{"@type":"ListItem","position":22,"name":"Decide if a link is worth time","url":"https://lawfirmskills.com/link-review.html"},{"@type":"ListItem","position":23,"name":"Review the week's saved links","url":"https://lawfirmskills.com/friday.html"}]}}</script>
 </head>
 <body>
@@ -90,6 +92,7 @@
 <a class="menu-all" href="skills.html">All 24 skills on one page</a>
 </div>
 </details>
+<a href="for-firms.html">For firms</a>
 <a href="https://github.com/sammollaei/law-firm-skills">GitHub</a>
 </nav>
 </div>
@@ -100,121 +103,126 @@
 <h1>Skills for lawyers and law firm owners</h1>
 <p class="lead">24 skills, one line each. Open one to read what it does and copy an example. <a href="./#install">Install them all with one line</a>.</p>
 <div class="filter-row">
-<label for="skill-filter">Filter skills</label>
-<input id="skill-filter" type="search" placeholder="Type a task, such as meeting or handoff" autocomplete="off">
+<label for="skill-filter">Search skills</label>
+<input id="skill-filter" type="search" placeholder="meeting, handoff, inbox" autocomplete="off">
+</div>
+<div class="role-filters" role="group" aria-label="Filter by role">
+<button type="button" class="chip" data-role="all" aria-pressed="true">All</button>
+<button type="button" class="chip" data-role="solo" aria-pressed="false">Solo Lawyer</button>
+<button type="button" class="chip" data-role="partner" aria-pressed="false">Managing Partner</button>
+<button type="button" class="chip" data-role="staff" aria-pressed="false">Legal Ops / Staff</button>
 </div>
 <p id="filter-status" role="status" class="fine"></p>
-
 <div class="chips" style="margin-bottom:18px">
 <a class="chip" href="#run">Run the day</a><a class="chip" href="#manage">Manage the firm</a><a class="chip" href="#grow">Grow the firm</a><a class="chip" href="#informed">Stay informed</a><a class="chip" href="#start">Start here</a>
 </div>
 <details class="group" id="run" data-group open>
 <summary><span class="summary-line"><h2>Run the day</h2><span class="count"><span data-count>6</span> workflows</span></span></summary>
-<a class="row" href="morning.html" data-skill="morning work through today's tasks reviews your inbox, messages and dashboards, completes the work you've authorized, and briefs you on what needs your attention. the person opening the day.">
+<a class="row" href="morning.html" data-skill="morning work through today's tasks reviews your inbox, messages and dashboards, completes the work you've authorized, and briefs you on what needs your attention. the person opening the day." data-roles="solo partner">
 <code class="cmd">/morning</code>
 <span class="row-desc">Reviews your inbox, messages and dashboards, completes the work you've authorized, and briefs you on what needs your attention.</span>
 </a>
-<a class="row" href="email.html" data-skill="email work an email thread reads an email thread, does the work behind it, and drafts the reply in the same thread. the person who has to answer a thread and finish the work behind it.">
+<a class="row" href="email.html" data-skill="email work an email thread reads an email thread, does the work behind it, and drafts the reply in the same thread. the person who has to answer a thread and finish the work behind it." data-roles="solo staff">
 <code class="cmd">/email</code>
 <span class="row-desc">Reads an email thread, does the work behind it, and drafts the reply in the same thread.</span>
 </a>
-<a class="row" href="todoist.html" data-skill="todoist work the task list works through your due and overdue tasks, verifies what's done, and reschedules the rest. the person working due and overdue tasks.">
+<a class="row" href="todoist.html" data-skill="todoist work the task list works through your due and overdue tasks, verifies what's done, and reschedules the rest. the person working due and overdue tasks." data-roles="solo partner staff">
 <code class="cmd">/todoist</code>
 <span class="row-desc">Works through your due and overdue tasks, verifies what's done, and reschedules the rest.</span>
 </a>
-<a class="row" href="meeting.html" data-skill="meeting-prep prepare for a meeting builds a short brief before a meeting: the agenda, past decisions, open commitments and the numbers. the person who will be in the room.">
+<a class="row" href="meeting.html" data-skill="meeting-prep prepare for a meeting builds a short brief before a meeting: the agenda, past decisions, open commitments and the numbers. the person who will be in the room." data-roles="solo partner staff">
 <code class="cmd">/meeting-prep</code>
 <span class="row-desc">Builds a short brief before a meeting: the agenda, past decisions, open commitments and the numbers.</span>
 </a>
-<a class="row" href="meeting-review.html" data-skill="meeting review a meeting turns a meeting recording into clear decisions and proposed actions, then completes the work you approve. the person turning a recording or a transcript into owners and next steps.">
+<a class="row" href="meeting-review.html" data-skill="meeting review a meeting turns a meeting recording into clear decisions and proposed actions, then completes the work you approve. the person turning a recording or a transcript into owners and next steps." data-roles="solo partner staff">
 <code class="cmd">/meeting</code>
 <span class="row-desc">Turns a meeting recording into clear decisions and proposed actions, then completes the work you approve.</span>
 </a>
-<a class="row" href="follow-up.html" data-skill="follow-up check what was promised checks what your team promised against what was delivered and drafts the follow-ups. the person checking whether agreed work came back.">
+<a class="row" href="follow-up.html" data-skill="follow-up check what was promised checks what your team promised against what was delivered and drafts the follow-ups. the person checking whether agreed work came back." data-roles="solo partner staff">
 <code class="cmd">/follow-up</code>
 <span class="row-desc">Checks what your team promised against what was delivered and drafts the follow-ups.</span>
 </a>
 </details>
 <details class="group" id="manage" data-group open>
 <summary><span class="summary-line"><h2>Manage the firm</h2><span class="count"><span data-count>6</span> workflows</span></span></summary>
-<a class="row" href="handoff.html" data-skill="handoff hand work to the next person writes a brief so the next person or session can pick up the work without asking you. whoever is leaving work for a colleague or the next session.">
+<a class="row" href="handoff.html" data-skill="handoff hand work to the next person writes a brief so the next person or session can pick up the work without asking you. whoever is leaving work for a colleague or the next session." data-roles="solo partner staff">
 <code class="cmd">/handoff</code>
 <span class="row-desc">Writes a brief so the next person or session can pick up the work without asking you.</span>
 </a>
-<a class="row" href="playbook.html" data-skill="playbook write the steps down turns a process your firm already runs into written steps with owners and exceptions. the person turning a process into instructions someone else can follow.">
+<a class="row" href="playbook.html" data-skill="playbook write the steps down turns a process your firm already runs into written steps with owners and exceptions. the person turning a process into instructions someone else can follow." data-roles="partner staff">
 <code class="cmd">/playbook</code>
 <span class="row-desc">Turns a process your firm already runs into written steps with owners and exceptions.</span>
 </a>
-<a class="row" href="evaluate-team.html" data-skill="evaluate-team count a role, or note one piece of work counts open work by role, with no person's name, or notes what to change on one piece of work. the person looking at a role's workload, or at one call, task, or piece of work.">
+<a class="row" href="evaluate-team.html" data-skill="evaluate-team count a role, or note one piece of work counts open work by role, with no person's name, or notes what to change on one piece of work. the person looking at a role's workload, or at one call, task, or piece of work." data-roles="partner staff">
 <code class="cmd">/evaluate-team</code>
 <span class="row-desc">Counts open work by role, with no person's name, or notes what to change on one piece of work.</span>
 </a>
-<a class="row" href="fix.html" data-skill="fix audit a process and repair what you may audits a project or process, repairs what's safe to repair, and ranks the rest for your decision. the person checking a defined project or internal process.">
+<a class="row" href="fix.html" data-skill="fix audit a process and repair what you may audits a project or process, repairs what's safe to repair, and ranks the rest for your decision. the person checking a defined project or internal process." data-roles="partner staff">
 <code class="cmd">/fix</code>
 <span class="row-desc">Audits a project or process, repairs what's safe to repair, and ranks the rest for your decision.</span>
 </a>
-<a class="row" href="verify.html" data-skill="verify check a claim against the record checks finished work against the evidence, then has a second ai review it. the person who needs a claim checked before anyone relies on it.">
+<a class="row" href="verify.html" data-skill="verify check a claim against the record checks finished work against the evidence, then has a second ai review it. the person who needs a claim checked before anyone relies on it." data-roles="solo partner staff">
 <code class="cmd">/verify</code>
 <span class="row-desc">Checks finished work against the evidence, then has a second AI review it.</span>
 </a>
-<a class="row" href="law-firm-build.html" data-skill="law-firm-build specify a tool before you build it turns an idea into a clear specification, then builds and verifies it after your approval. the person with an idea for a tool, a workflow, a document, or an automation.">
+<a class="row" href="law-firm-build.html" data-skill="law-firm-build specify a tool before you build it turns an idea into a clear specification, then builds and verifies it after your approval. the person with an idea for a tool, a workflow, a document, or an automation." data-roles="partner staff">
 <code class="cmd">/law-firm-build</code>
 <span class="row-desc">Turns an idea into a clear specification, then builds and verifies it after your approval.</span>
 </a>
 </details>
 <details class="group" id="grow" data-group open>
 <summary><span class="summary-line"><h2>Grow the firm</h2><span class="count"><span data-count>8</span> workflows</span></span></summary>
-<a class="row" href="decide.html" data-skill="decide compare the options compares your options, tests the assumptions behind them, and recommends one. a lawyer or law firm owner choosing between options.">
+<a class="row" href="decide.html" data-skill="decide compare the options compares your options, tests the assumptions behind them, and recommends one. a lawyer or law firm owner choosing between options." data-roles="solo partner">
 <code class="cmd">/decide</code>
 <span class="row-desc">Compares your options, tests the assumptions behind them, and recommends one.</span>
 </a>
-<a class="row" href="next.html" data-skill="next choose the next action weighs the next actions across your projects and recommends one, or tells you to wait or stop. a lawyer or law firm owner with more than one open priority.">
+<a class="row" href="next.html" data-skill="next choose the next action weighs the next actions across your projects and recommends one, or tells you to wait or stop. a lawyer or law firm owner with more than one open priority." data-roles="solo partner">
 <code class="cmd">/next</code>
 <span class="row-desc">Weighs the next actions across your projects and recommends one, or tells you to wait or stop.</span>
 </a>
-<a class="row" href="blind-spot.html" data-skill="blind-spot find what is blocking a goal uncovers the overlooked assumptions and bottlenecks holding back a goal and says what to tackle first. a law firm owner testing a goal before hiring or building.">
+<a class="row" href="blind-spot.html" data-skill="blind-spot find what is blocking a goal uncovers the overlooked assumptions and bottlenecks holding back a goal and says what to tackle first. a law firm owner testing a goal before hiring or building." data-roles="partner">
 <code class="cmd">/blind-spot</code>
 <span class="row-desc">Uncovers the overlooked assumptions and bottlenecks holding back a goal and says what to tackle first.</span>
 </a>
-<a class="row" href="scale-plan.html" data-skill="scale-plan model a growth plan works backward from a growth target to the leads, staff and cash it takes. a law firm owner planning capacity, cash timing, and owner workload.">
+<a class="row" href="scale-plan.html" data-skill="scale-plan model a growth plan works backward from a growth target to the leads, staff and cash it takes. a law firm owner planning capacity, cash timing, and owner workload." data-roles="partner">
 <code class="cmd">/scale-plan</code>
 <span class="row-desc">Works backward from a growth target to the leads, staff and cash it takes.</span>
 </a>
-<a class="row" href="profit-plan.html" data-skill="profit-plan separate profit from collected fees separates real profit from collected fees and shows where to improve it. a law firm owner reviewing practice economics.">
+<a class="row" href="profit-plan.html" data-skill="profit-plan separate profit from collected fees separates real profit from collected fees and shows where to improve it. a law firm owner reviewing practice economics." data-roles="partner">
 <code class="cmd">/profit-plan</code>
 <span class="row-desc">Separates real profit from collected fees and shows where to improve it.</span>
 </a>
-<a class="row" href="ship-or-kill.html" data-skill="ship-or-kill continue, pause, or stop reviews 90 days of results and says which projects to continue, pause or stop. a law firm owner reviewing projects at 90 days.">
+<a class="row" href="ship-or-kill.html" data-skill="ship-or-kill continue, pause, or stop reviews 90 days of results and says which projects to continue, pause or stop. a law firm owner reviewing projects at 90 days." data-roles="partner">
 <code class="cmd">/ship-or-kill</code>
 <span class="row-desc">Reviews 90 days of results and says which projects to continue, pause or stop.</span>
 </a>
-<a class="row" href="weekend.html" data-skill="weekend review one bottleneck takes one bottleneck, checks the evidence, and hands you a decision brief for monday. a law firm owner who can spend a weekend on one operational problem.">
+<a class="row" href="weekend.html" data-skill="weekend review one bottleneck takes one bottleneck, checks the evidence, and hands you a decision brief for monday. a law firm owner who can spend a weekend on one operational problem." data-roles="partner">
 <code class="cmd">/weekend</code>
 <span class="row-desc">Takes one bottleneck, checks the evidence, and hands you a decision brief for Monday.</span>
 </a>
-<a class="row" href="learn-from-the-best.html" data-skill="learn-from-the-best study documented examples studies how top performers do one thing and proposes up to three changes for your firm. a lawyer or law firm owner comparing one practice with written examples.">
+<a class="row" href="learn-from-the-best.html" data-skill="learn-from-the-best study documented examples studies how top performers do one thing and proposes up to three changes for your firm. a lawyer or law firm owner comparing one practice with written examples." data-roles="solo partner">
 <code class="cmd">/learn-from-the-best</code>
 <span class="row-desc">Studies how top performers do one thing and proposes up to three changes for your firm.</span>
 </a>
 </details>
 <details class="group" id="informed" data-group open>
 <summary><span class="summary-line"><h2>Stay informed</h2><span class="count"><span data-count>3</span> workflows</span></span></summary>
-<a class="row" href="watch.html" data-skill="watch review a video reviews a video, pulls out the useful ideas, and explains how they apply to your firm. a lawyer or law firm owner watching a training video, a demo, or a webinar.">
+<a class="row" href="watch.html" data-skill="watch review a video reviews a video, pulls out the useful ideas, and explains how they apply to your firm. a lawyer or law firm owner watching a training video, a demo, or a webinar." data-roles="solo partner">
 <code class="cmd">/watch</code>
 <span class="row-desc">Reviews a video, pulls out the useful ideas, and explains how they apply to your firm.</span>
 </a>
-<a class="row" href="link-review.html" data-skill="link-review decide if a link is worth time evaluates an article, post, repo or tool and tells you whether to use it, save it or skip it. a lawyer or law firm owner sorting articles, posts, tools, and repositories.">
+<a class="row" href="link-review.html" data-skill="link-review decide if a link is worth time evaluates an article, post, repo or tool and tells you whether to use it, save it or skip it. a lawyer or law firm owner sorting articles, posts, tools, and repositories." data-roles="solo partner">
 <code class="cmd">/link-review</code>
 <span class="row-desc">Evaluates an article, post, repo or tool and tells you whether to use it, save it or skip it.</span>
 </a>
-<a class="row" href="friday.html" data-skill="friday review the week's saved links reviews your saved links and delivers a weekly report on which ideas deserve your attention. a lawyer or law firm owner doing a friday reading review.">
+<a class="row" href="friday.html" data-skill="friday review the week's saved links reviews your saved links and delivers a weekly report on which ideas deserve your attention. a lawyer or law firm owner doing a friday reading review." data-roles="solo partner">
 <code class="cmd">/friday</code>
 <span class="row-desc">Reviews your saved links and delivers a weekly report on which ideas deserve your attention.</span>
 </a>
 </details>
 <details class="group" id="start" data-group open>
 <summary><span class="summary-line"><h2>Start here</h2><span class="count"><span data-count>1</span> skill</span></span></summary>
-<a class="row" href="law-firm-setup.html" data-skill="law-firm-setup choose a first workflow picks your first skill and walks you through it on a made-up example. a lawyer, law firm owner, or practice manager installing the collection.">
+<a class="row" href="law-firm-setup.html" data-skill="law-firm-setup choose a first workflow picks your first skill and walks you through it on a made-up example. a lawyer, law firm owner, or practice manager installing the collection." data-roles="solo partner staff">
 <code class="cmd">/law-firm-setup</code>
 <span class="row-desc">Picks your first skill and walks you through it on a made-up example.</span>
 </a>
@@ -226,6 +234,7 @@
 <div class="wrap">
 <nav aria-label="Footer">
 <a href="skills.html">Skills</a>
+<a href="for-firms.html">For firms</a>
 <a href="https://github.com/sammollaei/law-firm-skills">GitHub</a>
 <a href="releases.md">Changelog</a>
 <a href="compatibility.md">Compatibility</a>

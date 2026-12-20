@@ -1,6 +1,6 @@
 {
   "version": "0.5.3",
-  "siteUpdated": "2026-12-06",
+  "siteUpdated": "2026-12-20",
   "packageDocumented": "2026-11-20",
   "groups": [
     {
@@ -47,8 +47,18 @@
         "It does not connect an inbox, a calendar, or a case system.",
         "It is not legal advice, and it does not promise a result."
       ],
-      "related": ["morning", "meeting-prep", "decide"],
-      "featured": true
+      "related": [
+        "morning",
+        "meeting-prep",
+        "decide"
+      ],
+      "featured": true,
+      "roles": [
+        "solo",
+        "partner",
+        "staff"
+      ],
+      "estimated_minutes": 10
     },
     {
       "name": "morning",
@@ -70,9 +80,18 @@
         "It does not calculate a legal deadline.",
         "It is not legal advice, and it does not promise a result."
       ],
-      "related": ["email", "todoist", "meeting-prep"],
+      "related": [
+        "email",
+        "todoist",
+        "meeting-prep"
+      ],
       "privacy": "The separate todoist skill can change a live list only after someone connects their own account. This trial does not use Todoist.",
-      "featured": true
+      "featured": true,
+      "roles": [
+        "solo",
+        "partner"
+      ],
+      "estimated_minutes": 15
     },
     {
       "name": "email",
@@ -91,7 +110,16 @@
         "It does not open a live mailbox in this example.",
         "It is not legal advice, and it does not promise a result."
       ],
-      "related": ["morning", "follow-up", "handoff"]
+      "related": [
+        "morning",
+        "follow-up",
+        "handoff"
+      ],
+      "roles": [
+        "solo",
+        "staff"
+      ],
+      "estimated_minutes": 10
     },
     {
       "name": "todoist",
@@ -111,7 +139,17 @@
         "It does not connect Todoist for you.",
         "It is not legal advice, and it does not promise a result."
       ],
-      "related": ["morning", "follow-up", "next"]
+      "related": [
+        "morning",
+        "follow-up",
+        "next"
+      ],
+      "roles": [
+        "solo",
+        "partner",
+        "staff"
+      ],
+      "estimated_minutes": 10
     },
     {
       "name": "meeting-prep",
@@ -132,8 +170,18 @@
         "It is not the after-meeting workflow. That one is the meeting skill.",
         "It is not legal advice, and it does not promise a result."
       ],
-      "related": ["meeting", "morning", "handoff"],
-      "featured": true
+      "related": [
+        "meeting",
+        "morning",
+        "handoff"
+      ],
+      "featured": true,
+      "roles": [
+        "solo",
+        "partner",
+        "staff"
+      ],
+      "estimated_minutes": 10
     },
     {
       "name": "meeting",
@@ -153,7 +201,17 @@
         "It is not the before-meeting brief. That one is meeting-prep.",
         "It is not legal advice, and it does not promise a result."
       ],
-      "related": ["meeting-prep", "follow-up", "handoff"]
+      "related": [
+        "meeting-prep",
+        "follow-up",
+        "handoff"
+      ],
+      "roles": [
+        "solo",
+        "partner",
+        "staff"
+      ],
+      "estimated_minutes": 15
     },
     {
       "name": "follow-up",
@@ -172,7 +230,17 @@
         "It does not close a task because the date passed.",
         "It is not legal advice, and it does not promise a result."
       ],
-      "related": ["meeting", "email", "todoist"]
+      "related": [
+        "meeting",
+        "email",
+        "todoist"
+      ],
+      "roles": [
+        "solo",
+        "partner",
+        "staff"
+      ],
+      "estimated_minutes": 10
     },
     {
       "name": "handoff",
@@ -193,8 +261,18 @@
         "Saving or sending the brief needs its own approval. The default is to return it in the chat.",
         "It is not legal advice, and it does not promise a result."
       ],
-      "related": ["morning", "meeting", "playbook"],
-      "featured": true
+      "related": [
+        "morning",
+        "meeting",
+        "playbook"
+      ],
+      "featured": true,
+      "roles": [
+        "solo",
+        "partner",
+        "staff"
+      ],
+      "estimated_minutes": 10
     },
     {
       "name": "playbook",
@@ -213,7 +291,16 @@
         "It does not change a live system in this example.",
         "It is not legal advice, and it does not promise a result."
       ],
-      "related": ["handoff", "law-firm-build", "evaluate-team"]
+      "related": [
+        "handoff",
+        "law-firm-build",
+        "evaluate-team"
+      ],
+      "roles": [
+        "partner",
+        "staff"
+      ],
+      "estimated_minutes": 15
     },
     {
       "name": "evaluate-team",
@@ -234,8 +321,17 @@
         "It does not give a person a pass or a fail.",
         "It is not legal advice, and it does not promise a result."
       ],
-      "related": ["playbook", "verify", "fix"],
-      "privacy": "Do not paste real personnel records. The fictional example uses counts only."
+      "related": [
+        "playbook",
+        "verify",
+        "fix"
+      ],
+      "privacy": "Do not paste real personnel records. The fictional example uses counts only.",
+      "roles": [
+        "partner",
+        "staff"
+      ],
+      "estimated_minutes": 10
     },
     {
       "name": "fix",
@@ -254,7 +350,16 @@
         "It does not treat a successful edit as proof of a broader outcome.",
         "It is not legal advice, and it does not promise a result."
       ],
-      "related": ["verify", "playbook", "weekend"]
+      "related": [
+        "verify",
+        "playbook",
+        "weekend"
+      ],
+      "roles": [
+        "partner",
+        "staff"
+      ],
+      "estimated_minutes": 15
     },
     {
       "name": "verify",
@@ -273,8 +378,18 @@
         "It does not launch a reviewer session or grant filesystem access.",
         "It is not legal advice, and it does not promise a result."
       ],
-      "related": ["fix", "morning", "handoff"],
-      "privacy": "An independent review needs an evidence packet you approve and a separate AI session. This package does not open that session for you."
+      "related": [
+        "fix",
+        "morning",
+        "handoff"
+      ],
+      "privacy": "An independent review needs an evidence packet you approve and a separate AI session. This package does not open that session for you.",
+      "roles": [
+        "solo",
+        "partner",
+        "staff"
+      ],
+      "estimated_minutes": 10
     },
     {
       "name": "law-firm-build",
@@ -293,7 +408,16 @@
         "It does not change a production system in this example.",
         "It is not legal advice, and it does not promise a result."
       ],
-      "related": ["playbook", "decide", "fix"]
+      "related": [
+        "playbook",
+        "decide",
+        "fix"
+      ],
+      "roles": [
+        "partner",
+        "staff"
+      ],
+      "estimated_minutes": 20
     },
     {
       "name": "decide",
@@ -312,7 +436,16 @@
         "It does not spend money or change software.",
         "It is not legal advice."
       ],
-      "related": ["next", "blind-spot", "scale-plan"]
+      "related": [
+        "next",
+        "blind-spot",
+        "scale-plan"
+      ],
+      "roles": [
+        "solo",
+        "partner"
+      ],
+      "estimated_minutes": 10
     },
     {
       "name": "next",
@@ -331,7 +464,16 @@
         "It does not invent a deadline.",
         "It is not legal advice, and it does not promise a result."
       ],
-      "related": ["decide", "morning", "ship-or-kill"]
+      "related": [
+        "decide",
+        "morning",
+        "ship-or-kill"
+      ],
+      "roles": [
+        "solo",
+        "partner"
+      ],
+      "estimated_minutes": 10
     },
     {
       "name": "blind-spot",
@@ -350,7 +492,15 @@
         "It does not hire, buy, or build.",
         "It is not legal advice."
       ],
-      "related": ["decide", "scale-plan", "weekend"]
+      "related": [
+        "decide",
+        "scale-plan",
+        "weekend"
+      ],
+      "roles": [
+        "partner"
+      ],
+      "estimated_minutes": 15
     },
     {
       "name": "scale-plan",
@@ -370,8 +520,16 @@
         "It does not move money or hire.",
         "It is not legal advice."
       ],
-      "related": ["profit-plan", "blind-spot", "decide"],
-      "privacy": "The optional calculator reads a JSON file you supply and prints numbers. It makes no network calls and writes no files. Keep real figures out of the public repository."
+      "related": [
+        "profit-plan",
+        "blind-spot",
+        "decide"
+      ],
+      "privacy": "The optional calculator reads a JSON file you supply and prints numbers. It makes no network calls and writes no files. Keep real figures out of the public repository.",
+      "roles": [
+        "partner"
+      ],
+      "estimated_minutes": 20
     },
     {
       "name": "profit-plan",
@@ -390,8 +548,16 @@
         "The calculator does not use the network or write files.",
         "It is not legal, tax, or accounting advice, and it does not promise a result."
       ],
-      "related": ["scale-plan", "decide", "ship-or-kill"],
-      "privacy": "The optional calculator reads a JSON file you supply and prints numbers. It makes no network calls and writes no files. Keep real figures out of the public repository."
+      "related": [
+        "scale-plan",
+        "decide",
+        "ship-or-kill"
+      ],
+      "privacy": "The optional calculator reads a JSON file you supply and prints numbers. It makes no network calls and writes no files. Keep real figures out of the public repository.",
+      "roles": [
+        "partner"
+      ],
+      "estimated_minutes": 20
     },
     {
       "name": "ship-or-kill",
@@ -410,7 +576,15 @@
         "It does not treat a recommendation as a completed change.",
         "It is not legal advice, and it does not promise a result."
       ],
-      "related": ["weekend", "next", "profit-plan"]
+      "related": [
+        "weekend",
+        "next",
+        "profit-plan"
+      ],
+      "roles": [
+        "partner"
+      ],
+      "estimated_minutes": 15
     },
     {
       "name": "weekend",
@@ -429,7 +603,15 @@
         "It does not contact clients or change a live system.",
         "It is not legal advice, and it does not promise a result."
       ],
-      "related": ["ship-or-kill", "fix", "blind-spot"]
+      "related": [
+        "ship-or-kill",
+        "fix",
+        "blind-spot"
+      ],
+      "roles": [
+        "partner"
+      ],
+      "estimated_minutes": 20
     },
     {
       "name": "learn-from-the-best",
@@ -448,7 +630,16 @@
         "A proposal is not a completed change.",
         "It is not legal advice, and it does not promise a result."
       ],
-      "related": ["playbook", "weekend", "scale-plan"]
+      "related": [
+        "playbook",
+        "weekend",
+        "scale-plan"
+      ],
+      "roles": [
+        "solo",
+        "partner"
+      ],
+      "estimated_minutes": 15
     },
     {
       "name": "watch",
@@ -467,8 +658,17 @@
         "It does not treat a demo claim as a result for your firm.",
         "It is not legal advice."
       ],
-      "related": ["link-review", "friday", "learn-from-the-best"],
-      "privacy": "The portable skill bundles no download or transcription program. If you transcribe locally, a later cloud step is still a cloud step, and you choose that destination."
+      "related": [
+        "link-review",
+        "friday",
+        "learn-from-the-best"
+      ],
+      "privacy": "The portable skill bundles no download or transcription program. If you transcribe locally, a later cloud step is still a cloud step, and you choose that destination.",
+      "roles": [
+        "solo",
+        "partner"
+      ],
+      "estimated_minutes": 10
     },
     {
       "name": "link-review",
@@ -487,7 +687,16 @@
         "It does not install software or create an account.",
         "It is not legal advice."
       ],
-      "related": ["friday", "watch", "decide"]
+      "related": [
+        "friday",
+        "watch",
+        "decide"
+      ],
+      "roles": [
+        "solo",
+        "partner"
+      ],
+      "estimated_minutes": 10
     },
     {
       "name": "friday",
@@ -506,7 +715,16 @@
         "It does not pull in a live bookmark account in this example.",
         "It is not legal advice, and it does not promise a result."
       ],
-      "related": ["link-review", "watch", "next"]
+      "related": [
+        "link-review",
+        "watch",
+        "next"
+      ],
+      "roles": [
+        "solo",
+        "partner"
+      ],
+      "estimated_minutes": 10
     }
   ]
 }

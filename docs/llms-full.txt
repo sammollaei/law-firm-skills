@@ -27,7 +27,10 @@ The file .well-known/agent-skills/index.json supports the draft Agent Skills dis
 
 - [Home](https://lawfirmskills.com/): free AI skills to run, manage and grow a law firm
 - [Skills](https://lawfirmskills.com/skills.html): the catalog
+- [Firm Rollout and Safety Guide](https://lawfirmskills.com/for-firms.html): MIT license, no tracking, sensitive-data rules, attorney review, and a fictional-data staff pilot
 - [Set up](https://lawfirmskills.com/SKILL.md): the file an agent follows to install every skill
+- [Agent card](https://lawfirmskills.com/.well-known/agent-card.json)
+- [RSS](https://lawfirmskills.com/rss.xml)
 - [Install guide](https://lawfirmskills.com/installation.md)
 - [Compatibility](https://lawfirmskills.com/compatibility.md)
 - [Privacy](https://lawfirmskills.com/privacy.html)

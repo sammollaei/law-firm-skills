@@ -67,6 +67,23 @@ function putBytes(path, buf) {
   files.set(path, buf);
 }
 
+function pngToIco(png) {
+  const header = Buffer.alloc(6);
+  header.writeUInt16LE(0, 0);
+  header.writeUInt16LE(1, 2);
+  header.writeUInt16LE(1, 4);
+  const entry = Buffer.alloc(16);
+  entry[0] = 0;
+  entry[1] = 0;
+  entry[2] = 0;
+  entry[3] = 0;
+  entry.writeUInt16LE(1, 4);
+  entry.writeUInt16LE(32, 6);
+  entry.writeUInt32LE(png.length, 8);
+  entry.writeUInt32LE(22, 12);
+  return Buffer.concat([header, entry, png]);
+}
+
 function parseFrontmatter(text) {
   const match = text.match(/^---\n([\s\S]*?)\n---\n/);
   if (!match) throw new Error("missing frontmatter");
@@ -177,6 +194,19 @@ const skillNames = readdirSync(join(root, "skills")).filter((name) => existsSync
 const installAll = `npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill ${skillNames} --agent claude-code codex --copy`;
 const setupLine = `set up ${origin}/SKILL.md`;
 const movedPages = ["about", "for-firm-owners", "for-solo-lawyers", "for-staff"];
+const movedDestinations = {
+  about: { href: "./", label: "Law Firm Skills home page" },
+  "for-solo-lawyers": { href: "./", label: "Law Firm Skills home page" },
+  "for-firm-owners": { href: "for-firms.html", label: "Firm Rollout and Safety Guide" },
+  "for-staff": { href: "for-firms.html", label: "Firm Rollout and Safety Guide" }
+};
+const roleFilters = [
+  ["all", "All"],
+  ["solo", "Solo Lawyer"],
+  ["partner", "Managing Partner"],
+  ["staff", "Legal Ops / Staff"]
+];
+const allowedRoles = new Set(["solo", "partner", "staff"]);
 
 function num(index) {
   return `&#167; ${String(index + 1).padStart(2, "0")}`;
@@ -213,6 +243,7 @@ function header() {
 <a class="brand" href="./">Law Firm Skills</a>
 <nav aria-label="Main">
 ${skillsMenu()}
+<a href="for-firms.html">For firms</a>
 <a href="${repo}">GitHub</a>
 </nav>
 </div>
@@ -224,6 +255,7 @@ function footer() {
 <div class="wrap">
 <nav aria-label="Footer">
 <a href="skills.html">Skills</a>
+<a href="for-firms.html">For firms</a>
 <a href="${repo}">GitHub</a>
 <a href="releases.md">Changelog</a>
 <a href="compatibility.md">Compatibility</a>
@@ -267,8 +299,10 @@ function layout(opts) {
 <meta name="twitter:image" content="${origin}/${image}">
 <meta name="twitter:image:alt" content="${esc(imageAlt)}">
 ${robots}<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon.png" type="image/png" sizes="512x512">
+<link rel="alternate" type="application/rss+xml" title="Law Firm Skills" href="rss.xml">
 ${opts.jsonld || ""}
 </head>
 <body>
@@ -293,11 +327,22 @@ function copyBlock(id, label, text) {
 function rows(list) {
   return list.map((skill) => {
     const hay = `${skill.name} ${skill.title} ${skill.line} ${skill.audience}`.toLowerCase();
-    return `<a class="row" href="${pageFor(skill.name)}" data-skill="${esc(hay)}">
+    return `<a class="row" href="${pageFor(skill.name)}" data-skill="${esc(hay)}" data-roles="${esc(skill.roles.join(" "))}">
 <code class="cmd">/${esc(skill.name)}</code>
 <span class="row-desc">${esc(skill.line)}</span>
 </a>`;
   }).join("\n");
+}
+
+function catalogFilter() {
+  return `<div class="filter-row">
+<label for="skill-filter">Search skills</label>
+<input id="skill-filter" type="search" placeholder="meeting, handoff, inbox" autocomplete="off">
+</div>
+<div class="role-filters" role="group" aria-label="Filter by role">
+${roleFilters.map(([id, label], index) => `<button type="button" class="chip" data-role="${id}" aria-pressed="${index === 0 ? "true" : "false"}">${esc(label)}</button>`).join("\n")}
+</div>
+<p id="filter-status" role="status" class="fine"></p>`;
 }
 
 function groupBlock(group, list, open) {
@@ -313,19 +358,19 @@ function person() {
 }
 
 function skillBlob(name, leaf) {
-  const ref = name === "law-firm-setup" || name === "law-firm-build" ? "main" : "v0.5.3";
-  return `${repo}/blob/${ref}/skills/${name}/${leaf}`;
+  return `${repo}/blob/main/skills/${name}/${leaf}`;
 }
 
 function licenseLinks(name) {
   const links = [`<a href="${skillBlob(name, "LICENSE")}">MIT license for ${esc(name)}</a>`];
   if (name === "watch") {
-    links.push(`<a href="${repo}/blob/v0.5.3/skills/watch/UPSTREAM_LICENSE">Upstream MIT license (Bradley Bonanno)</a>`);
-    links.push(`<a href="${repo}/blob/v0.5.3/skills/watch/THIRD_PARTY_NOTICES.md">Watch third-party notice</a>`);
+    links.push(`<a href="${repo}/blob/main/skills/watch/UPSTREAM_LICENSE">Upstream MIT license (Bradley Bonanno)</a>`);
+    links.push(`<a href="${repo}/blob/main/skills/watch/THIRD_PARTY_NOTICES.md">Watch third-party notice</a>`);
   }
-  links.push(`<a href="${repo}/blob/v0.5.3/THIRD_PARTY_NOTICES.md">Collection third-party notices</a>`);
+  links.push(`<a href="${repo}/blob/main/THIRD_PARTY_NOTICES.md">Collection third-party notices</a>`);
   return links;
 }
+
 
 function skillBody(skill, model) {
   const page = pageFor(skill.name);
@@ -360,10 +405,25 @@ ${alias}
 <h2>When to use it</h2>
 <p>${esc(skill.when)}</p>
 <h2>A fictional example</h2>
-<p>Example Practice is made up. Do not paste a real client, employee, or firm record.</p>
-${copyBlock("example-text", "Copy example", skill.example)}
-<h3>What to look for</h3>
+<p>Example Practice is made up. Do not paste a real client, employee, or firm record. Do not paste or upload health records, Social Security numbers, card numbers or passwords.</p>
+<div class="toolbar">
+<button type="button" class="copy" data-copy-bundle="${esc(skill.name)}" data-example="example-text">Copy skill + fictional example</button>
+<button type="button" class="copy secondary" data-copy="example-text">Copy example</button>
+<span class="copy-status" id="skill-plus-example-status" role="status"></span>
+<span class="copy-status" id="example-text-status" role="status"></span>
+</div>
+<pre id="example-text" class="prompt">${esc(skill.example)}</pre>
+<p class="fine">The combined copy includes the skill file from this site and the fictional example. If copy is blocked, open <a href=".well-known/agent-skills/${esc(skill.name)}/SKILL.md">the skill file</a> and paste the example below it.</p>
+<div class="preview">
+<div>
+<h3>Sample input</h3>
+<pre class="prompt">${esc(skill.example)}</pre>
+</div>
+<div>
+<h3>What good output looks like</h3>
 <ul>${look}</ul>
+</div>
+</div>
 <p>Check the answer you actually get. This page does not promise that every assistant will do this.</p>
 <h2>What it will not do</h2>
 <ul>${wont}</ul>
@@ -411,7 +471,7 @@ function skillJsonLd(skill) {
         name: skill.name,
         description: skill.description,
         url,
-        codeRepository: `${repo}/tree/v${skill.version}/skills/${skill.name}`,
+        codeRepository: `${repo}/tree/main/skills/${skill.name}`,
         programmingLanguage: "Markdown",
         license: "https://opensource.org/licenses/MIT",
         version: skill.version,
@@ -517,6 +577,8 @@ ${rows(model.grouped.get(group.id))}
 </section>
 <section class="section" id="skills">
 <h2>What you get</h2>
+<p class="fine"><a href="for-firms.html">Firm rollout and safety</a></p>
+${catalogFilter()}
 ${list}
 </section>
 <section class="section faq" id="faq">
@@ -568,17 +630,11 @@ ${faqHtml}
 }
 
 function skillsPage(model) {
-  const filter = `<div class="filter-row">
-<label for="skill-filter">Filter skills</label>
-<input id="skill-filter" type="search" placeholder="Type a task, such as meeting or handoff" autocomplete="off">
-</div>
-<p id="filter-status" role="status" class="fine"></p>
-`;
   const blocks = model.groups.map((group) => groupBlock(group, model.grouped.get(group.id), true)).join("\n");
   const body = `<p class="crumbs"><a href="./">Law Firm Skills</a></p>
 <h1>Skills for lawyers and law firm owners</h1>
 <p class="lead">${model.skillCount} skills, one line each. Open one to read what it does and copy an example. <a href="./#install">Install them all with one line</a>.</p>
-${filter}
+${catalogFilter()}
 <div class="chips" style="margin-bottom:18px">
 ${model.groups.map((group) => `<a class="chip" href="#${group.id}">${esc(group.title)}</a>`).join("")}
 </div>
@@ -610,6 +666,8 @@ ${blocks}
 }
 
 function movedPage(name) {
+  const dest = movedDestinations[name] || { href: "./", label: "Law Firm Skills home page" };
+  const canonical = dest.href === "./" ? `${origin}/` : `${origin}/${dest.href}`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -617,19 +675,57 @@ function movedPage(name) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moved | Law Firm Skills</title>
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=./">
-<link rel="canonical" href="${origin}/">
-<meta property="og:url" content="${origin}/">
+<meta http-equiv="refresh" content="0; url=${dest.href}">
+<link rel="canonical" href="${canonical}">
+<meta property="og:url" content="${canonical}">
 <link rel="stylesheet" href="styles.css">
+<link rel="icon" href="favicon.ico" sizes="any">
 </head>
 <body>
 <main class="wrap">
 <h1>This page moved</h1>
-<p>${esc(name)}.html is now part of the <a href="./">Law Firm Skills home page</a>.</p>
+<p>${esc(name)}.html is now part of the <a href="${dest.href}">${esc(dest.label)}</a>.</p>
 </main>
 </body>
 </html>
 `;
+}
+
+function forFirmsPage() {
+  const body = `<article class="prose">
+<p class="crumbs"><a href="./">Law Firm Skills</a></p>
+<h1>Firm Rollout and Safety Guide</h1>
+<p class="lead">A plain-language guide for managing partners, firm administrators, and legal ops staff.</p>
+<p>${esc(publisherLine)}</p>
+<p>${esc(reviewLine)}</p>
+<h2>MIT open-source license</h2>
+<p>Law Firm Skills is free to use, change, and share under the <a href="${repo}/blob/main/LICENSE">MIT License</a>. Keep the copyright and permission notices if you redistribute the files. The license does not make the output legal advice.</p>
+<h2>Zero tracking and zero data collection</h2>
+<p>This website is static GitHub Pages. It sets no cookies, uses no local storage, and runs no analytics or advertising scripts. The project does not collect the prompts, files, or results you use with these skills. Your AI host still processes what you paste under its own policy. Read the <a href="privacy.html">privacy notice</a>.</p>
+<h2>Sensitive-data rules</h2>
+<p>Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first. Do not paste a real client, employee, or firm record into a public chat or a trial. Use the fictional Example Practice prompts on each skill page. If sensitive data appears anyway, do not repeat it. Say which kind you saw and continue without it.</p>
+<h2>California and ABA attorney-review posture</h2>
+<p>Treat every draft as AI-generated work product for a lawyer to review. California lawyers, and lawyers following ABA competence guidance on technology, still need a licensed attorney to review the output before anyone relies on it. These skills do not establish current law, calculate legal deadlines, or replace required legal, financial, or personnel review.</p>
+<p>${esc(reviewLine)}</p>
+<h2>10-minute fictional-data staff pilot</h2>
+<ol class="steps">
+<li>Pick one skill, such as <a href="morning.html">morning</a> or <a href="decide.html">decide</a>.</li>
+<li>Open the skill page and read the fictional example. Confirm it uses Example Practice only.</li>
+<li>Use Copy skill + fictional example, then paste that text into Claude, ChatGPT, Gemini, or Grok.</li>
+<li>Compare the answer with What good output looks like. Check that unapproved sends stay unsent and missing proof stays unverified.</li>
+<li>Confirm nobody pasted health records, Social Security numbers, card numbers, passwords, or a real client file.</li>
+<li>Have a licensed attorney review the draft before anyone relies on it.</li>
+<li>If the trial is useful, install only the skills the firm needs. Do not connect a live mailbox for the first pilot.</li>
+<li>Write down what staff may paste, who reviews output, and who may approve a later live-system trial.</li>
+</ol>
+<p>Start with the catalog on the <a href="./">home page</a> or the <a href="skills.html">skills page</a>. Solo lawyers can use the same fictional trial.</p>
+</article>`;
+  return layout({
+    path: "for-firms.html",
+    title: "Firm Rollout and Safety Guide | Law Firm Skills",
+    description: "How a law firm can pilot Law Firm Skills with fictional data, MIT terms, and attorney review. By Sam Mollaei.",
+    body
+  });
 }
 
 function privacyPage() {
@@ -744,12 +840,17 @@ function buildModel() {
   const groupTitle = new Map(groups.map((group) => [group.id, group.title]));
   const skills = catalog.skills.map((entry) => {
     const disk = byFolder.get(entry.name);
+    if (!Array.isArray(entry.roles) || !entry.roles.length) throw new Error(`${entry.name} needs roles`);
+    for (const role of entry.roles) if (!allowedRoles.has(role)) throw new Error(`${entry.name} has unknown role ${role}`);
+    if (!Number.isInteger(entry.estimated_minutes) || entry.estimated_minutes < 1) throw new Error(`${entry.name} needs estimated_minutes`);
+    if (!entry.example) throw new Error(`${entry.name} needs a fictional example`);
     return {
       ...entry,
       line: lines[entry.name],
       description: disk.description,
       version: disk.version,
       license: disk.license,
+      skillText: disk.text,
       groupTitle: groupTitle.get(entry.category)
     };
   });
@@ -839,7 +940,11 @@ function skillsJson(model) {
       skill_md: `${origin}/.well-known/agent-skills/${skill.name}/SKILL.md`,
       source: skillBlob(skill.name, "SKILL.md"),
       version: skill.version,
-      updated: model.packageDocumented
+      updated: model.packageDocumented,
+      roles: skill.roles,
+      estimated_minutes: skill.estimated_minutes,
+      has_fictional_example: true,
+      sensitive_data_warning: true
     }))
   };
   return `${JSON.stringify(body, null, 2)}\n`;
@@ -876,7 +981,10 @@ function llmsText(model, full) {
     "",
     `- [Home](${origin}/): free AI skills to run, manage and grow a law firm`,
     `- [Skills](${origin}/skills.html): the catalog`,
+    `- [Firm Rollout and Safety Guide](${origin}/for-firms.html): MIT license, no tracking, sensitive-data rules, attorney review, and a fictional-data staff pilot`,
     `- [Set up](${origin}/SKILL.md): the file an agent follows to install every skill`,
+    `- [Agent card](${origin}/.well-known/agent-card.json)`,
+    `- [RSS](${origin}/rss.xml)`,
     `- [Install guide](${origin}/installation.md)`,
     `- [Compatibility](${origin}/compatibility.md)`,
     `- [Privacy](${origin}/privacy.html)`,
@@ -906,12 +1014,15 @@ function sitemap(model) {
       .filter((path) => path.startsWith("docs/") && path !== "docs/index.html" && (path.endsWith(".html") || path.endsWith(".md")) && !path.includes("/.well-known/") && !path.startsWith("docs/_data/") && !movedPages.some((name) => path === `docs/${name}.html`) && path !== "docs/SKILL.md")
       .map((path) => [path.slice(5), path.startsWith("docs/privacy.") ? "2026-12-17" : model.siteUpdated]),
     ["installation.md", "2026-12-17"],
-    ["compatibility.md", model.packageDocumented],
+    ["compatibility.md", "2026-12-20"],
     ["configuration.md", model.packageDocumented],
     ["releases.md", model.packageDocumented],
     ["skills.json", model.siteUpdated],
     ["llms.txt", model.siteUpdated],
-    ["llms-full.txt", model.siteUpdated]
+    ["llms-full.txt", model.siteUpdated],
+    ["rss.xml", model.siteUpdated],
+    [".well-known/agent-card.json", model.siteUpdated],
+    [".well-known/agent-skills/index.json", model.siteUpdated]
   ];
   const seen = new Set();
   const urls = [];
@@ -935,6 +1046,8 @@ ${model.skillCount} skills for lawyers and law firm owners. Install in Claude Co
 In your agent's chat, send:
 
     ${setupLine}
+
+Firm rollout and safety: ${origin}/for-firms.html
 
 ## What you get
 
@@ -1072,6 +1185,62 @@ ${publisherLine}
 `;
 }
 
+function rfc822(iso) {
+  const [year, month, day] = iso.split("-").map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day, 12, 0, 0));
+  return date.toUTCString().replace("GMT", "+0000");
+}
+
+function rssFeed(model) {
+  const items = [
+    {
+      title: "Firm Rollout and Safety Guide",
+      link: `${origin}/for-firms.html`,
+      description: "How a law firm can pilot Law Firm Skills with fictional data, MIT terms, and attorney review."
+    },
+    ...model.skills.map((skill) => ({
+      title: `${skill.title} (/${skill.name})`,
+      link: `${origin}/${pageFor(skill.name)}`,
+      description: skill.description
+    }))
+  ];
+  const body = items.map((item) => `    <item>
+      <title>${esc(item.title)}</title>
+      <link>${item.link}</link>
+      <guid>${item.link}</guid>
+      <pubDate>${rfc822(model.siteUpdated)}</pubDate>
+      <description>${esc(item.description)}</description>
+    </item>`).join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Law Firm Skills</title>
+    <link>${origin}/</link>
+    <description>Free AI skills for lawyers and law firm owners, published by Sam Mollaei. Not legal advice.</description>
+    <language>en-us</language>
+    <lastBuildDate>${rfc822(model.siteUpdated)}</lastBuildDate>
+${body}
+  </channel>
+</rss>
+`;
+}
+
+function agentCard(model) {
+  return `${JSON.stringify({
+    name: "Law Firm Skills",
+    publisher: "Sam Mollaei",
+    license: "MIT",
+    version: model.version,
+    url: `${origin}/`,
+    description: "Free AI skills for lawyers and law firm owners. Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.",
+    llms_txt: `${origin}/llms.txt`,
+    llms_full_txt: `${origin}/llms-full.txt`,
+    skills_json: `${origin}/skills.json`,
+    agent_skills_index: `${origin}/.well-known/agent-skills/index.json`,
+    rss: `${origin}/rss.xml`
+  }, null, 2)}\n`;
+}
+
 function build() {
   const model = buildModel();
   navModel = model;
@@ -1085,6 +1254,8 @@ function build() {
   put("docs/skills.html", skillsPage(model));
   put("docs/skills.md", `# Skills\n\n${model.skillCount} skills.\n\n${model.skills.map((skill) => `- [/${skill.name}](${origin}/${pageFor(skill.name)}) - ${skill.line}`).join("\n")}\n`);
   for (const name of movedPages) put(`docs/${name}.html`, movedPage(name));
+  put("docs/for-firms.html", forFirmsPage());
+  put("docs/for-firms.md", proseMarkdown("Firm Rollout and Safety Guide", forFirmsPage()));
   put("docs/SKILL.md", setupSkill(model));
   for (const skill of model.skills) {
     const page = pageFor(skill.name);
@@ -1115,9 +1286,12 @@ function build() {
   put("docs/llms.txt", llmsText(model, false));
   put("docs/llms-full.txt", llmsText(model, true));
   put("docs/.well-known/agent-skills/index.json", discoveryIndex(model.loaded));
+  put("docs/.well-known/agent-card.json", agentCard(model));
+  put("docs/rss.xml", rssFeed(model));
   publishSkillCopies(model.loaded);
   putBytes("docs/icon.svg", readFileSync(join(root, "assets/icon.svg")));
   const iconPng = readFileSync(join(root, "assets/icon.png"));
+  putBytes("docs/favicon.ico", pngToIco(iconPng));
   putBytes("docs/icon.png", iconPng);
   putBytes("docs/assets/icon.png", iconPng);
   for (const name of ["daily-plan.png", "meeting-next-steps.png", "skill-catalog.png"]) {
@@ -1310,6 +1484,53 @@ function assertSite(model) {
     if (!body.equals(source)) fail(`listing image mismatch: ${name}`);
     if (body.length > 256 * 1024) fail(`listing image over 256 KiB: ${name}`);
   }
+  const favicon = files.get("docs/favicon.ico");
+  const faviconBuf = Buffer.isBuffer(favicon) ? favicon : Buffer.from(favicon || "");
+  const expectedFavicon = pngToIco(readFileSync(join(root, "assets/icon.png")));
+  if (!faviconBuf.equals(expectedFavicon)) fail("favicon.ico does not match the generated icon");
+  if (faviconBuf.length < 22 || faviconBuf.readUInt16LE(2) !== 1) fail("favicon.ico is not a valid icon");
+  if (!home.includes('id="skill-filter"') || !home.includes('data-role="solo"') || !home.includes("for-firms.html")) {
+    fail("home page is missing search, role filters, or the firm guide link");
+  }
+  const skillsHtml = files.get("docs/skills.html");
+  if (!skillsHtml.includes('id="skill-filter"') || !skillsHtml.includes('data-role="staff"')) fail("skills.html is missing search or role filters");
+  for (const skill of model.skills) {
+    const page = files.get(`docs/${pageFor(skill.name)}`);
+    const sourceUrl = `${repo}/blob/main/skills/${skill.name}/SKILL.md`;
+    if (!page.includes(`href="${sourceUrl}"`)) fail(`${skill.name} GitHub source link must point to main`);
+    if (page.includes(`/blob/v0.5.3/skills/${skill.name}/`)) fail(`${skill.name} still has a v0.5.3 source blob link`);
+    if (!page.includes("Copy skill + fictional example")) fail(`${skill.name} is missing the combined copy button`);
+    if (!page.includes("Sample input") || !page.includes("What good output looks like")) fail(`${skill.name} is missing the sample preview`);
+    if (!page.includes('data-copy="example-text"')) fail(`${skill.name} is missing Copy example`);
+  }
+  for (const skill of catalog.skills) {
+    const expected = `${repo}/blob/main/skills/${skill.name}/SKILL.md`;
+    if (skill.source !== expected) fail(`skills.json source for ${skill.name} must point to main`);
+    if (!Array.isArray(skill.roles) || !skill.roles.length) fail(`skills.json roles missing for ${skill.name}`);
+    if (!Number.isInteger(skill.estimated_minutes)) fail(`skills.json estimated_minutes missing for ${skill.name}`);
+    if (skill.has_fictional_example !== true) fail(`skills.json has_fictional_example missing for ${skill.name}`);
+    if (skill.sensitive_data_warning !== true) fail(`skills.json sensitive_data_warning missing for ${skill.name}`);
+  }
+  const firms = files.get("docs/for-firms.html");
+  for (const phrase of ["MIT License", "sets no cookies", "health records, Social Security numbers, card numbers or passwords", reviewLine, "10-minute fictional-data staff pilot"]) {
+    if (!firms.includes(phrase)) fail(`for-firms.html missing: ${phrase}`);
+  }
+  if (!files.get("docs/for-firm-owners.html").includes("for-firms.html")) fail("for-firm-owners.html must redirect to for-firms.html");
+  if (!files.get("docs/for-staff.html").includes("for-firms.html")) fail("for-staff.html must redirect to for-firms.html");
+  if (!files.get("docs/for-solo-lawyers.html").includes('url=./')) fail("for-solo-lawyers.html must keep working");
+  const card = JSON.parse(files.get("docs/.well-known/agent-card.json"));
+  for (const key of ["llms_txt", "llms_full_txt", "skills_json", "agent_skills_index"]) {
+    if (!card[key]) fail(`agent-card.json missing ${key}`);
+  }
+  const rss = files.get("docs/rss.xml");
+  if (!rss.includes("<rss version=\"2.0\">") || !rss.includes(`${origin}/morning.html`) || !rss.includes(`${origin}/for-firms.html`)) fail("rss.xml is incomplete");
+  const sitemapXml = files.get("docs/sitemap.xml");
+  if (!sitemapXml.includes(`${origin}/for-firms.html`)) fail("sitemap is missing for-firms.html");
+  if (!sitemapXml.includes(`<lastmod>${model.siteUpdated}</lastmod>`)) fail("sitemap lastmod is stale");
+  for (const [path, body] of files) {
+    if (typeof body === "string" && /lawve/i.test(body)) fail(`${path} mentions Lawve`);
+  }
+  if (/lawve/i.test(readme)) fail("README mentions Lawve");
 }
 
 function flush() {

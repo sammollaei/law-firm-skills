@@ -1,0 +1,13 @@
+{
+  "name": "Law Firm Skills",
+  "publisher": "Sam Mollaei",
+  "license": "MIT",
+  "version": "0.5.3",
+  "url": "https://lawfirmskills.com/",
+  "description": "Free AI skills for lawyers and law firm owners. Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.",
+  "llms_txt": "https://lawfirmskills.com/llms.txt",
+  "llms_full_txt": "https://lawfirmskills.com/llms-full.txt",
+  "skills_json": "https://lawfirmskills.com/skills.json",
+  "agent_skills_index": "https://lawfirmskills.com/.well-known/agent-skills/index.json",
+  "rss": "https://lawfirmskills.com/rss.xml"
+}

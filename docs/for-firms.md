@@ -1,0 +1,128 @@
+# Firm Rollout and Safety Guide
+
+Firm Rollout and Safety Guide | Law Firm Skills
+
+Skip to content
+
+Law Firm Skills
+
+Skills
+
+Run the day
+
+- /morning (morning.html)
+
+- /email (email.html)
+
+- /todoist (todoist.html)
+
+- /meeting-prep (meeting.html)
+
+- /meeting (meeting-review.html)
+
+- /follow-up (follow-up.html)
+
+Manage the firm
+
+- /handoff (handoff.html)
+
+- /playbook (playbook.html)
+
+- /evaluate-team (evaluate-team.html)
+
+- /fix (fix.html)
+
+- /verify (verify.html)
+
+- /law-firm-build (law-firm-build.html)
+
+Grow the firm
+
+- /decide (decide.html)
+
+- /next (next.html)
+
+- /blind-spot (blind-spot.html)
+
+- /scale-plan (scale-plan.html)
+
+- /profit-plan (profit-plan.html)
+
+- /ship-or-kill (ship-or-kill.html)
+
+- /weekend (weekend.html)
+
+- /learn-from-the-best (learn-from-the-best.html)
+
+Stay informed
+
+- /watch (watch.html)
+
+- /link-review (link-review.html)
+
+- /friday (friday.html)
+
+Start here
+
+- /law-firm-setup (law-firm-setup.html)
+
+All 24 skills on one page
+
+For firms (for-firms.html)
+GitHub (https://github.com/sammollaei/law-firm-skills)
+
+Law Firm Skills (./)
+# Firm Rollout and Safety Guide
+
+A plain-language guide for managing partners, firm administrators, and legal ops staff.
+Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.
+Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.
+
+## MIT open-source license
+
+Law Firm Skills is free to use, change, and share under the MIT License (https://github.com/sammollaei/law-firm-skills/blob/main/LICENSE). Keep the copyright and permission notices if you redistribute the files. The license does not make the output legal advice.
+
+## Zero tracking and zero data collection
+
+This website is static GitHub Pages. It sets no cookies, uses no local storage, and runs no analytics or advertising scripts. The project does not collect the prompts, files, or results you use with these skills. Your AI host still processes what you paste under its own policy. Read the privacy notice (privacy.html).
+
+## Sensitive-data rules
+
+Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first. Do not paste a real client, employee, or firm record into a public chat or a trial. Use the fictional Example Practice prompts on each skill page. If sensitive data appears anyway, do not repeat it. Say which kind you saw and continue without it.
+
+## California and ABA attorney-review posture
+
+Treat every draft as AI-generated work product for a lawyer to review. California lawyers, and lawyers following ABA competence guidance on technology, still need a licensed attorney to review the output before anyone relies on it. These skills do not establish current law, calculate legal deadlines, or replace required legal, financial, or personnel review.
+Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.
+
+## 10-minute fictional-data staff pilot
+
+- Pick one skill, such as morning (morning.html) or decide (decide.html).
+
+- Open the skill page and read the fictional example. Confirm it uses Example Practice only.
+
+- Use Copy skill + fictional example, then paste that text into Claude, ChatGPT, Gemini, or Grok.
+
+- Compare the answer with What good output looks like. Check that unapproved sends stay unsent and missing proof stays unverified.
+
+- Confirm nobody pasted health records, Social Security numbers, card numbers, passwords, or a real client file.
+
+- Have a licensed attorney review the draft before anyone relies on it.
+
+- If the trial is useful, install only the skills the firm needs. Do not connect a live mailbox for the first pilot.
+
+- Write down what staff may paste, who reviews output, and who may approve a later live-system trial.
+
+Start with the catalog on the home page (./) or the skills page (skills.html). Solo lawyers can use the same fictional trial.
+
+Skills (skills.html)
+For firms (for-firms.html)
+GitHub (https://github.com/sammollaei/law-firm-skills)
+Changelog (releases.md)
+Compatibility (compatibility.md)
+Privacy (privacy.html)
+Terms (terms.html)
+Support (support.html)
+
+Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services. More from Sam at ai.tovlaw.com (https://ai.tovlaw.com/).
+Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.

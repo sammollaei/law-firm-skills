@@ -108,8 +108,24 @@ p { margin: 0 0 16px; text-wrap: pretty; }
 .byline img { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: var(--tint); box-shadow: 0 0 0 1px #d2d2d7; }
 .byline:hover { color: #0071e3; }
 .byline:hover span { text-decoration: underline; text-underline-offset: 3px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
-.chip, .chips a, .chips span { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 14px; border-radius: 980px; background: var(--tint); color: var(--muted); font-size: var(--t-sm); text-decoration: none; }
+.chips, .role-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.chip, .chips a, .chips span, .role-filters .chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 14px;
+  border-radius: 980px;
+  background: var(--tint);
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--t-sm);
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.role-filters .chip[aria-pressed="true"] { background: #1d1d1f; color: #fff; }
+.preview { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+.preview h3 { font-size: var(--t-body); }
 .btn, button.copy {
   display: inline-flex;
   align-items: center;
@@ -226,6 +242,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-si
   .menu-groups { columns: 2; column-gap: 20px; }
   .menu-group a { min-height: 44px; }
   .menu-panel { padding: 20px 20px 8px; }
+  .preview { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
