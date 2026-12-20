@@ -9,5 +9,14 @@
   "llms_full_txt": "https://lawfirmskills.com/llms-full.txt",
   "skills_json": "https://lawfirmskills.com/skills.json",
   "agent_skills_index": "https://lawfirmskills.com/.well-known/agent-skills/index.json",
-  "rss": "https://lawfirmskills.com/rss.xml"
+  "rss": "https://lawfirmskills.com/rss.xml",
+  "mcp": "https://mcp.lawfirmskills.com/mcp",
+  "mcp_auth": "none",
+  "mcp_read_only": true,
+  "mcp_tools": [
+    "search_skills",
+    "get_skill",
+    "get_fictional_example",
+    "list_by_role"
+  ]
 }

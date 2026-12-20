@@ -18,6 +18,7 @@ const claudeDirectoryUrl = "https://claude.ai/plugins/id/a10bbf08-96a3-4bcc-8512
 const claudeDirectoryNote = "Listed in the Claude plugin directory (community listing, v0.5.8, December 15, 2026)";
 const chatgptDirectoryUrl = "https://chatgpt.com/plugins/plugins_6ad1533246a0819190283c8bc840e288";
 const chatgptDirectoryNote = "Listed in the ChatGPT plugin directory (v0.5.3, December 17, 2026)";
+const mcpUrl = "https://mcp.lawfirmskills.com/mcp";
 
 function directoryListingsHtml() {
   return `<a href="${claudeDirectoryUrl}">Listed in the Claude plugin directory</a> (community listing, v0.5.8, December 15, 2026). <a href="${chatgptDirectoryUrl}">Listed in the ChatGPT plugin directory</a> (v0.5.3, December 17, 2026).`;
@@ -584,6 +585,10 @@ ${list}
 <section class="section faq" id="faq">
 <h2>Questions</h2>
 ${faqHtml}
+</section>
+<section class="section" id="mcp">
+<h2>Look up a skill without installing</h2>
+<p>Agents that can add a remote MCP server can use <a href="${mcpUrl}"><code>${mcpUrl}</code></a>. No login and no API key. The server is read-only and returns the public skill catalog. It exposes four tools: <code>search_skills</code>, <code>get_skill</code>, <code>get_fictional_example</code>, and <code>list_by_role</code>. It does not receive client files or private data. This lookup is optional. To start in about 10 minutes, send the install line above or open one skill and copy its fictional example. <a href="installation.md#connect-the-read-only-mcp-catalog">Connection steps</a>. <a href="privacy.html">Privacy</a>.</p>
 </section>`;
   const graph = {
     "@context": "https://schema.org",
@@ -643,7 +648,7 @@ ${blocks}
   return layout({
     path: "skills.html",
     title: "Skills | Law Firm Skills",
-    description: `Browse ${model.workflowCount} free workflows for lawyers and law firm owners, plus law-firm-setup. Published by Sam Mollaei. Not legal advice.`,
+    description: `Browse ${model.skillCount} free skills for lawyers and law firm owners. Published by Sam Mollaei. Not legal advice.`,
     jsonld: jsonScript({
       "@context": "https://schema.org",
       "@type": "CollectionPage",
@@ -652,8 +657,8 @@ ${blocks}
       publisher: person(),
       mainEntity: {
         "@type": "ItemList",
-        numberOfItems: model.workflowCount,
-        itemListElement: model.workflows.map((skill, index) => ({
+        numberOfItems: model.skillCount,
+        itemListElement: model.skills.map((skill, index) => ({
           "@type": "ListItem",
           position: index + 1,
           name: skill.title,
@@ -746,7 +751,7 @@ function privacyPage() {
 <h2>Website and installation</h2>
 <p>This static website is hosted by GitHub Pages. It contains no project analytics, advertising scripts, forms, or cookies set by this project. GitHub receives ordinary web requests and handles them under its own privacy policy. Downloads and repository activity are also hosted by GitHub. The optional skills CLI installer is a separate third-party tool that reports install telemetry by default; its supported opt-out is DISABLE_TELEMETRY=1 or DO_NOT_TRACK=1. Manual ZIP downloads do not run that installer.</p>
 <h2>Optional remote MCP server</h2>
-<p>This repository includes source for an optional remote MCP server designed to serve at mcp.lawfirmskills.com after it is deployed. The server is zero-login and read-only. It is stateless: it stores no prompts, no client files, no cookies, and no account records. It returns published skill catalog data and SKILL.md text so a lawyer or agent can look up a workflow or try a fictional example. Using that server is optional. Installing the skills or visiting this website does not require it.</p>
+<p>This repository includes source for an optional remote MCP server at <a href="${mcpUrl}">${mcpUrl}</a>. The server is zero-login and read-only. It is stateless: it stores no prompts, no client files, no cookies, and no account records. It returns published skill catalog data and SKILL.md text so a lawyer or agent can look up a workflow or try a fictional example. Using that server is optional. Installing the skills or visiting this website does not require it.</p>
 <p>When the optional MCP server is used, it runs on Cloudflare Workers. Cloudflare processes standard HTTP request metadata for that request, such as IP address and request headers, under Cloudflare's own policies. Sam Mollaei does not receive a stored copy of MCP prompts or client documents from this Worker. This website, lawfirmskills.com, remains static GitHub Pages with zero tracking.</p>
 <h2>Support</h2>
 <p>GitHub issues for this public project are public. Share a fictional reproduction, platform version, and error message with sensitive details removed. Do not post client records, personal information, credentials, or actual financial data. Public support content is handled by GitHub under its policies and can be read by the maintainer and others. This package does not maintain a separate user-data database.</p>
@@ -957,7 +962,7 @@ function llmsText(model, full) {
   const lines = [
     "# Law Firm Skills",
     "",
-    `> Free, open-source AI skills for lawyers and law firm owners. ${model.workflowCount} workflows plus the law-firm-setup skill. Release v${model.version}.`,
+    `> Free, open-source AI skills for lawyers and law firm owners. ${model.skillCount} skills. Release v${model.version}.`,
     "",
     publisherLine,
     "",
@@ -977,6 +982,8 @@ function llmsText(model, full) {
     `Install: in an agent that can run shell commands, send "${setupLine}". The file ${origin}/SKILL.md holds the steps.`,
     `Manual install: ${installAll}`,
     telemetry,
+    `MCP: ${mcpUrl}`,
+    "Zero-auth, read-only public skill catalog. No login and no API key. Tools: search_skills, get_skill, get_fictional_example, list_by_role. No client files or private data.",
     "",
     "The file .well-known/agent-skills/index.json supports the draft Agent Skills discovery format, version 0.2.0. This site does not claim that a particular assistant uses it.",
     "",
@@ -989,6 +996,7 @@ function llmsText(model, full) {
     `- [Agent card](${origin}/.well-known/agent-card.json)`,
     `- [RSS](${origin}/rss.xml)`,
     `- [Install guide](${origin}/installation.md)`,
+    `- [MCP](${mcpUrl}): zero-auth, read-only public skill catalog`,
     `- [Compatibility](${origin}/compatibility.md)`,
     `- [Privacy](${origin}/privacy.html)`,
     `- [Terms](${origin}/terms.html)`,
@@ -1016,7 +1024,7 @@ function sitemap(model) {
     ...[...files.keys()]
       .filter((path) => path.startsWith("docs/") && path !== "docs/index.html" && (path.endsWith(".html") || path.endsWith(".md")) && !path.includes("/.well-known/") && !path.startsWith("docs/_data/") && !movedPages.some((name) => path === `docs/${name}.html`) && path !== "docs/SKILL.md")
       .map((path) => [path.slice(5), path.startsWith("docs/privacy.") ? "2026-12-20" : model.siteUpdated]),
-    ["installation.md", "2026-12-17"],
+    ["installation.md", "2026-12-20"],
     ["compatibility.md", "2026-12-20"],
     ["configuration.md", model.packageDocumented],
     ["releases.md", model.packageDocumented],
@@ -1051,6 +1059,9 @@ In your agent's chat, send:
     ${setupLine}
 
 Firm rollout and safety: ${origin}/for-firms.html
+
+Optional read-only MCP catalog: ${mcpUrl}
+No login and no API key. Tools: search_skills, get_skill, get_fictional_example, list_by_role. No client files or private data. Connection steps: ${origin}/installation.md#connect-the-read-only-mcp-catalog
 
 ## What you get
 
@@ -1240,7 +1251,11 @@ function agentCard(model) {
     llms_full_txt: `${origin}/llms-full.txt`,
     skills_json: `${origin}/skills.json`,
     agent_skills_index: `${origin}/.well-known/agent-skills/index.json`,
-    rss: `${origin}/rss.xml`
+    rss: `${origin}/rss.xml`,
+    mcp: mcpUrl,
+    mcp_auth: "none",
+    mcp_read_only: true,
+    mcp_tools: ["search_skills", "get_skill", "get_fictional_example", "list_by_role"]
   }, null, 2)}\n`;
 }
 
@@ -1334,7 +1349,8 @@ function assertSite(model) {
   }
   const homeMain = home.slice(home.indexOf("<main"), home.indexOf("</main>"));
   const homeWords = homeMain.replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
-  if (homeWords > 700) fail(`home page is ${homeWords} words, over 700`);
+  if (homeWords > 780) fail(`home page is ${homeWords} words, over 780`);
+  if (!home.includes(mcpUrl) || !home.includes("search_skills") || !home.includes("get_fictional_example")) fail("home page is missing the read-only MCP catalog");
   for (const skill of model.skills) if (!home.includes(`/${skill.name}</code>`)) fail(`home is missing /${skill.name}`);
   const setup = files.get("docs/SKILL.md");
   for (const skill of model.skills) if (!setup.includes(skill.name)) fail(`SKILL.md is missing ${skill.name}`);
@@ -1388,6 +1404,7 @@ function assertSite(model) {
     "Updated December 20, 2026",
     "<h2>Optional remote MCP server</h2>",
     "mcp.lawfirmskills.com",
+    mcpUrl,
     "zero-login and read-only",
     "stores no prompts, no client files, no cookies, and no account records",
     "Cloudflare processes standard HTTP request metadata",
@@ -1467,6 +1484,11 @@ function assertSite(model) {
   }
   const llms = files.get("docs/llms.txt");
   for (const skill of model.skills) if (!llms.includes(`](${origin}/.well-known/agent-skills/${skill.name}/SKILL.md)`)) fail(`llms.txt missing ${skill.name}`);
+  if (!llms.includes(`${model.skillCount} skills`) || llms.includes("23 workflows plus the law-firm-setup skill")) fail("llms.txt catalog count is stale");
+  if (!llms.includes(mcpUrl)) fail("llms.txt is missing the MCP endpoint");
+  const llmsFull = files.get("docs/llms-full.txt");
+  if (!llmsFull.includes(`${model.skillCount} skills`) || llmsFull.includes("23 workflows plus the law-firm-setup skill")) fail("llms-full.txt catalog count is stale");
+  if (!llmsFull.includes(mcpUrl)) fail("llms-full.txt is missing the MCP endpoint");
   const index = JSON.parse(files.get("docs/.well-known/agent-skills/index.json"));
   if (index.skills.length !== model.skillCount) fail("discovery index count");
   for (const entry of index.skills) {
@@ -1503,6 +1525,8 @@ function assertSite(model) {
   }
   const skillsHtml = files.get("docs/skills.html");
   if (!skillsHtml.includes('id="skill-filter"') || !skillsHtml.includes('data-role="staff"')) fail("skills.html is missing search or role filters");
+  if (!skillsHtml.includes(`Browse ${model.skillCount} free skills`) || !skillsHtml.includes(`"numberOfItems":${model.skillCount}`)) fail("skills.html catalog metadata must count every skill");
+  if (skillsHtml.includes("Browse 23 free workflows") || skillsHtml.includes('"numberOfItems":23')) fail("skills.html still has a stale 23-skill catalog count");
   for (const skill of model.skills) {
     const page = files.get(`docs/${pageFor(skill.name)}`);
     const sourceUrl = `${repo}/blob/main/skills/${skill.name}/SKILL.md`;
@@ -1531,6 +1555,9 @@ function assertSite(model) {
   for (const key of ["llms_txt", "llms_full_txt", "skills_json", "agent_skills_index"]) {
     if (!card[key]) fail(`agent-card.json missing ${key}`);
   }
+  if (card.mcp !== mcpUrl || card.mcp_auth !== "none" || card.mcp_read_only !== true) fail("agent-card.json must advertise the zero-auth read-only MCP endpoint");
+  const installation = readFileSync(join(root, "docs/installation.md"), "utf8");
+  if (!installation.includes(mcpUrl) || !installation.includes("search_skills") || !installation.includes("No login and no API key")) fail("installation.md is missing the read-only MCP connection steps");
   const rss = files.get("docs/rss.xml");
   if (!rss.includes("<rss version=\"2.0\">") || !rss.includes(`${origin}/morning.html`) || !rss.includes(`${origin}/for-firms.html`)) fail("rss.xml is incomplete");
   const sitemapXml = files.get("docs/sitemap.xml");
