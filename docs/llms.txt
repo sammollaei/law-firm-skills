@@ -1,6 +1,6 @@
 # Law Firm Skills
 
-> Free, open-source AI skills for lawyers and law firm owners. 23 workflows plus the law-firm-setup skill. Release v0.5.3.
+> Free, open-source AI skills for lawyers and law firm owners. 24 skills. Release v0.5.3.
 
 Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.
 
@@ -20,6 +20,8 @@ License: MIT
 Install: in an agent that can run shell commands, send "set up https://lawfirmskills.com/SKILL.md". The file https://lawfirmskills.com/SKILL.md holds the steps.
 Manual install: npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill blind-spot decide email evaluate-team fix follow-up friday handoff law-firm-build law-firm-setup learn-from-the-best link-review meeting meeting-prep morning next playbook profit-plan scale-plan ship-or-kill todoist verify watch weekend --agent claude-code codex --copy
 The skills CLI reports anonymous install telemetry unless you set DISABLE_TELEMETRY=1 or DO_NOT_TRACK=1. A ZIP download does not run that installer.
+MCP: https://mcp.lawfirmskills.com/mcp
+Zero-auth, read-only public skill catalog. No login and no API key. Tools: search_skills, get_skill, get_fictional_example, list_by_role. No client files or private data.
 
 The file .well-known/agent-skills/index.json supports the draft Agent Skills discovery format, version 0.2.0. This site does not claim that a particular assistant uses it.
 
@@ -32,6 +34,7 @@ The file .well-known/agent-skills/index.json supports the draft Agent Skills dis
 - [Agent card](https://lawfirmskills.com/.well-known/agent-card.json)
 - [RSS](https://lawfirmskills.com/rss.xml)
 - [Install guide](https://lawfirmskills.com/installation.md)
+- [MCP](https://mcp.lawfirmskills.com/mcp): zero-auth, read-only public skill catalog
 - [Compatibility](https://lawfirmskills.com/compatibility.md)
 - [Privacy](https://lawfirmskills.com/privacy.html)
 - [Terms](https://lawfirmskills.com/terms.html)

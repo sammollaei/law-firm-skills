@@ -5,6 +5,21 @@ installing. Download ZIPs from the [public release](https://github.com/sammollae
 or use the version-pinned installer below.
 Do not copy any personal working data into it.
 
+## Connect the read-only MCP catalog
+
+Agents that can add a remote MCP server can look up this collection without installing it.
+
+URL: `https://mcp.lawfirmskills.com/mcp`
+
+- No login and no API key
+- Read-only public skill catalog
+- Four tools: `search_skills`, `get_skill`, `get_fictional_example`, and `list_by_role`
+- No client files or private data
+
+In a host that accepts a remote MCP URL, add that address and leave authentication empty. Then ask the agent to search the catalog, open one skill, or return a fictional example. Connecting this server does not install the skills and does not grant mailbox, calendar, or case-system access.
+
+This step is optional. The install paths below remain the way to add the skills to a project. The 10-minute start is still one fictional example, with no live mailbox. Read [privacy](privacy.html) for how the MCP server handles request metadata.
+
 ## Claude Code plugin
 
 Inside Claude Code, add the repository marketplace, then install its plugin:
@@ -72,7 +87,7 @@ on October 15, 2026 and retested for v0.3.0. It is separate from these skill ins
 Open a terminal in a new or existing project directory, then choose a command:
 
 ```sh
-# Preview the 23 workflows plus law-firm-setup without installing them.
+# Preview all 24 skills without installing them.
 npx --yes skills@1.7.2 add sammollaei/law-firm-skills --list
 
 # Install morning for Claude Code in this project.

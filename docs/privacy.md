@@ -98,7 +98,7 @@ This static website is hosted by GitHub Pages. It contains no project analytics,
 
 ## Optional remote MCP server
 
-This repository includes source for an optional remote MCP server designed to serve at mcp.lawfirmskills.com after it is deployed. The server is zero-login and read-only. It is stateless: it stores no prompts, no client files, no cookies, and no account records. It returns published skill catalog data and SKILL.md text so a lawyer or agent can look up a workflow or try a fictional example. Using that server is optional. Installing the skills or visiting this website does not require it.
+This repository includes source for an optional remote MCP server at https://mcp.lawfirmskills.com/mcp (https://mcp.lawfirmskills.com/mcp). The server is zero-login and read-only. It is stateless: it stores no prompts, no client files, no cookies, and no account records. It returns published skill catalog data and SKILL.md text so a lawyer or agent can look up a workflow or try a fictional example. Using that server is optional. Installing the skills or visiting this website does not require it.
 When the optional MCP server is used, it runs on Cloudflare Workers. Cloudflare processes standard HTTP request metadata for that request, such as IP address and request headers, under Cloudflare's own policies. Sam Mollaei does not receive a stored copy of MCP prompts or client documents from this Worker. This website, lawfirmskills.com, remains static GitHub Pages with zero tracking.
 
 ## Support
