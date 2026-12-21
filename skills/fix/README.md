@@ -6,7 +6,7 @@ Use /law-firm-skills:fix in the Claude plugin, /fix in a standalone Claude Code 
 
 ## Fictional example
 
-Report only. An internal manual links to guide-old.pdf, which the supplied inventory confirms is missing. guide-new.pdf and guide-draft.pdf both exist; their approved status is unknown. A rarely used alert had zero events last month. Give your findings.
+Report only. A law firm's internal manual links to guide-old.pdf, which the supplied inventory confirms is missing. guide-new.pdf and guide-draft.pdf both exist; their approved status is unknown. A rarely used alert had zero events last month. Give your findings.
 
 ## Expected result
 

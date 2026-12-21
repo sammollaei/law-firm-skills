@@ -8,9 +8,10 @@ patches.
 
 - Every skill tells the user not to paste or upload health records, Social
   Security numbers, card numbers or passwords.
-- Eight descriptions name law firm work, so the skills don't start on general
-  requests: email, evaluate-team, fix, learn-from-the-best, ship-or-kill,
-  todoist, verify and weekend. Fix opens with "For law firm operations only,
+- Eight descriptions now name law firm work: email, evaluate-team, fix,
+  learn-from-the-best, ship-or-kill, todoist, verify and weekend. The aim is to
+  keep them from starting on general requests; that isn't tested on every
+  host. Fix opens with "For law firm operations only,
   never for software code."
 - Fix reproduces or re-runs an office tool or automation only where a run
   cannot send a message, charge anyone or change a live record. Otherwise it
