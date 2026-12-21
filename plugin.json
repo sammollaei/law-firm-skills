@@ -47,7 +47,7 @@
       },
       "onboardingSkill": "./skills/law-firm-setup/SKILL.md",
       "publication": {
-        "release_notes": "Adds a sensitive-data warning to every skill, scopes eight skill descriptions to law firm work, limits the fix skill to runs with no live side effects, and includes law-firm-setup and law-firm-build under their current names."
+        "release_notes": "Adds a sensitive-data warning to every skill, scopes eight skill descriptions to law firm work, lets the fix skill reproduce or re-run a firm tool only where the run cannot send a message, charge anyone or change a live record, and includes law-firm-setup and law-firm-build under their current names."
       }
     }
   }
