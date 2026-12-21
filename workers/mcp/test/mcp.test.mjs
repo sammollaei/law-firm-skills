@@ -130,6 +130,29 @@ describe("Law Firm Skills MCP worker", () => {
       "get_fictional_example",
       "list_by_role"
     ]);
+    assert.equal(payload.result.tools.length, 4);
+    for (const tool of payload.result.tools) {
+      assert.equal(typeof tool.title, "string");
+      assert.ok(tool.title.trim().length > 0, `${tool.name} title must be a non-empty string`);
+      assert.equal(tool.annotations?.readOnlyHint, true);
+    }
+    assert.deepEqual(
+      payload.result.tools.map((tool) => tool.title),
+      [
+        "Search Law Firm Skills",
+        "Get Law Firm Skill",
+        "Get Fictional Skill Example",
+        "List Skills by Role"
+      ]
+    );
+    for (const tool of payload.result.tools) {
+      assert.deepEqual(tool.annotations, {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false
+      });
+    }
   });
 
   test("search_skills filters by query, role, and category", async () => {
