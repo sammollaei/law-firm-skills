@@ -1,10 +1,10 @@
 ---
 name: todoist
-description: Work a selected Todoist task or the user's due and overdue tasks, verify authorized outcomes before completion, and propose or perform permitted rescheduling. Use for task execution; status and audit requests remain read-only.
+description: Work a lawyer's or law firm owner's selected Todoist task or due and overdue tasks, verify authorized outcomes before completion, and propose or perform permitted rescheduling. Use for task execution; status and audit requests remain read-only.
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Todoist
@@ -13,6 +13,10 @@ Requirements: Requires an authorized Todoist connector or authenticated interfac
 
 Finish the underlying authorized work, verify it, then reconcile the task.
 Preparing a call is not making it; sending a request is not receiving its result.
+
+Sensitive data: When you ask the user for material, tell them:
+"Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+If any appear anyway, do not repeat them. Say which kind you saw and continue without it.
 
 ## Resolve scope and intent
 

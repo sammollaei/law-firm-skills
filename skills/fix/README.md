@@ -1,6 +1,6 @@
 # Project repair review
 
-Audit a defined project or internal process, verify defects, repair authorized reversible issues and rank the rest for a decision. Read the [workflow](SKILL.md).
+For law firm operations only, never for software code. Audit a law firm's internal process, document set or office procedure, verify defects, repair authorized reversible issues and rank the rest for a decision. Use only when the request names a law firm or its operations. Do not use to audit, clean up or fix a code project or repository. Read the [workflow](SKILL.md).
 
 Use /law-firm-skills:fix in the Claude plugin, /fix in a standalone Claude Code session. For a chat-only host, supply the portable prompt and permitted inputs.
 

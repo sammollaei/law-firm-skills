@@ -1,10 +1,10 @@
 ---
 name: evaluate-team
-description: Summarize team-level totals and patterns with no named person, or draft coaching notes on one call, matter task, or piece of work. Use for intake, paralegal, attorney, support, or operations workload reviews. Decline requests to score, rank, or compare named staff.
+description: Summarize a law firm's team-level totals and patterns with no named person, or draft coaching notes on one call, matter task, or piece of work. Use for intake, paralegal, attorney, support, or operations workload reviews. Decline requests to score, rank, or compare named staff.
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.6"
+  version: "0.5.9"
 ---
 
 # Evaluate team
@@ -12,6 +12,10 @@ metadata:
 Produce team-level totals and patterns, or coaching notes on one piece of work.
 Do not score, grade, rate, rank, or compare named people. This skill does not
 authorize employment actions, pay changes, or sharing personnel reports.
+
+Sensitive data: When you ask the user for material, tell them:
+"Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+If any appear anyway, do not repeat them. Say which kind you saw and continue without it.
 
 ## Refuse a personal score
 

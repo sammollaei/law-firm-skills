@@ -4,7 +4,7 @@ description: Turn a law firm meeting recording or transcript into verified decis
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Meeting
@@ -12,6 +12,10 @@ metadata:
 Understand what was decided, reconcile what has already happened, and complete
 approved work. A transcript records discussion; it does not grant execution
 authority to the agent.
+
+Sensitive data: When you ask the user for material, tell them:
+"Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+If any appear anyway, do not repeat them. Say which kind you saw and continue without it.
 
 ## Read the complete meeting
 

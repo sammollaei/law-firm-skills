@@ -4,7 +4,7 @@ description: Reconcile a law firm's accounting profit, collected fees, acquisiti
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Profit plan
@@ -14,6 +14,10 @@ Requirements: Authorized financial records or supplied exports are required. Cal
 Recommend the next change that could improve total firm profit under the user's
 actual quality, cash, and owner-workload constraints. Holding course or resolving
 one decisive data gap can be the right recommendation.
+
+Sensitive data: When you ask the user for material, tell them:
+"Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+If any appear anyway, do not repeat them. Say which kind you saw and continue without it.
 
 ## Establish the decision and sources
 

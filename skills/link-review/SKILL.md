@@ -4,13 +4,17 @@ description: Evaluate articles, posts, repositories, tools, and other links agai
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Link review
 
 Return a decision grounded in the source and the user's situation. Reviewing
 a resource does not authorize implementing it or changing an account.
+
+Sensitive data: When you ask the user for material, tell them:
+"Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+If any appear anyway, do not repeat them. Say which kind you saw and continue without it.
 
 ## Consume and compare
 

@@ -4,7 +4,7 @@ description: Review a video using its transcript and visual evidence, extract us
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Watch
@@ -17,6 +17,10 @@ This portable workflow adapts concepts from bradautomates/claude-video.
 See [attribution](THIRD_PARTY_NOTICES.md). No retrieval program or transcription
 service is bundled; use the host's existing media capabilities or user-supplied
 transcripts and timestamped frames. Tool availability determines coverage.
+
+Sensitive data: When you ask the user for material, tell them:
+"Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+If any appear anyway, do not repeat them. Say which kind you saw and continue without it.
 
 ## Establish the source
 

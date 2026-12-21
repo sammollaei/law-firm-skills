@@ -4,7 +4,7 @@ description: Review a lawyer's or law firm owner's saved links for a selected we
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Friday
@@ -12,6 +12,10 @@ metadata:
 Turn saved resources into a weekly decision about what deserves attention.
 Run when requested. This skill does not create a recurring schedule or impose
 a particular workweek, religion, or timezone.
+
+Sensitive data: When you ask the user for material, tell them:
+"Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+If any appear anyway, do not repeat them. Say which kind you saw and continue without it.
 
 ## Select the week and sources
 

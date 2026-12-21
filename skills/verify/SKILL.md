@@ -1,10 +1,10 @@
 ---
 name: verify
-description: Check completed work against explicit claims and primary evidence, then seek a fresh, independent review by a separately authorized AI reviewer of an approved evidence packet. Report passed, blocked, unverified, or unavailable without treating a success response as outcome proof.
+description: Check completed law firm work against explicit claims and primary evidence, then seek a fresh, independent review by a separately authorized AI reviewer of an approved evidence packet. Report passed, blocked, unverified, or unavailable without treating a success response as outcome proof. Use when a firm asks to verify a deliverable or operational change. Not a general code-review or test-running skill.
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Verify
@@ -12,6 +12,10 @@ metadata:
 Verify the work the user identifies. This workflow does not authorize repairs,
 publication, messages, business-system changes, or transferring confidential
 material to another provider. It supplements the user's existing review rules.
+
+Sensitive data: When you ask the user for material, tell them:
+"Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+If any appear anyway, do not repeat them. Say which kind you saw and continue without it.
 
 ## Check the outcome yourself
 

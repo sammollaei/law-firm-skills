@@ -4,7 +4,7 @@ description: Help a lawyer, law firm owner, or practice manager get started with
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Get started with Law Firm Skills
@@ -13,6 +13,10 @@ This skill's name is law-firm-setup. Do not load a different skill named setup.
 Help the user get one useful result with minimal setup. This collection contains
 23 practice-management workflows plus this onboarding skill. Setup grants
 no access to accounts, permission to act, or ongoing background work.
+
+Sensitive data: In your first reply, tell the user:
+"Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+If any appear anyway, do not repeat them. Say which kind you saw and continue without it.
 
 ## First conversation
 

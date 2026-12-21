@@ -4,13 +4,17 @@ description: Reconcile law firm team commitments against current replies and del
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Follow-up
 
 Find what is still owed before preparing another ask. A reply is a reason to
 read and verify, not a reason to repeat the original reminder.
+
+Sensitive data: When you ask the user for material, tell them:
+"Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+If any appear anyway, do not repeat them. Say which kind you saw and continue without it.
 
 ## Select commitments
 

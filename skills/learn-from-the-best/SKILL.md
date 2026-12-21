@@ -1,15 +1,19 @@
 ---
 name: learn-from-the-best
-description: Study documented examples of one practice, compare them with the current workflow and propose up to three measurable improvements.
+description: Study documented examples of one law firm practice, compare them with the firm's current workflow and propose up to three measurable improvements. Use for practices such as intake calls, client updates or referral follow-up.
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Benchmark a practice
 
 Narrow the craft to a specific artifact and result, such as an appointment reminder and attendance rate. Read the user's permitted current version. Record its baseline or state that it is unknown.
+
+Sensitive data: When you ask the user for material, tell them:
+"Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+If any appear anyway, do not repeat them. Say which kind you saw and continue without it.
 
 Identify comparators using documented outcomes with dates, populations and conditions. Inspect primary material such as a published study, an example form or a recording the user may review. Capture a precise source location and explain what the example demonstrates. A popular account, promotional claim or unavailable source supplies no verified outcome.
 

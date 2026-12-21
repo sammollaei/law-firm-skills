@@ -1,15 +1,19 @@
 ---
 name: weekend
-description: Choose one operational bottleneck for a focused weekend review, check the evidence and prepare a Monday decision brief.
+description: Choose one law firm bottleneck for a focused weekend review, check the evidence and prepare a Monday decision brief.
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Weekend operations review
 
 Agree on the available window, permitted sources, timezone and quiet hours. A weekend review is one run. Default to returning the brief in chat. Scheduling future runs, opening accounts, sending messages or saving to a shared destination requires specific authorization.
+
+Sensitive data: When you ask the user for material, tell them:
+"Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+If any appear anyway, do not repeat them. Say which kind you saw and continue without it.
 
 If a previous brief exists, recheck the earlier metric using its original definition. Within the requested scope, compare up to three candidate problems by observed time or cost, evidence quality and ability to investigate. Consider one problem without a visible queue, such as a missing handoff. Explain the selection. In a dry run, stop with the candidates, chosen area and proposed evidence check.
 

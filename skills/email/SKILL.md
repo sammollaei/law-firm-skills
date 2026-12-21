@@ -1,10 +1,10 @@
 ---
 name: email
-description: Read an email thread, complete the work the user has authorized behind it, verify the result, and prepare an in-thread response. Use for handling law firm email; sends require applicable recipient and content authorization.
+description: Read a law firm email thread, complete the work the user has authorized behind it, verify the result, and prepare an in-thread response. Use for handling law firm email; sends require applicable recipient and content authorization.
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Email
@@ -13,6 +13,10 @@ Requirements: Live mail operations require an authorized email connector or auth
 
 Resolve the issue behind the message, then report the verified result. A reply
 promising to investigate does not complete the requested work.
+
+Sensitive data: When you ask the user for material, tell them:
+"Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+If any appear anyway, do not repeat them. Say which kind you saw and continue without it.
 
 ## Resolve one thread
 

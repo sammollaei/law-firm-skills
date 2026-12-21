@@ -4,13 +4,17 @@ description: Compare the most worthwhile next actions across a lawyer's or law f
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Next
 
 Find the next action worth taking toward the user's actual goals. A justified
 wait or stop is a useful outcome. Do not manufacture a longer task list.
+
+Sensitive data: When you ask the user for material, tell them:
+"Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first."
+If any appear anyway, do not repeat them. Say which kind you saw and continue without it.
 
 ## Establish what is open
 
