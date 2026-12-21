@@ -2,7 +2,7 @@
 
 Turn a law firm meeting recording or transcript into verified decisions, clear owners, and proposed actions, then complete only the work the user approves. Use for meeting reviews and action-item execution.
 
-Maintained by Sam Mollaei. Version 0.5.3. Package notes dated November 20, 2026.
+Maintained by Sam Mollaei. Version 0.5.9. Package notes dated December 21, 2026.
 
 Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.
 

@@ -2,7 +2,7 @@
 
 The onboarding skill was named setup. It is now [law-firm-setup](https://lawfirmskills.com/law-firm-setup.html).
 
-Release v0.5.3 packages the old folder as setup.zip: https://github.com/sammollaei/law-firm-skills/releases/download/v0.5.3/setup.zip. It does not include law-firm-setup.zip. A later release has to add that asset. Current source uses law-firm-setup.
+Release v0.5.3 packaged the old folder as setup.zip: https://github.com/sammollaei/law-firm-skills/releases/download/v0.5.3/setup.zip. Release v0.5.9 includes law-firm-setup.zip: https://github.com/sammollaei/law-firm-skills/releases/download/v0.5.9/law-firm-setup.zip.
 
 Skill file: https://lawfirmskills.com/.well-known/agent-skills/law-firm-setup/SKILL.md
 

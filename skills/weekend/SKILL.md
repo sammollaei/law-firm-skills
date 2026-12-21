@@ -4,7 +4,7 @@ description: Choose one law firm bottleneck for a focused weekend review, check 
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Weekend operations review

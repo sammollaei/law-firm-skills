@@ -2,7 +2,7 @@
 
 Help a lawyer, law firm owner, or practice manager get started with Law Firm Skills. Choose a first workflow, show a fictional result, and explain supplied-data and already-connected-tool modes. Use when installing this collection or asking how to start. The skill name is law-firm-setup, not a generic setup skill.
 
-Maintained by Sam Mollaei. Version 0.5.3. Package notes dated November 20, 2026.
+Maintained by Sam Mollaei. Version 0.5.9. Package notes dated December 21, 2026.
 
 Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.
 

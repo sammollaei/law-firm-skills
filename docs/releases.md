@@ -1,5 +1,29 @@
 # Release notes
 
+## v0.5.9
+
+Same 23 workflows plus guided setup. The number skips ahead to match the
+Claude directory edition, which used v0.5.4 through v0.5.8 for directory-only
+patches.
+
+- Every skill tells the user not to paste or upload health records, Social
+  Security numbers, card numbers or passwords.
+- Eight descriptions name law firm work, so the skills don't start on general
+  requests: email, evaluate-team, fix, learn-from-the-best, ship-or-kill,
+  todoist, verify and weekend. Fix opens with "For law firm operations only,
+  never for software code."
+- Fix reproduces or re-runs an office tool or automation only where a run
+  cannot send a message, charge anyone or change a live record. Otherwise it
+  reads the last run and logs and reports the repair as unconfirmed.
+- The setup and build skills are named law-firm-setup and law-firm-build. This
+  release includes law-firm-setup.zip and law-firm-build.zip. The old setup.zip
+  and build.zip stay on v0.5.3.
+- Evaluate-team reports role totals with no person's name, or notes on one
+  piece of work.
+
+Get the full edition at v0.5.9 or the script-free Claude directory source at
+v0.5.9-claude. Both manifests identify version 0.5.9.
+
 ## v0.5.3
 
 Same 23 workflows plus guided setup. The site redesign publishes

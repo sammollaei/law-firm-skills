@@ -1,6 +1,6 @@
 # Compatibility and evidence
 
-Documentation updated December 20, 2026. Current package: v0.5.3. A shared file format does not guarantee
+Documentation updated December 21, 2026. Current package: v0.5.9. A shared file format does not guarantee
 identical tool access, permissions, model behavior, or task completion.
 Each host below is dated and marked verified, partial, or untested from the
 checks already recorded on this page. No new host run is claimed here.

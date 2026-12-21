@@ -2,7 +2,7 @@
 
 Find overlooked assumptions and binding bottlenecks preventing a law firm from reaching a goal. Use for goal-level diagnosis, testing a growth premise, or deciding which constraint to tackle before building or hiring.
 
-Maintained by Sam Mollaei. Version 0.5.3. Package notes dated November 20, 2026.
+Maintained by Sam Mollaei. Version 0.5.9. Package notes dated December 21, 2026.
 
 Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.
 

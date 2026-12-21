@@ -1,6 +1,6 @@
 # Law Firm Skills
 
-> Free, open-source AI skills for lawyers and law firm owners. 24 skills. Release v0.5.3.
+> Free, open-source AI skills for lawyers and law firm owners. 24 skills. Release v0.5.9.
 
 Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.
 
@@ -77,7 +77,7 @@ description: Find overlooked assumptions and binding bottlenecks preventing a la
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Blind spot
@@ -149,7 +149,7 @@ description: Compare options for a lawyer or law firm owner, test pivotal assump
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Decide
@@ -243,7 +243,7 @@ description: Read a law firm email thread, complete the work the user has author
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Email
@@ -357,7 +357,7 @@ description: Summarize a law firm team's workload totals with no named person, o
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Evaluate team
@@ -474,7 +474,7 @@ description: For law firm operations only, never for software code. Audit a law 
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Project repair review
@@ -505,7 +505,7 @@ description: Reconcile law firm team commitments against current replies and del
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Follow-up
@@ -592,7 +592,7 @@ description: Review a lawyer's or law firm owner's saved links for a selected we
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Friday
@@ -670,7 +670,7 @@ description: Prepare a brief so another session or authorized colleague can resu
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Handoff
@@ -712,7 +712,7 @@ description: Turn a law firm's idea for a tool, workflow, document, or automatio
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Build
@@ -801,7 +801,7 @@ description: Help a lawyer, law firm owner, or practice manager get started with
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Get started with Law Firm Skills
@@ -877,7 +877,7 @@ description: Study documented examples of one law firm practice, compare them wi
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Benchmark a practice
@@ -908,7 +908,7 @@ description: Evaluate articles, posts, repositories, tools, and other links agai
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Link review
@@ -995,7 +995,7 @@ description: Turn a law firm meeting recording or transcript into verified decis
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Meeting
@@ -1101,7 +1101,7 @@ description: Prepare a short law firm meeting brief from the agenda, prior decis
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Meeting prep
@@ -1186,7 +1186,7 @@ description: Review a law firm owner's inbox, messages, calendar, tasks, and ope
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Morning
@@ -1317,7 +1317,7 @@ description: Compare the most worthwhile next actions across a lawyer's or law f
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Next
@@ -1393,7 +1393,7 @@ description: Turn an established law firm process, approved example, or resolved
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Playbook
@@ -1481,7 +1481,7 @@ description: Reconcile a law firm's accounting profit, collected fees, acquisiti
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Profit plan
@@ -1580,7 +1580,7 @@ description: Work backward from a law firm's growth target to model required dem
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Scale plan
@@ -1687,7 +1687,7 @@ description: Choose which law firm projects to continue, pause or stop using a 9
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Quarterly project review
@@ -1718,7 +1718,7 @@ description: Work a lawyer's or law firm owner's selected Todoist task or due an
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Todoist
@@ -1810,7 +1810,7 @@ description: Check completed law firm work against explicit claims and primary e
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Verify
@@ -1927,7 +1927,7 @@ description: Review a video using its transcript and visual evidence, extract us
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Watch
@@ -2026,7 +2026,7 @@ description: Choose one law firm bottleneck for a focused weekend review, check 
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Weekend operations review

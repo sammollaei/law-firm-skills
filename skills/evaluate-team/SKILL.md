@@ -4,7 +4,7 @@ description: Summarize a law firm team's workload totals with no named person, o
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Evaluate team

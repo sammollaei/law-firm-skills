@@ -2,7 +2,7 @@
 
 Review a lawyer's or law firm owner's saved links for a selected week, evaluate their practical value, and deliver a weekly reading and ideas report. Use for a Friday saved-links review; recommendations do not execute themselves.
 
-Maintained by Sam Mollaei. Version 0.5.3. Package notes dated November 20, 2026.
+Maintained by Sam Mollaei. Version 0.5.9. Package notes dated December 21, 2026.
 
 Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.
 

@@ -4,7 +4,7 @@ description: Read a law firm email thread, complete the work the user has author
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Email

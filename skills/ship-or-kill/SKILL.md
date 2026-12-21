@@ -4,7 +4,7 @@ description: Choose which law firm projects to continue, pause or stop using a 9
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Quarterly project review

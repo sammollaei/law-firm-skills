@@ -4,7 +4,7 @@ description: For law firm operations only, never for software code. Audit a law 
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Project repair review

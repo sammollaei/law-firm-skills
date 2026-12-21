@@ -2,7 +2,7 @@
 
 Turn a law firm's idea for a tool, workflow, document, or automation into a concrete specification, then implement and verify it after approval. Use when a request needs more than a simple edit or when the user wants to be interviewed first. The skill name is law-firm-build, not a generic build skill.
 
-Maintained by Sam Mollaei. Version 0.5.3. Package notes dated November 20, 2026.
+Maintained by Sam Mollaei. Version 0.5.9. Package notes dated December 21, 2026.
 
 Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.
 

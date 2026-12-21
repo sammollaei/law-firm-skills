@@ -4,7 +4,7 @@ description: Study documented examples of one law firm practice, compare them wi
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Benchmark a practice

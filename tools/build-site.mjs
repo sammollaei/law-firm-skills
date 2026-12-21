@@ -434,9 +434,7 @@ ${copyBlock("install-cmd", "Copy install command", install)}
 <p class="fine">${esc(telemetry)} <a href="installation.md">Read the installation guide</a> for one host, a ZIP, and removal.</p>
 <pre class="prompt">/plugin marketplace add sammollaei/law-firm-skills
 /plugin install law-firm-skills@sam-mollaei</pre>
-<p class="fine">Those two lines run inside Claude Code. ${skill.name === "law-firm-setup" || skill.name === "law-firm-build"
-    ? `Release v${esc(model.version)} packages the previous folder as <a href="${repo}/releases/download/v${model.version}/${skill.name === "law-firm-build" ? "build" : "setup"}.zip">${skill.name === "law-firm-build" ? "build" : "setup"}.zip</a>. It does not include ${esc(skill.name)}.zip. A later release has to add that asset. Current source is on main.`
-    : `<a href="${repo}/releases/download/v${model.version}/${skill.name}.zip">Download the ${esc(skill.name)} folder from release v${esc(model.version)}</a>.`} ${directoryListingsHtml()}</p>
+<p class="fine">Those two lines run inside Claude Code. <a href="${repo}/releases/download/v${model.version}/${skill.name}.zip">Download the ${esc(skill.name)} folder from release v${esc(model.version)}</a>. ${directoryListingsHtml()}</p>
 <h2>Privacy</h2>
 <p>This page does not connect a mailbox, a calendar, or a case system. A trial uses only text you paste. Your AI host processes what you submit under its own policy. ${esc(reviewLine)}</p>
 ${extraPrivacy}
@@ -1135,11 +1133,11 @@ Delete only the folders this setup installed, from the folder it installed them 
 `;
 }
 
-function legacySetupPage() {
+function legacySetupPage(model) {
   const body = `<article class="prose">
 <h1>This skill has moved</h1>
 <p>The onboarding skill was named setup. It is now <a href="law-firm-setup.html">law-firm-setup</a>, so the name does not clash with another skill named setup.</p>
-<p>Release v0.5.3 packages the old folder as <a href="${repo}/releases/download/v0.5.3/setup.zip">setup.zip</a>. It does not include law-firm-setup.zip. A later release has to add that asset. Current source uses law-firm-setup. In the Claude Code plugin, run <code>/law-firm-skills:law-firm-setup</code>.</p>
+<p>Release v0.5.3 packaged the old folder as <a href="${repo}/releases/download/v0.5.3/setup.zip">setup.zip</a>. Release v${esc(model.version)} includes <a href="${repo}/releases/download/v${model.version}/law-firm-setup.zip">law-firm-setup.zip</a>. In the Claude Code plugin, run <code>/law-firm-skills:law-firm-setup</code>.</p>
 <p><a class="btn" href="law-firm-setup.html">Open law-firm-setup</a></p>
 <p>${esc(reviewLine)}</p>
 <p>${esc(publisherLine)}</p>
@@ -1152,12 +1150,12 @@ function legacySetupPage() {
   });
 }
 
-function legacySetupMarkdown() {
+function legacySetupMarkdown(model) {
   return `# This skill has moved
 
 The onboarding skill was named setup. It is now [law-firm-setup](${origin}/law-firm-setup.html).
 
-Release v0.5.3 packages the old folder as setup.zip: ${repo}/releases/download/v0.5.3/setup.zip. It does not include law-firm-setup.zip. A later release has to add that asset. Current source uses law-firm-setup.
+Release v0.5.3 packaged the old folder as setup.zip: ${repo}/releases/download/v0.5.3/setup.zip. Release v${model.version} includes law-firm-setup.zip: ${repo}/releases/download/v${model.version}/law-firm-setup.zip.
 
 Skill file: ${origin}/.well-known/agent-skills/law-firm-setup/SKILL.md
 
@@ -1167,11 +1165,11 @@ ${publisherLine}
 `;
 }
 
-function legacyBuildPage() {
+function legacyBuildPage(model) {
   const body = `<article class="prose">
 <h1>This skill has moved</h1>
 <p>The specification skill was named build. It is now <a href="law-firm-build.html">law-firm-build</a>, so the name does not clash with another skill named build.</p>
-<p>Release v0.5.3 packages the old folder as <a href="${repo}/releases/download/v0.5.3/build.zip">build.zip</a>. It does not include law-firm-build.zip. A later release has to add that asset. Current source uses law-firm-build. In the Claude Code plugin, run <code>/law-firm-skills:law-firm-build</code>.</p>
+<p>Release v0.5.3 packaged the old folder as <a href="${repo}/releases/download/v0.5.3/build.zip">build.zip</a>. Release v${esc(model.version)} includes <a href="${repo}/releases/download/v${model.version}/law-firm-build.zip">law-firm-build.zip</a>. In the Claude Code plugin, run <code>/law-firm-skills:law-firm-build</code>.</p>
 <p><a class="btn" href="law-firm-build.html">Open law-firm-build</a></p>
 <p>${esc(reviewLine)}</p>
 <p>${esc(publisherLine)}</p>
@@ -1184,12 +1182,12 @@ function legacyBuildPage() {
   });
 }
 
-function legacyBuildMarkdown() {
+function legacyBuildMarkdown(model) {
   return `# This skill has moved
 
 The specification skill was named build. It is now [law-firm-build](${origin}/law-firm-build.html).
 
-Release v0.5.3 packages the old folder as build.zip: ${repo}/releases/download/v0.5.3/build.zip. It does not include law-firm-build.zip. A later release has to add that asset. Current source uses law-firm-build.
+Release v0.5.3 packaged the old folder as build.zip: ${repo}/releases/download/v0.5.3/build.zip. Release v${model.version} includes law-firm-build.zip: ${repo}/releases/download/v${model.version}/law-firm-build.zip.
 
 Skill file: ${origin}/.well-known/agent-skills/law-firm-build/SKILL.md
 
@@ -1290,10 +1288,10 @@ function build() {
     put(`docs/${page}`, html);
     put(`docs/${page.replace(/\.html$/, ".md")}`, skillMarkdown(skill, model));
   }
-  put("docs/setup.html", legacySetupPage());
-  put("docs/setup.md", legacySetupMarkdown());
-  put("docs/build.html", legacyBuildPage());
-  put("docs/build.md", legacyBuildMarkdown());
+  put("docs/setup.html", legacySetupPage(model));
+  put("docs/setup.md", legacySetupMarkdown(model));
+  put("docs/build.html", legacyBuildPage(model));
+  put("docs/build.md", legacyBuildMarkdown(model));
   put("docs/privacy.html", privacyPage());
   put("docs/privacy.md", proseMarkdown("Privacy and data handling", privacyPage()));
   put("docs/terms.html", termsPage());

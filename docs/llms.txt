@@ -1,6 +1,6 @@
 # Law Firm Skills
 
-> Free, open-source AI skills for lawyers and law firm owners. 24 skills. Release v0.5.3.
+> Free, open-source AI skills for lawyers and law firm owners. 24 skills. Release v0.5.9.
 
 Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.
 

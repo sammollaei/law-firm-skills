@@ -1,9 +1,9 @@
 {
   "publisher": "Sam Mollaei",
   "license": "MIT",
-  "version": "0.5.3",
-  "updated": "2026-12-20",
-  "packageDocumented": "2026-11-20",
+  "version": "0.5.9",
+  "updated": "2026-12-21",
+  "packageDocumented": "2026-12-21",
   "homepage": "https://lawfirmskills.com/",
   "icon": "https://lawfirmskills.com/icon.png",
   "screenshots": [
@@ -27,8 +27,8 @@
       "markdown": "https://lawfirmskills.com/law-firm-setup.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/law-firm-setup/SKILL.md",
       "source": "https://github.com/sammollaei/law-firm-skills/blob/main/skills/law-firm-setup/SKILL.md",
-      "version": "0.5.3",
-      "updated": "2026-11-20",
+      "version": "0.5.9",
+      "updated": "2026-12-21",
       "roles": [
         "solo",
         "partner",
@@ -47,8 +47,8 @@
       "markdown": "https://lawfirmskills.com/morning.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/morning/SKILL.md",
       "source": "https://github.com/sammollaei/law-firm-skills/blob/main/skills/morning/SKILL.md",
-      "version": "0.5.3",
-      "updated": "2026-11-20",
+      "version": "0.5.9",
+      "updated": "2026-12-21",
       "roles": [
         "solo",
         "partner"
@@ -66,8 +66,8 @@
       "markdown": "https://lawfirmskills.com/email.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/email/SKILL.md",
       "source": "https://github.com/sammollaei/law-firm-skills/blob/main/skills/email/SKILL.md",
-      "version": "0.5.3",
-      "updated": "2026-11-20",
+      "version": "0.5.9",
+      "updated": "2026-12-21",
       "roles": [
         "solo",
         "staff"
@@ -85,8 +85,8 @@
       "markdown": "https://lawfirmskills.com/todoist.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/todoist/SKILL.md",
       "source": "https://github.com/sammollaei/law-firm-skills/blob/main/skills/todoist/SKILL.md",
-      "version": "0.5.3",
-      "updated": "2026-11-20",
+      "version": "0.5.9",
+      "updated": "2026-12-21",
       "roles": [
         "solo",
         "partner",
@@ -105,8 +105,8 @@
       "markdown": "https://lawfirmskills.com/meeting.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/meeting-prep/SKILL.md",
       "source": "https://github.com/sammollaei/law-firm-skills/blob/main/skills/meeting-prep/SKILL.md",
-      "version": "0.5.3",
-      "updated": "2026-11-20",
+      "version": "0.5.9",
+      "updated": "2026-12-21",
       "roles": [
         "solo",
         "partner",
@@ -125,8 +125,8 @@
       "markdown": "https://lawfirmskills.com/meeting-review.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/meeting/SKILL.md",
       "source": "https://github.com/sammollaei/law-firm-skills/blob/main/skills/meeting/SKILL.md",
-      "version": "0.5.3",
-      "updated": "2026-11-20",
+      "version": "0.5.9",
+      "updated": "2026-12-21",
       "roles": [
         "solo",
         "partner",
@@ -145,8 +145,8 @@
       "markdown": "https://lawfirmskills.com/follow-up.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/follow-up/SKILL.md",
       "source": "https://github.com/sammollaei/law-firm-skills/blob/main/skills/follow-up/SKILL.md",
-      "version": "0.5.3",
-      "updated": "2026-11-20",
+      "version": "0.5.9",
+      "updated": "2026-12-21",
       "roles": [
         "solo",
         "partner",
@@ -165,8 +165,8 @@
       "markdown": "https://lawfirmskills.com/handoff.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/handoff/SKILL.md",
       "source": "https://github.com/sammollaei/law-firm-skills/blob/main/skills/handoff/SKILL.md",
-      "version": "0.5.3",
-      "updated": "2026-11-20",
+      "version": "0.5.9",
+      "updated": "2026-12-21",
       "roles": [
         "solo",
         "partner",
@@ -185,8 +185,8 @@
       "markdown": "https://lawfirmskills.com/playbook.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/playbook/SKILL.md",
       "source": "https://github.com/sammollaei/law-firm-skills/blob/main/skills/playbook/SKILL.md",
-      "version": "0.5.3",
-      "updated": "2026-11-20",
+      "version": "0.5.9",
+      "updated": "2026-12-21",
       "roles": [
         "partner",
         "staff"
@@ -204,8 +204,8 @@
       "markdown": "https://lawfirmskills.com/evaluate-team.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/evaluate-team/SKILL.md",
       "source": "https://github.com/sammollaei/law-firm-skills/blob/main/skills/evaluate-team/SKILL.md",
-      "version": "0.5.3",
-      "updated": "2026-11-20",
+      "version": "0.5.9",
+      "updated": "2026-12-21",
       "roles": [
         "partner",
         "staff"
@@ -223,8 +223,8 @@
       "markdown": "https://lawfirmskills.com/fix.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/fix/SKILL.md",
       "source": "https://github.com/sammollaei/law-firm-skills/blob/main/skills/fix/SKILL.md",
-      "version": "0.5.3",
-      "updated": "2026-11-20",
+      "version": "0.5.9",
+      "updated": "2026-12-21",
       "roles": [
         "partner",
         "staff"
@@ -242,8 +242,8 @@
       "markdown": "https://lawfirmskills.com/verify.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/verify/SKILL.md",
       "source": "https://github.com/sammollaei/law-firm-skills/blob/main/skills/verify/SKILL.md",
-      "version": "0.5.3",
-      "updated": "2026-11-20",
+      "version": "0.5.9",
+      "updated": "2026-12-21",
       "roles": [
         "solo",
         "partner",
@@ -262,8 +262,8 @@
       "markdown": "https://lawfirmskills.com/law-firm-build.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/law-firm-build/SKILL.md",
       "source": "https://github.com/sammollaei/law-firm-skills/blob/main/skills/law-firm-build/SKILL.md",
-      "version": "0.5.3",
-      "updated": "2026-11-20",
+      "version": "0.5.9",
+      "updated": "2026-12-21",
       "roles": [
         "partner",
         "staff"
@@ -281,8 +281,8 @@
       "markdown": "https://lawfirmskills.com/decide.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/decide/SKILL.md",
       "source": "https://github.com/sammollaei/law-firm-skills/blob/main/skills/decide/SKILL.md",
-      "version": "0.5.3",
-      "updated": "2026-11-20",
+      "version": "0.5.9",
+      "updated": "2026-12-21",
       "roles": [
         "solo",
         "partner"
@@ -300,8 +300,8 @@
       "markdown": "https://lawfirmskills.com/next.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/next/SKILL.md",
       "source": "https://github.com/sammollaei/law-firm-skills/blob/main/skills/next/SKILL.md",
-      "version": "0.5.3",
-      "updated": "2026-11-20",
+      "version": "0.5.9",
+      "updated": "2026-12-21",
       "roles": [
         "solo",
         "partner"
@@ -319,8 +319,8 @@
       "markdown": "https://lawfirmskills.com/blind-spot.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/blind-spot/SKILL.md",
       "source": "https://github.com/sammollaei/law-firm-skills/blob/main/skills/blind-spot/SKILL.md",
-      "version": "0.5.3",
-      "updated": "2026-11-20",
+      "version": "0.5.9",
+      "updated": "2026-12-21",
       "roles": [
         "partner"
       ],
@@ -337,8 +337,8 @@
       "markdown": "https://lawfirmskills.com/scale-plan.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/scale-plan/SKILL.md",
       "source": "https://github.com/sammollaei/law-firm-skills/blob/main/skills/scale-plan/SKILL.md",
-      "version": "0.5.3",
-      "updated": "2026-11-20",
+      "version": "0.5.9",
+      "updated": "2026-12-21",
       "roles": [
         "partner"
       ],
@@ -355,8 +355,8 @@
       "markdown": "https://lawfirmskills.com/profit-plan.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/profit-plan/SKILL.md",
       "source": "https://github.com/sammollaei/law-firm-skills/blob/main/skills/profit-plan/SKILL.md",
-      "version": "0.5.3",
-      "updated": "2026-11-20",
+      "version": "0.5.9",
+      "updated": "2026-12-21",
       "roles": [
         "partner"
       ],
@@ -373,8 +373,8 @@
       "markdown": "https://lawfirmskills.com/ship-or-kill.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/ship-or-kill/SKILL.md",
       "source": "https://github.com/sammollaei/law-firm-skills/blob/main/skills/ship-or-kill/SKILL.md",
-      "version": "0.5.3",
-      "updated": "2026-11-20",
+      "version": "0.5.9",
+      "updated": "2026-12-21",
       "roles": [
         "partner"
       ],
@@ -391,8 +391,8 @@
       "markdown": "https://lawfirmskills.com/weekend.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/weekend/SKILL.md",
       "source": "https://github.com/sammollaei/law-firm-skills/blob/main/skills/weekend/SKILL.md",
-      "version": "0.5.3",
-      "updated": "2026-11-20",
+      "version": "0.5.9",
+      "updated": "2026-12-21",
       "roles": [
         "partner"
       ],
@@ -409,8 +409,8 @@
       "markdown": "https://lawfirmskills.com/learn-from-the-best.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/learn-from-the-best/SKILL.md",
       "source": "https://github.com/sammollaei/law-firm-skills/blob/main/skills/learn-from-the-best/SKILL.md",
-      "version": "0.5.3",
-      "updated": "2026-11-20",
+      "version": "0.5.9",
+      "updated": "2026-12-21",
       "roles": [
         "solo",
         "partner"
@@ -428,8 +428,8 @@
       "markdown": "https://lawfirmskills.com/watch.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/watch/SKILL.md",
       "source": "https://github.com/sammollaei/law-firm-skills/blob/main/skills/watch/SKILL.md",
-      "version": "0.5.3",
-      "updated": "2026-11-20",
+      "version": "0.5.9",
+      "updated": "2026-12-21",
       "roles": [
         "solo",
         "partner"
@@ -447,8 +447,8 @@
       "markdown": "https://lawfirmskills.com/link-review.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/link-review/SKILL.md",
       "source": "https://github.com/sammollaei/law-firm-skills/blob/main/skills/link-review/SKILL.md",
-      "version": "0.5.3",
-      "updated": "2026-11-20",
+      "version": "0.5.9",
+      "updated": "2026-12-21",
       "roles": [
         "solo",
         "partner"
@@ -466,8 +466,8 @@
       "markdown": "https://lawfirmskills.com/friday.md",
       "skill_md": "https://lawfirmskills.com/.well-known/agent-skills/friday/SKILL.md",
       "source": "https://github.com/sammollaei/law-firm-skills/blob/main/skills/friday/SKILL.md",
-      "version": "0.5.3",
-      "updated": "2026-11-20",
+      "version": "0.5.9",
+      "updated": "2026-12-21",
       "roles": [
         "solo",
         "partner"

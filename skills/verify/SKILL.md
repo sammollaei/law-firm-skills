@@ -4,7 +4,7 @@ description: Check completed law firm work against explicit claims and primary e
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Verify

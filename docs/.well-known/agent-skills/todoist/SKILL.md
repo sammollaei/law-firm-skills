@@ -4,7 +4,7 @@ description: Work a lawyer's or law firm owner's selected Todoist task or due an
 license: MIT
 metadata:
   author: Sam Mollaei
-  version: "0.5.3"
+  version: "0.5.9"
 ---
 
 # Todoist

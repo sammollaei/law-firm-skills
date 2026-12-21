@@ -71,7 +71,7 @@ starts Claude Code with this exact version loaded for that session only; use it
 again each time. Use a project where no other edition of Law Firm Skills is installed.
 
 ```sh
-git clone --depth 1 --branch v0.5.8-claude https://github.com/sammollaei/law-firm-skills.git law-firm-skills-directory
+git clone --depth 1 --branch v0.5.9-claude https://github.com/sammollaei/law-firm-skills.git law-firm-skills-directory
 claude --plugin-dir ./law-firm-skills-directory
 ```
 
@@ -223,9 +223,8 @@ its folder, has a description inside that limit, and sets neither `paths` nor
 
 The onboarding skill is named `law-firm-setup`. A generic folder named `setup`
 clashes with other skills of that name, including a Notion skill in the host
-plugin catalog. Release v0.5.3 packages the old folder as `setup.zip`. It does
-not include `law-firm-setup.zip`. A later release has to add that asset.
-Current source uses `law-firm-setup`. The old site page stays at `setup.html`
+plugin catalog. Release v0.5.3 packaged the old folder as `setup.zip`. Release v0.5.9
+includes `law-firm-setup.zip`. The old site page stays at `setup.html`
 and says where it moved.
 
 The specification skill is named `law-firm-build`. An earlier Cursor CLI test
@@ -234,9 +233,8 @@ on 2026.12.04, using commit 8c86dbe, listed the other 23 skills from
 description length, and file size match skills that were listed. The generic
 name is the remaining difference. A later run on commit 46e8b3d
 auto-discovered law-firm-build; see [compatibility](compatibility.md). Release
-v0.5.3 still packages that folder as `build.zip`. It does
-not include `law-firm-build.zip`. A later release has to add that asset. The
-old site page stays at `build.html`.
+v0.5.3 packaged that folder as `build.zip`. Release v0.5.9 includes
+`law-firm-build.zip`. The old site page stays at `build.html`.
 
 Agents Window, including a Grok Build cloud agent, reads project skills from
 `.agents/skills/NAME/` and `.cursor/skills/NAME/`. It also reads
