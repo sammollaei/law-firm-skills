@@ -47,7 +47,7 @@
       },
       "onboardingSkill": "./skills/law-firm-setup/SKILL.md",
       "publication": {
-        "release_notes": "Publishes the site at lawfirmskills.com and updates directory URLs, disclosures, the packaged README, and the Grok Build note."
+        "release_notes": "Adds a sensitive-data warning to every skill, scopes eight skill descriptions to law firm work, limits the fix skill to runs with no live side effects, and includes law-firm-setup and law-firm-build under their current names."
       }
     }
   }

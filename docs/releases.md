@@ -6,8 +6,9 @@ Same 23 workflows plus guided setup. The number skips ahead to match the
 Claude directory edition, which used v0.5.4 through v0.5.8 for directory-only
 patches.
 
-- Every skill tells the user not to paste or upload health records, Social
-  Security numbers, card numbers or passwords.
+- Every skill carries a warning not to paste or upload health records, Social
+  Security numbers, card numbers or passwords. A skill gives it when it asks
+  for material; law-firm-setup gives it in its first reply.
 - Eight descriptions now name law firm work: email, evaluate-team, fix,
   learn-from-the-best, ship-or-kill, todoist, verify and weekend. The aim is to
   keep them from starting on general requests; that isn't tested on every
