@@ -22,7 +22,7 @@ Use it to verify defects, repair authorized reversible issues, and rank the rest
 
 ## Fictional example
 
-Fictional project at Example Practice. A shared checklist has two broken links. The user approves fixing one link only if the target file is in the supplied folder. Leave the other link for the owner. Do not edit anything else.
+Fictional project at Example Practice, a law firm. A shared checklist has two broken links. The user approves fixing one link only if the target file is in the supplied folder. Leave the other link for the owner. Do not edit anything else.
 
 ## What to look for
 

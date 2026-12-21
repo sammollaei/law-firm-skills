@@ -29,8 +29,9 @@ package has no author-operated data service or declared MCP servers, but the
 workflows can read personal data and use authorized host tools. Verify can
 share an approved packet with another AI provider. User-saved briefs and host
 retention follow the user's tools and settings; there is no universal retention
-period guaranteed by this package. The calculators run locally without network
-access. Do not claim the workflows never process personal information.
+period guaranteed by this package. The directory edition bundles no scripts:
+profit-plan and scale-plan show their arithmetic in the open and execute
+nothing. Do not claim the workflows never process personal information.
 
 Complete publisher contact and required acknowledgements truthfully. Submit
 for review, reopen the record, and record the source commit, version, submission
