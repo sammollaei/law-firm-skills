@@ -17,11 +17,11 @@ const repo = "https://github.com/sammollaei/law-firm-skills";
 const claudeDirectoryUrl = "https://claude.ai/plugins/id/a10bbf08-96a3-4bcc-8512-114e1d37376e%40anthropic-plugin-directory";
 const claudeDirectoryNote = "Listed in the Claude plugin directory (community listing, v0.5.8, December 15, 2026)";
 const chatgptDirectoryUrl = "https://chatgpt.com/plugins/plugins_6ad1533246a0819190283c8bc840e288";
-const chatgptDirectoryNote = "Listed in the ChatGPT plugin directory (v0.5.3, December 17, 2026)";
+const chatgptDirectoryNote = "Listed in the ChatGPT plugin directory (v0.5.9, December 21, 2026)";
 const mcpUrl = "https://mcp.lawfirmskills.com/mcp";
 
 function directoryListingsHtml() {
-  return `<a href="${claudeDirectoryUrl}">Listed in the Claude plugin directory</a> (community listing, v0.5.8, December 15, 2026). <a href="${chatgptDirectoryUrl}">Listed in the ChatGPT plugin directory</a> (v0.5.3, December 17, 2026).`;
+  return `<a href="${claudeDirectoryUrl}">Listed in the Claude plugin directory</a> (community listing, v0.5.8, December 15, 2026). <a href="${chatgptDirectoryUrl}">Listed in the ChatGPT plugin directory</a> (v0.5.9, December 21, 2026).`;
 }
 
 const publisherProfile = "https://x.com/SamMollaeiEsq";

@@ -11,7 +11,7 @@ export const PUBLISHER_LINE =
   "Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.";
 
 const SERVER_NAME = "law-firm-skills-mcp";
-const SERVER_VERSION = "0.5.3";
+const SERVER_VERSION = "0.5.9";
 const DEFAULT_PROTOCOL = "2025-03-26";
 const KNOWN_PROTOCOLS = new Set([
   "2024-11-05",
