@@ -3,7 +3,7 @@
 24 skills for lawyers and law firm owners. Install in Claude Code or Codex with one line, or copy any skill's prompt into Claude, ChatGPT, Gemini or Grok.
 
 [Listed in the Claude plugin directory (community listing, v0.5.8, December 15, 2026)](https://claude.ai/plugins/id/a10bbf08-96a3-4bcc-8512-114e1d37376e%40anthropic-plugin-directory).
-[Listed in the ChatGPT plugin directory (v0.5.3, December 17, 2026)](https://chatgpt.com/plugins/plugins_6ad1533246a0819190283c8bc840e288).
+[Listed in the ChatGPT plugin directory (v0.5.9, December 21, 2026)](https://chatgpt.com/plugins/plugins_6ad1533246a0819190283c8bc840e288).
 
 In your agent's chat, send:
 
@@ -12,6 +12,7 @@ In your agent's chat, send:
 Firm rollout and safety: https://lawfirmskills.com/for-firms.html
 
 Optional read-only MCP catalog: https://mcp.lawfirmskills.com/mcp
+Listed on Glama: https://glama.ai/mcp/connectors/io.github.sammollaei/law-firm-skills
 No login and no API key. Tools: search_skills, get_skill, get_fictional_example, list_by_role. No client files or private data. Connection steps: https://lawfirmskills.com/installation.md#connect-the-read-only-mcp-catalog
 
 ## What you get

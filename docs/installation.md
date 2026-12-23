@@ -11,6 +11,8 @@ Agents that can add a remote MCP server can look up this collection without inst
 
 URL: `https://mcp.lawfirmskills.com/mcp`
 
+[Listed on Glama](https://glama.ai/mcp/connectors/io.github.sammollaei/law-firm-skills).
+
 - No login and no API key
 - Read-only public skill catalog
 - Four tools: `search_skills`, `get_skill`, `get_fictional_example`, and `list_by_role`
@@ -52,7 +54,7 @@ claude plugin install law-firm-skills@anthropic-plugin-directory --scope project
 
 ## ChatGPT and Codex plugin directory
 
-Listed in the [ChatGPT plugin directory](https://chatgpt.com/plugins/plugins_6ad1533246a0819190283c8bc840e288) (v0.5.3, December 17, 2026).
+Listed in the [ChatGPT plugin directory](https://chatgpt.com/plugins/plugins_6ad1533246a0819190283c8bc840e288) (v0.5.9, December 21, 2026).
 Open the listing and select Connect. ChatGPT users can then select the plugin with
 the @ selector; Codex exposes installed skills through its skill selector.
 OpenAI reviewed and published the listing. The publisher has not yet tested the
