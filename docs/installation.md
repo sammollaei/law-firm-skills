@@ -11,6 +11,8 @@ Agents that can add a remote MCP server can look up this collection without inst
 
 URL: `https://mcp.lawfirmskills.com/mcp`
 
+[Listed on Glama](https://glama.ai/mcp/connectors/io.github.sammollaei/law-firm-skills).
+
 - No login and no API key
 - Read-only public skill catalog
 - Four tools: `search_skills`, `get_skill`, `get_fictional_example`, and `list_by_role`

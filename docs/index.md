@@ -12,6 +12,7 @@ In your agent's chat, send:
 Firm rollout and safety: https://lawfirmskills.com/for-firms.html
 
 Optional read-only MCP catalog: https://mcp.lawfirmskills.com/mcp
+Listed on Glama: https://glama.ai/mcp/connectors/io.github.sammollaei/law-firm-skills
 No login and no API key. Tools: search_skills, get_skill, get_fictional_example, list_by_role. No client files or private data. Connection steps: https://lawfirmskills.com/installation.md#connect-the-read-only-mcp-catalog
 
 ## What you get

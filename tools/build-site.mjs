@@ -19,6 +19,7 @@ const claudeDirectoryNote = "Listed in the Claude plugin directory (community li
 const chatgptDirectoryUrl = "https://chatgpt.com/plugins/plugins_6ad1533246a0819190283c8bc840e288";
 const chatgptDirectoryNote = "Listed in the ChatGPT plugin directory (v0.5.9, December 21, 2026)";
 const mcpUrl = "https://mcp.lawfirmskills.com/mcp";
+const glamaConnectorUrl = "https://glama.ai/mcp/connectors/io.github.sammollaei/law-firm-skills";
 
 function directoryListingsHtml() {
   return `<a href="${claudeDirectoryUrl}">Listed in the Claude plugin directory</a> (community listing, v0.5.8, December 15, 2026). <a href="${chatgptDirectoryUrl}">Listed in the ChatGPT plugin directory</a> (v0.5.9, December 21, 2026).`;
@@ -586,7 +587,7 @@ ${faqHtml}
 </section>
 <section class="section" id="mcp">
 <h2>Look up a skill without installing</h2>
-<p>Agents that can add a remote MCP server can use <a href="${mcpUrl}"><code>${mcpUrl}</code></a>. No login and no API key. The server is read-only and returns the public skill catalog. It exposes four tools: <code>search_skills</code>, <code>get_skill</code>, <code>get_fictional_example</code>, and <code>list_by_role</code>. It does not receive client files or private data. This lookup is optional. To start in about 10 minutes, send the install line above or open one skill and copy its fictional example. <a href="installation.md#connect-the-read-only-mcp-catalog">Connection steps</a>. <a href="privacy.html">Privacy</a>.</p>
+<p>Agents that can add a remote MCP server can use <a href="${mcpUrl}"><code>${mcpUrl}</code></a>. No login and no API key. The server is read-only and returns the public skill catalog. It exposes four tools: <code>search_skills</code>, <code>get_skill</code>, <code>get_fictional_example</code>, and <code>list_by_role</code>. It does not receive client files or private data. This lookup is optional. To start in about 10 minutes, send the install line above or open one skill and copy its fictional example. <a href="installation.md#connect-the-read-only-mcp-catalog">Connection steps</a>. <a href="privacy.html">Privacy</a>. <a href="${glamaConnectorUrl}">Listed on Glama</a>.</p>
 </section>`;
   const graph = {
     "@context": "https://schema.org",
@@ -1059,6 +1060,7 @@ In your agent's chat, send:
 Firm rollout and safety: ${origin}/for-firms.html
 
 Optional read-only MCP catalog: ${mcpUrl}
+Listed on Glama: ${glamaConnectorUrl}
 No login and no API key. Tools: search_skills, get_skill, get_fictional_example, list_by_role. No client files or private data. Connection steps: ${origin}/installation.md#connect-the-read-only-mcp-catalog
 
 ## What you get
@@ -1349,6 +1351,8 @@ function assertSite(model) {
   const homeWords = homeMain.replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
   if (homeWords > 780) fail(`home page is ${homeWords} words, over 780`);
   if (!home.includes(mcpUrl) || !home.includes("search_skills") || !home.includes("get_fictional_example")) fail("home page is missing the read-only MCP catalog");
+  if (!home.includes(glamaConnectorUrl) || !home.includes("Listed on Glama")) fail("home page is missing the Glama connector listing");
+  if (!indexMd.includes(glamaConnectorUrl) || !indexMd.includes("Listed on Glama")) fail("index.md is missing the Glama connector listing");
   for (const skill of model.skills) if (!home.includes(`/${skill.name}</code>`)) fail(`home is missing /${skill.name}`);
   const setup = files.get("docs/SKILL.md");
   for (const skill of model.skills) if (!setup.includes(skill.name)) fail(`SKILL.md is missing ${skill.name}`);
@@ -1556,6 +1560,7 @@ function assertSite(model) {
   if (card.mcp !== mcpUrl || card.mcp_auth !== "none" || card.mcp_read_only !== true) fail("agent-card.json must advertise the zero-auth read-only MCP endpoint");
   const installation = readFileSync(join(root, "docs/installation.md"), "utf8");
   if (!installation.includes(mcpUrl) || !installation.includes("search_skills") || !installation.includes("No login and no API key")) fail("installation.md is missing the read-only MCP connection steps");
+  if (!installation.includes(glamaConnectorUrl) || !installation.includes("Listed on Glama")) fail("installation.md is missing the Glama connector listing");
   const rss = files.get("docs/rss.xml");
   if (!rss.includes("<rss version=\"2.0\">") || !rss.includes(`${origin}/morning.html`) || !rss.includes(`${origin}/for-firms.html`)) fail("rss.xml is incomplete");
   const sitemapXml = files.get("docs/sitemap.xml");
