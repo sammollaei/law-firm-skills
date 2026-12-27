@@ -1,0 +1,203 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { describe, test } from "node:test";
+import { fileURLToPath } from "node:url";
+import {
+  assertDirectoryListingParity,
+  assertSingleSourceDirectoryListings,
+  directoryListingNote,
+  directoryListings,
+  directoryListingsHtml,
+  directoryListingsLlmsLines,
+  directoryListingsMarkdown
+} from "./build-site.mjs";
+
+const toolsDir = dirname(fileURLToPath(import.meta.url));
+const buildSitePath = join(toolsDir, "build-site.mjs");
+const buildSiteSource = readFileSync(buildSitePath, "utf8");
+
+describe("directory listings single source", () => {
+  test("HTML, Markdown, and llms renderers all derive from the same listings input", () => {
+    const sample = [
+      {
+        name: "Alpha plugin directory",
+        url: "https://example.com/alpha?id=1&ref=site",
+        qualifier: "community listing",
+        version: "1.2.3",
+        date: "January 10, 2027"
+      },
+      {
+        name: "Beta plugin directory",
+        url: "https://example.com/beta",
+        version: "1.2.3",
+        date: "January 10, 2027"
+      }
+    ];
+
+    const html = directoryListingsHtml(sample);
+    const md = directoryListingsMarkdown(sample);
+    const llms = directoryListingsLlmsLines(sample);
+
+    assert.equal(
+      html,
+      '<a href="https://example.com/alpha?id=1&amp;ref=site">Listed in the Alpha plugin directory</a> (community listing, v1.2.3, January 10, 2027). <a href="https://example.com/beta">Listed in the Beta plugin directory</a> (v1.2.3, January 10, 2027).'
+    );
+    assert.equal(
+      md,
+      [
+        "[Listed in the Alpha plugin directory (community listing, v1.2.3, January 10, 2027)](https://example.com/alpha?id=1&ref=site).",
+        "[Listed in the Beta plugin directory (v1.2.3, January 10, 2027)](https://example.com/beta)."
+      ].join("\n")
+    );
+    assert.deepEqual(llms, [
+      "Alpha plugin directory: https://example.com/alpha?id=1&ref=site",
+      "Listed in the Alpha plugin directory (community listing, v1.2.3, January 10, 2027).",
+      "Beta plugin directory: https://example.com/beta",
+      "Listed in the Beta plugin directory (v1.2.3, January 10, 2027)."
+    ]);
+    assert.equal(
+      directoryListingNote(sample[0]),
+      "Listed in the Alpha plugin directory (community listing, v1.2.3, January 10, 2027)"
+    );
+  });
+
+  test("current build-site.mjs passes the single-source guardrail", () => {
+    assert.doesNotThrow(() => {
+      assertSingleSourceDirectoryListings(buildSiteSource, directoryListings);
+    });
+  });
+
+  test("catches PR #18 (9fd6f9c) style duplication in directoryListingsHtml()", () => {
+    const duplicatedSource = `
+const claudeDirectoryUrl = "https://claude.ai/plugins/id/example";
+const claudeDirectoryNote = "Listed in the Claude plugin directory (community listing, v0.5.8, December 15, 2026)";
+const chatgptDirectoryUrl = "https://chatgpt.com/plugins/example";
+const chatgptDirectoryNote = "Listed in the ChatGPT plugin directory (v0.5.9, December 21, 2026)";
+
+function directoryListingsHtml() {
+  return \`<a href="\${claudeDirectoryUrl}">Listed in the Claude plugin directory</a> (community listing, v0.5.8, December 15, 2026). <a href="\${chatgptDirectoryUrl}">Listed in the ChatGPT plugin directory</a> (v0.5.9, December 21, 2026).\`;
+}
+`;
+    assert.throws(
+      () => assertSingleSourceDirectoryListings(duplicatedSource, null),
+      /directoryListingsHtml\(\) must render from directoryListings without hardcoded labels, versions, or dates/
+    );
+  });
+
+  test("catches inline duplicated directory copy outside directoryListingsHtml()", () => {
+    const inlineDuplicatedSource = `
+const note = "Listed in the Claude plugin directory (community listing, v0.5.8, December 15, 2026)";
+function hero() {
+  return "<p><a href=\\"https://claude.ai/example\\">Listed in the Claude plugin directory</a> (community listing, v0.5.8, December 15, 2026).</p>";
+}
+`;
+    assert.throws(
+      () => assertSingleSourceDirectoryListings(inlineDuplicatedSource, null),
+      /duplicated directory listing phrase/
+    );
+  });
+
+  test("catches duplicated version/date metadata even without the standard label", () => {
+    const duplicatedMetaSource = `
+const a = "(v0.5.9, December 21, 2026)";
+const b = "(v0.5.9, December 21, 2026)";
+`;
+    assert.throws(
+      () => assertSingleSourceDirectoryListings(duplicatedMetaSource, null),
+      /duplicated directory listing version\/date metadata/
+    );
+  });
+
+  test("catches repeated listing names or URLs outside directoryListings", () => {
+    const repeatedNameSource = `
+const directoryListings = [
+  { name: "Claude plugin directory", url: "https://example.com/claude", version: "0.5.8", date: "December 15, 2026" }
+];
+const extra = "Claude plugin directory";
+`;
+    assert.throws(
+      () => assertSingleSourceDirectoryListings(repeatedNameSource, [
+        { name: "Claude plugin directory", url: "https://example.com/claude", version: "0.5.8", date: "December 15, 2026" }
+      ]),
+      /directory listing name "Claude plugin directory" appears 2 times/
+    );
+  });
+
+  test("allows multiple directories to share a version and date inside directoryListings", () => {
+    const sharedDateSource = `
+const directoryListings = Object.freeze([
+  Object.freeze({
+    name: "Claude plugin directory",
+    url: "https://example.com/claude",
+    version: "0.6.0",
+    date: "January 10, 2027"
+  }),
+  Object.freeze({
+    name: "ChatGPT plugin directory",
+    url: "https://example.com/chatgpt",
+    version: "0.6.0",
+    date: "January 10, 2027"
+  })
+]);
+function directoryListingsHtml(listings = directoryListings) {
+  return listings.map((listing) => listing.url).join(" ");
+}
+`;
+    assert.doesNotThrow(() => {
+      assertSingleSourceDirectoryListings(sharedDateSource, [
+        { name: "Claude plugin directory", url: "https://example.com/claude", version: "0.6.0", date: "January 10, 2027" },
+        { name: "ChatGPT plugin directory", url: "https://example.com/chatgpt", version: "0.6.0", date: "January 10, 2027" }
+      ]);
+    });
+  });
+
+  test("assertDirectoryListingParity catches HTML, Markdown, and llms drift", () => {
+    const listings = [
+      {
+        name: "Claude plugin directory",
+        url: "https://example.com/claude?a=1&b=2",
+        qualifier: "community listing",
+        version: "0.5.8",
+        date: "December 15, 2026"
+      },
+      {
+        name: "ChatGPT plugin directory",
+        url: "https://example.com/chatgpt",
+        version: "0.5.9",
+        date: "December 21, 2026"
+      }
+    ];
+    const skills = [{ name: "morning" }];
+    const makeFiles = () => new Map([
+      ["docs/index.html", `<section>${directoryListingsHtml(listings)}</section><section id="skills"></section>`],
+      ["docs/morning.html", `<p>${directoryListingsHtml(listings)}</p>`],
+      ["docs/index.md", `${directoryListingsMarkdown(listings)}\n`],
+      ["docs/llms.txt", `${directoryListingsLlmsLines(listings).join("\n")}\n`],
+      ["docs/llms-full.txt", `${directoryListingsLlmsLines(listings).join("\n")}\n`]
+    ]);
+
+    assert.doesNotThrow(() => assertDirectoryListingParity(makeFiles(), skills, listings));
+
+    const driftedHtml = makeFiles();
+    driftedHtml.set("docs/index.html", driftedHtml.get("docs/index.html").replace("v0.5.9", "v0.5.3"));
+    assert.throws(
+      () => assertDirectoryListingParity(driftedHtml, skills, listings),
+      /home page HTML directory listings do not match/
+    );
+
+    const driftedMd = makeFiles();
+    driftedMd.set("docs/index.md", driftedMd.get("docs/index.md").replace("December 21, 2026", "December 17, 2026"));
+    assert.throws(
+      () => assertDirectoryListingParity(driftedMd, skills, listings),
+      /index\.md directory listings do not match/
+    );
+
+    const driftedLlms = makeFiles();
+    driftedLlms.set("docs/llms.txt", driftedLlms.get("docs/llms.txt").replace("v0.5.8", "v0.5.7"));
+    assert.throws(
+      () => assertDirectoryListingParity(driftedLlms, skills, listings),
+      /docs\/llms\.txt is missing the Claude plugin directory listing/
+    );
+  });
+});

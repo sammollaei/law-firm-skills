@@ -5,24 +5,63 @@
  * Check: node tools/build-site.mjs --check
  */
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
-import { dirname, join, relative, sep } from "node:path";
+import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, statSync, writeFileSync } from "node:fs";
+import { dirname, join, relative, resolve, sep } from "node:path";
 import { posix } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const scriptPath = fileURLToPath(import.meta.url);
+const root = join(dirname(scriptPath), "..");
 const checkOnly = process.argv.includes("--check");
 const origin = "https://lawfirmskills.com";
 const repo = "https://github.com/sammollaei/law-firm-skills";
-const claudeDirectoryUrl = "https://claude.ai/plugins/id/a10bbf08-96a3-4bcc-8512-114e1d37376e%40anthropic-plugin-directory";
-const claudeDirectoryNote = "Listed in the Claude plugin directory (community listing, v0.5.8, December 15, 2026)";
-const chatgptDirectoryUrl = "https://chatgpt.com/plugins/plugins_6ad1533246a0819190283c8bc840e288";
-const chatgptDirectoryNote = "Listed in the ChatGPT plugin directory (v0.5.9, December 21, 2026)";
+const directoryListings = Object.freeze([
+  Object.freeze({
+    name: "Claude plugin directory",
+    url: "https://claude.ai/plugins/id/a10bbf08-96a3-4bcc-8512-114e1d37376e%40anthropic-plugin-directory",
+    qualifier: "community listing",
+    version: "0.5.8",
+    date: "December 15, 2026"
+  }),
+  Object.freeze({
+    name: "ChatGPT plugin directory",
+    url: "https://chatgpt.com/plugins/plugins_6ad1533246a0819190283c8bc840e288",
+    version: "0.5.9",
+    date: "December 21, 2026"
+  })
+]);
 const mcpUrl = "https://mcp.lawfirmskills.com/mcp";
 const glamaConnectorUrl = "https://glama.ai/mcp/connectors/io.github.sammollaei/law-firm-skills";
 
-function directoryListingsHtml() {
-  return `<a href="${claudeDirectoryUrl}">Listed in the Claude plugin directory</a> (community listing, v0.5.8, December 15, 2026). <a href="${chatgptDirectoryUrl}">Listed in the ChatGPT plugin directory</a> (v0.5.9, December 21, 2026).`;
+function directoryListingLabel(listing) {
+  return `Listed in the ${listing.name}`;
+}
+
+function directoryListingDetails(listing) {
+  return [listing.qualifier, `v${listing.version}`, listing.date].filter(Boolean).join(", ");
+}
+
+function directoryListingNote(listing) {
+  return `${directoryListingLabel(listing)} (${directoryListingDetails(listing)})`;
+}
+
+function directoryListingsHtml(listings = directoryListings) {
+  return listings
+    .map((listing) => `<a href="${esc(listing.url)}">${esc(directoryListingLabel(listing))}</a> (${esc(directoryListingDetails(listing))}).`)
+    .join(" ");
+}
+
+function directoryListingsMarkdown(listings = directoryListings) {
+  return listings
+    .map((listing) => `[${directoryListingNote(listing)}](${listing.url}).`)
+    .join("\n");
+}
+
+function directoryListingsLlmsLines(listings = directoryListings) {
+  return listings.flatMap((listing) => [
+    `${listing.name}: ${listing.url}`,
+    `${directoryListingNote(listing)}.`
+  ]);
 }
 
 const publisherProfile = "https://x.com/SamMollaeiEsq";
@@ -47,6 +86,150 @@ function esc(value) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function unesc(value) {
+  return String(value)
+    .replace(/&quot;/g, "\"")
+    .replace(/&gt;/g, ">")
+    .replace(/&lt;/g, "<")
+    .replace(/&amp;/g, "&");
+}
+
+const monthPattern = "(?:January|February|March|April|May|June|July|August|September|October|November|December)";
+const versionPattern = /\bv\d+\.\d+\.\d+\b/;
+const datePattern = new RegExp(`\\b${monthPattern}\\s+\\d{1,2},\\s+\\d{4}\\b`);
+const directoryPhraseTestPattern = /Listed in the [A-Za-z0-9 .-]+? directory/i;
+const directoryPhraseMatchPattern = /Listed in the [A-Za-z0-9 .-]+? directory/gi;
+const directoryMetaMatchPattern = new RegExp(`\\((?:[^()\\n]*,\\s*)?v\\d+\\.\\d+\\.\\d+,\\s*${monthPattern}\\s+\\d{1,2},\\s+\\d{4}\\)`, "g");
+
+function extractFunctionBody(source, name) {
+  const match = new RegExp(`\\bfunction\\s+${name}\\s*\\([^)]*\\)\\s*\\{`).exec(source);
+  if (!match) return null;
+  let depth = 1;
+  let index = match.index + match[0].length;
+  while (index < source.length && depth > 0) {
+    const ch = source[index++];
+    if (ch === "{") depth++;
+    else if (ch === "}") depth--;
+  }
+  return depth === 0 ? source.slice(match.index, index) : null;
+}
+
+function validateDirectoryListings(listings) {
+  if (!Array.isArray(listings) || listings.length === 0) {
+    fail("directoryListings must be a non-empty array");
+  }
+  const names = new Set();
+  const urls = new Set();
+  for (const listing of listings) {
+    if (!listing || typeof listing !== "object") fail("directory listing entry must be an object");
+    if (typeof listing.name !== "string" || !listing.name.trim()) fail("directory listing is missing name");
+    if (typeof listing.url !== "string" || !listing.url.startsWith("https://")) fail(`directory listing ${listing.name} has invalid url`);
+    if (typeof listing.version !== "string" || !/^\d+\.\d+\.\d+$/.test(listing.version)) fail(`directory listing ${listing.name} has invalid version`);
+    if (typeof listing.date !== "string" || !new RegExp(`^${monthPattern} \\d{1,2}, \\d{4}$`).test(listing.date)) fail(`directory listing ${listing.name} has invalid date`);
+    if (listing.qualifier !== undefined && (typeof listing.qualifier !== "string" || !listing.qualifier.trim())) {
+      fail(`directory listing ${listing.name} has invalid qualifier`);
+    }
+    if (names.has(listing.name)) fail(`duplicate directory listing name: ${listing.name}`);
+    if (urls.has(listing.url)) fail(`duplicate directory listing url: ${listing.url}`);
+    names.add(listing.name);
+    urls.add(listing.url);
+  }
+}
+
+function assertSingleSourceDirectoryListings(source, listings = directoryListings) {
+  if (listings) validateDirectoryListings(listings);
+  for (const fnName of ["directoryListingsHtml", "directoryListingsMarkdown", "directoryListingsLlmsLines"]) {
+    const renderer = extractFunctionBody(source, fnName);
+    if (renderer && (versionPattern.test(renderer) || datePattern.test(renderer) || directoryPhraseTestPattern.test(renderer))) {
+      fail(`${fnName}() must render from directoryListings without hardcoded labels, versions, or dates`);
+    }
+  }
+  const phrases = source.match(directoryPhraseMatchPattern) || [];
+  if (phrases.length > 0) {
+    const counts = new Map();
+    for (const phrase of phrases) counts.set(phrase, (counts.get(phrase) || 0) + 1);
+    const duplicates = [...counts.entries()].filter(([, n]) => n > 1).map(([phrase, n]) => `"${phrase}" (${n}x)`);
+    if (duplicates.length) {
+      fail(`duplicated directory listing phrase in build-site.mjs: ${duplicates.join(", ")}`);
+    }
+    fail(`hardcoded directory listing phrase outside directoryListings: "${phrases[0]}"`);
+  }
+  const metaNotes = source.match(directoryMetaMatchPattern) || [];
+  const metaCounts = new Map();
+  for (const note of metaNotes) metaCounts.set(note, (metaCounts.get(note) || 0) + 1);
+  const duplicateMeta = [...metaCounts.entries()].filter(([, n]) => n > 1).map(([note, n]) => `${note} (${n}x)`);
+  if (duplicateMeta.length) {
+    fail(`duplicated directory listing version/date metadata in build-site.mjs: ${duplicateMeta.join(", ")}`);
+  }
+  for (const listing of listings || []) {
+    const urlCount = source.split(listing.url).length - 1;
+    if (urlCount !== 1) fail(`directory listing url for ${listing.name} appears ${urlCount} times in build-site.mjs (expected 1)`);
+    const nameCount = source.split(listing.name).length - 1;
+    if (nameCount !== 1) fail(`directory listing name "${listing.name}" appears ${nameCount} times in build-site.mjs (expected 1)`);
+  }
+}
+
+function extractHtmlDirectoryListings(html) {
+  const found = [];
+  const re = /<a href="([^"]+)">(Listed in the [^<]+)<\/a> \(([^)]+)\)\./g;
+  let match;
+  while ((match = re.exec(html))) {
+    found.push({ url: unesc(match[1]), note: `${unesc(match[2])} (${unesc(match[3])})` });
+  }
+  return found;
+}
+
+function extractMarkdownDirectoryListings(markdown) {
+  const found = [];
+  const re = /\[(Listed in the [^\]]+)\]\(([^)]+)\)\./g;
+  let match;
+  while ((match = re.exec(markdown))) {
+    found.push({ url: match[2], note: match[1] });
+  }
+  return found;
+}
+
+function sameDirectoryListings(actual, expected) {
+  return actual.length === expected.length && actual.every((item, index) => (
+    item.url === expected[index].url && item.note === expected[index].note
+  ));
+}
+
+function assertDirectoryListingParity(siteFiles, modelSkills, listings = directoryListings) {
+  validateDirectoryListings(listings);
+  const expected = listings.map((listing) => ({
+    name: listing.name,
+    url: listing.url,
+    note: directoryListingNote(listing)
+  }));
+  const expectedHtml = directoryListingsHtml(listings);
+  const expectedMd = directoryListingsMarkdown(listings);
+  const homeHtml = siteFiles.get("docs/index.html") || "";
+  const heroEnd = homeHtml.indexOf('id="skills"');
+  const hero = heroEnd === -1 ? homeHtml : homeHtml.slice(0, heroEnd);
+  if (!hero.includes(expectedHtml) || !sameDirectoryListings(extractHtmlDirectoryListings(hero), expected)) {
+    fail("home page HTML directory listings do not match directoryListings");
+  }
+  for (const skill of modelSkills) {
+    const page = siteFiles.get(`docs/${pageFor(skill.name)}`) || "";
+    if (!page.includes(expectedHtml) || !sameDirectoryListings(extractHtmlDirectoryListings(page), expected)) {
+      fail(`${skill.name} page HTML directory listings do not match directoryListings`);
+    }
+  }
+  const indexMd = siteFiles.get("docs/index.md") || "";
+  if (!indexMd.includes(expectedMd) || !sameDirectoryListings(extractMarkdownDirectoryListings(indexMd), expected)) {
+    fail("index.md directory listings do not match HTML directory listings");
+  }
+  for (const name of ["docs/llms.txt", "docs/llms-full.txt"]) {
+    const body = siteFiles.get(name) || "";
+    for (const item of expected) {
+      if (!body.includes(`${item.name}: ${item.url}\n${item.note}.`)) {
+        fail(`${name} is missing the ${item.name} listing`);
+      }
+    }
+  }
 }
 
 function jsonScript(value) {
@@ -970,10 +1153,7 @@ function llmsText(model, full) {
     colophon,
     "",
     `Homepage: ${origin}/`,
-    `Claude plugin directory: ${claudeDirectoryUrl}`,
-    claudeDirectoryNote + ".",
-    `ChatGPT plugin directory: ${chatgptDirectoryUrl}`,
-    chatgptDirectoryNote + ".",
+    ...directoryListingsLlmsLines(),
     `Icon: ${origin}/icon.png`,
     `Listing images: ${origin}/listings/daily-plan.png ${origin}/listings/meeting-next-steps.png ${origin}/listings/skill-catalog.png`,
     "Publisher: Sam Mollaei",
@@ -1050,8 +1230,7 @@ function homeMarkdown(model) {
 
 ${model.skillCount} skills for lawyers and law firm owners. Install in Claude Code or Codex with one line, or copy any skill's prompt into Claude, ChatGPT, Gemini or Grok.
 
-[${claudeDirectoryNote}](${claudeDirectoryUrl}).
-[${chatgptDirectoryNote}](${chatgptDirectoryUrl}).
+${directoryListingsMarkdown()}
 
 In your agent's chat, send:
 
@@ -1332,21 +1511,9 @@ function assertSite(model) {
     if (!hero.includes(phrase)) fail(`first screen missing: ${phrase}`);
   }
   if (!hero.includes(setupLine)) fail("first screen is missing the one-line install");
-  const listings = directoryListingsHtml();
-  if (!hero.includes(listings)) fail("home page is missing the Claude and ChatGPT directory listings");
-  for (const skill of model.skills) {
-    const page = files.get(`docs/${pageFor(skill.name)}`);
-    if (!page.includes(listings)) fail(`${skill.name} page is missing the Claude and ChatGPT directory listings`);
-  }
+  assertSingleSourceDirectoryListings(readFileSync(scriptPath, "utf8"), directoryListings);
+  assertDirectoryListingParity(files, model.skills, directoryListings);
   const indexMd = files.get("docs/index.md");
-  if (!indexMd.includes(`[${claudeDirectoryNote}](${claudeDirectoryUrl}).`) || !indexMd.includes(`[${chatgptDirectoryNote}](${chatgptDirectoryUrl}).`)) {
-    fail("index.md is missing a directory listing");
-  }
-  for (const name of ["docs/llms.txt", "docs/llms-full.txt"]) {
-    const body = files.get(name);
-    if (!body.includes(`Claude plugin directory: ${claudeDirectoryUrl}`) || !body.includes(`${claudeDirectoryNote}.`)) fail(`${name} is missing the Claude directory listing`);
-    if (!body.includes(`ChatGPT plugin directory: ${chatgptDirectoryUrl}`) || !body.includes(`${chatgptDirectoryNote}.`)) fail(`${name} is missing the ChatGPT directory listing`);
-  }
   const homeMain = home.slice(home.indexOf("<main"), home.indexOf("</main>"));
   const homeWords = homeMain.replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
   if (homeWords > 780) fail(`home page is ${homeWords} words, over 780`);
@@ -1589,8 +1756,27 @@ function flush() {
   }
 }
 
-const model = build();
-assertSite(model);
-flush();
-if (process.exitCode) process.exit(process.exitCode);
-console.log(`${checkOnly ? "PASS" : "Wrote"} ${files.size} files. ${model.workflowCount} workflows plus ${model.skillCount - model.workflowCount} law-firm-setup skill. Home HTML ${Buffer.byteLength(files.get("docs/index.html"))} bytes.`);
+export {
+  directoryListings,
+  directoryListingLabel,
+  directoryListingDetails,
+  directoryListingNote,
+  directoryListingsHtml,
+  directoryListingsMarkdown,
+  directoryListingsLlmsLines,
+  assertSingleSourceDirectoryListings,
+  assertDirectoryListingParity
+};
+
+const isMain = Boolean(process.argv[1]) && (
+  resolve(process.argv[1]) === scriptPath ||
+  (existsSync(process.argv[1]) && realpathSync(process.argv[1]) === realpathSync(scriptPath))
+);
+
+if (isMain) {
+  const model = build();
+  assertSite(model);
+  flush();
+  if (process.exitCode) process.exit(process.exitCode);
+  console.log(`${checkOnly ? "PASS" : "Wrote"} ${files.size} files. ${model.workflowCount} workflows plus ${model.skillCount - model.workflowCount} law-firm-setup skill. Home HTML ${Buffer.byteLength(files.get("docs/index.html"))} bytes.`);
+}

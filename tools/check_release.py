@@ -50,7 +50,7 @@ DIRECTORY_URLS = {
     "privacyPolicyURL": "https://lawfirmskills.com/privacy.html",
     "termsOfServiceURL": "https://lawfirmskills.com/terms.html",
 }
-TOOLS = {"check_release.py", "build_release.py", "test_release.py", "build-site.mjs"}
+TOOLS = {"check_release.py", "build_release.py", "test_release.py", "build-site.mjs", "build-site.test.mjs"}
 EVAL_CASES = tuple(f"{skill}-{kind}-{letter}" for skill in
                    ("morning", "meeting", "follow-up", "playbook", "decide")
                    for kind in ("direct", "indirect", "negative") for letter in ("a", "b")) + ("setup-first-run",
