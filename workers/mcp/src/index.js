@@ -256,6 +256,39 @@ function upstreamError(message, extra = {}) {
   return Object.assign(new Error(message), { status: 502, upstream: true, ...extra });
 }
 
+const CACHE_OP_TIMEOUT_MS = 500;
+
+// Resolve to the promise's value, or to null if it rejects or takes too long.
+function bounded(promise, ms) {
+  let timer;
+  const limit = new Promise((resolve) => {
+    timer = setTimeout(() => resolve(null), ms);
+  });
+  const guarded = Promise.resolve(promise).catch(() => null);
+  return Promise.race([guarded, limit]).finally(() => clearTimeout(timer));
+}
+
+// Run a cache write or delete without letting it fail the answer or hold it
+// for long. With waitUntil the work continues after the answer; without it
+// (tests, local runs) the work gets a short bounded wait.
+async function background(ctx, start) {
+  let work;
+  try {
+    work = Promise.resolve(start()).catch(() => {});
+  } catch {
+    return;
+  }
+  if (ctx && typeof ctx.waitUntil === "function") {
+    try {
+      ctx.waitUntil(work);
+      return;
+    } catch {
+      // Fall through to the bounded wait.
+    }
+  }
+  await bounded(work, CACHE_OP_TIMEOUT_MS);
+}
+
 // Fetch text and return it only when isValid accepts it. Only a validated
 // body is cached, and a cached body is validated again before it is used, so
 // an upstream error page can never be stored or served as content.
@@ -264,13 +297,18 @@ async function cachedText(url, cfg, ctx, fetchImpl, isValid) {
   const cache = typeof caches !== "undefined" ? caches.default : null;
   const cacheKey = new Request(url, { method: "GET" });
   if (cache) {
-    const hit = await cache.match(cacheKey);
-    if (hit) {
-      const cachedBody = await hit.text();
+    // The cache is an optimisation. A cache read that fails or stalls counts
+    // as a miss, and a cached body that fails validation is dropped.
+    const cachedBody = await bounded(
+      (async () => {
+        const hit = await cache.match(cacheKey);
+        return hit ? hit.text() : null;
+      })(),
+      CACHE_OP_TIMEOUT_MS
+    );
+    if (typeof cachedBody === "string") {
       if (isValid(cachedBody)) return cachedBody;
-      const drop = cache.delete(cacheKey);
-      if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(drop);
-      else await drop;
+      await background(ctx, () => cache.delete(cacheKey));
     }
   }
   // One deadline covers the request and the body read. The abort signal stops
@@ -326,9 +364,7 @@ async function cachedText(url, cfg, ctx, fetchImpl, isValid) {
         "Cache-Control": `public, max-age=${cacheTtl}`
       }
     });
-    const put = cache.put(cacheKey, stored);
-    if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(put);
-    else await put;
+    await background(ctx, () => cache.put(cacheKey, stored));
   }
   return body;
 }
@@ -343,7 +379,9 @@ async function firstValidText(urls, cfg, ctx, fetchImpl, isValid) {
       lastError = error;
     }
   }
-  throw lastError || upstreamError("No upstream source is configured");
+  if (lastError && lastError.upstream) throw lastError;
+  const reason = lastError instanceof Error ? lastError.message : "No upstream source is configured";
+  throw upstreamError(`No source returned a valid body: ${reason}`);
 }
 
 async function readSkillsArrayJson(urls, label, cfg, ctx, fetchImpl) {
@@ -435,7 +473,20 @@ async function loadSkillText(slug, cfg, ctx, fetchImpl) {
   return firstValidText(urls, cfg, ctx, fetchImpl, (body) => isSkillMarkdown(body, slug));
 }
 
+const TOOL_NAMES = new Set(TOOLS.map((tool) => tool.name));
+
 async function callTool(name, args, cfg, ctx, fetchImpl) {
+  // Checks that need no published file run first, so a bad call gets its own
+  // error even while a source is down.
+  if (!TOOL_NAMES.has(name)) {
+    const error = new Error(`Unknown tool: ${name}`);
+    error.rpc = { code: -32601, message: "Unknown tool", data: { name } };
+    throw error;
+  }
+  if ((name === "get_skill" || name === "get_fictional_example") && (typeof args.slug !== "string" || !args.slug.trim())) {
+    throw missingSlugError();
+  }
+
   const { skillsDoc, catalogByName } = await loadCatalog(cfg, ctx, fetchImpl);
 
   if (name === "search_skills") {

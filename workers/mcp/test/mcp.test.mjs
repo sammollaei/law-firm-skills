@@ -547,6 +547,144 @@ describe("upstream failures never become skill content", () => {
     assert.equal(cache.store.get(fixUrl), fixDisk);
   });
 
+  test("malformed or cut-off frontmatter is not a skill", async () => {
+    const bad = {
+      "closing marker glued to text": "---\nname: fix\n---not-a-delimiter\n<html>error</html>",
+      "no closing marker": "---\nname: fix\ndescription: x\n",
+      "header only, nothing after it": "---\nname: fix\n---\n",
+      "header only, blank lines after it": "---\nname: fix\n---\n\n  \n",
+      "mismatched quotes": "---\nname: \"fix'\n---\nBody\n",
+      "two names": "---\nname: fix\nname: verify\n---\nBody\n",
+      "indented name only": "---\nmetadata:\n  name: fix\n---\nBody\n",
+      "opening marker with trailing text": "--- x\nname: fix\n---\nBody\n"
+    };
+    for (const [label, body] of Object.entries(bad)) {
+      assert.equal(isSkillMarkdown(body, "fix"), false, label);
+      const cache = fakeCache();
+      const result = await withCache(cache, () =>
+        callTool("get_skill", { slug: "fix" }, fetchWith({ [fixUrl]: () => new Response(body, { status: 200 }) }))
+      );
+      assert.equal(result.isError, true, label);
+      assert.equal(cache.store.has(fixUrl), false, label);
+    }
+    assert.equal(isSkillMarkdown("---\nname: 'fix'\n---\nBody\n", "fix"), true);
+    assert.equal(isSkillMarkdown("---\r\nname: fix\r\n---\r\nBody\r\n", "fix"), true);
+    assert.equal(isSkillMarkdown(fixDisk, ""), false);
+  });
+
+  test("a broken cache never fails or stalls a call", async () => {
+    const never = () => new Promise(() => {});
+    const boom = () => Promise.reject(new Error("cache read failed detail"));
+    const variants = {
+      "match rejects": { match: boom },
+      "match throws": {
+        match: () => {
+          throw new Error("cache read failed detail");
+        }
+      },
+      "match never answers": { match: never },
+      "cached body never arrives": { match: async () => ({ text: never }) },
+      "cached body read rejects": { match: async () => ({ text: boom }) },
+      "put rejects": { put: boom },
+      "put never answers": { put: never },
+      "put throws": {
+        put: () => {
+          throw new Error("cache write failed detail");
+        }
+      }
+    };
+    for (const [label, override] of Object.entries(variants)) {
+      const cache = { ...fakeCache(), ...override };
+      const started = Date.now();
+      const result = await withCache(cache, () => callTool("get_skill", { slug: "fix" }, fixtureFetch));
+      assert.equal(result.isError, false, label);
+      assert.equal(result.structuredContent.skill_md, fixDisk, label);
+      assert.ok(Date.now() - started < 4000, label);
+      assert.doesNotMatch(JSON.stringify(result), /cache (read|write) failed detail/, label);
+    }
+
+    // A poisoned entry whose delete fails is still not served.
+    const poisoned = { ...fakeCache({ [fixUrl]: ERROR_PAGE }), delete: boom };
+    const result = await withCache(poisoned, () => callTool("get_skill", { slug: "fix" }, fixtureFetch));
+    assert.equal(result.structuredContent.skill_md, fixDisk);
+
+    // With waitUntil, a cache write that never finishes does not hold the answer.
+    const pending = [];
+    const stalledPut = { ...fakeCache(), put: never };
+    const startedWait = Date.now();
+    const response = await withCache(stalledPut, () =>
+      handleRequest(
+        new Request("https://mcp.example/mcp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ jsonrpc: "2.0", id: 9, method: "tools/call", params: { name: "get_skill", arguments: { slug: "fix" } } })
+        }),
+        env,
+        { waitUntil: (p) => pending.push(p) },
+        fixtureFetch
+      )
+    );
+    assert.equal((await response.json()).result.isError, false);
+    assert.ok(Date.now() - startedWait < 400);
+    assert.ok(pending.length > 0);
+  });
+
+  test("a catalog whose entries are unusable is rejected and the fallback is used", async () => {
+    const catalogUrl = "https://fixtures.local/catalog.json";
+    const skillsUrl = "https://fixtures.local/skills.json";
+    const badDocs = ['{"skills":[null]}', '{"skills":[]}', '{"skills":[{"title":"no name"}]}', '{"skills":[{"name":""}]}', '{"skills":[["fix"]]}'];
+    for (const body of badDocs) {
+      for (const url of [catalogUrl, skillsUrl]) {
+        const cache = fakeCache();
+        const result = await withCache(cache, () =>
+          callTool("search_skills", {}, fetchWith({ [url]: () => new Response(body, { status: 200 }) }))
+        );
+        assert.equal(result.isError, true, `${url} ${body}`);
+        assert.equal(cache.store.has(url), false, `${url} ${body}`);
+      }
+    }
+    const withFallback = { ...env, CATALOG_JSON_FALLBACK_URL: "https://fixtures.local/catalog-fallback.json" };
+    const good = readFileSync(join(repoRoot, "docs/_data/catalog.json"), "utf8");
+    const result = await callTool(
+      "get_fictional_example",
+      { slug: "fix" },
+      fetchWith({
+        [catalogUrl]: () => new Response('{"skills":[null]}', { status: 200 }),
+        "https://fixtures.local/catalog-fallback.json": () => new Response(good, { status: 200 })
+      }),
+      withFallback
+    );
+    assert.equal(result.isError, false);
+  });
+
+  test("a bad call gets its own error even while every source is down", async () => {
+    const down = async () => new Response(ERROR_PAGE, { status: 503 });
+    async function rpcDown(params) {
+      const response = await handleRequest(
+        new Request("https://mcp.example/mcp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ jsonrpc: "2.0", id: 9, method: "tools/call", params })
+        }),
+        env,
+        {},
+        down
+      );
+      return response.json();
+    }
+    const unknownTool = await rpcDown({ name: "delete_skill", arguments: { slug: "morning" } });
+    assert.equal(unknownTool.error.code, -32601);
+    for (const name of ["get_skill", "get_fictional_example"]) {
+      const missing = await rpcDown({ name, arguments: {} });
+      assert.equal(missing.error.code, -32602, name);
+      assert.equal(missing.error.data.missing, "slug", name);
+    }
+    // Whether a slug exists is only known from the published list.
+    const unknownSlug = await rpcDown({ name: "get_skill", arguments: { slug: "not-a-skill" } });
+    assert.equal(unknownSlug.result.isError, true);
+    assert.equal(unknownSlug.result.structuredContent.error, "upstream_unavailable");
+  });
+
   test("a network failure is a tool error", async () => {
     const result = await callTool(
       "get_skill",
