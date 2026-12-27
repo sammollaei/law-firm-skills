@@ -673,7 +673,10 @@ describe("upstream failures never become skill content", () => {
       { name: "fix", willNot: [null] },
       { name: "fix", estimated_minutes: "15" },
       { name: "fix", page: {} },
-      { name: "fix", source: 7 }
+      { name: "fix", source: 7 },
+      { name: "fix", sensitive_data_warning: "true" },
+      { name: "fix", has_fictional_example: 1 },
+      { name: "fix", featured: "no" }
     ];
     for (const entry of wrong) {
       const body = JSON.stringify({ skills: [entry] });

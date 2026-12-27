@@ -27,6 +27,7 @@ const STRING_FIELDS = [
   "updated", "audience", "when", "example", "privacy"
 ];
 const STRING_LIST_FIELDS = ["roles", "lookFor", "willNot", "related"];
+const BOOLEAN_FIELDS = ["sensitive_data_warning", "has_fictional_example", "featured"];
 
 function present(value) {
   return value !== undefined && value !== null;
@@ -44,6 +45,9 @@ function isCatalogEntry(entry) {
   for (const field of STRING_LIST_FIELDS) {
     if (!present(entry[field])) continue;
     if (!Array.isArray(entry[field]) || entry[field].some((item) => typeof item !== "string")) return false;
+  }
+  for (const field of BOOLEAN_FIELDS) {
+    if (present(entry[field]) && typeof entry[field] !== "boolean") return false;
   }
   if (present(entry.estimated_minutes) && !Number.isFinite(entry.estimated_minutes)) return false;
   return true;
