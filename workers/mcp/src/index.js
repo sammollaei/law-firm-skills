@@ -194,6 +194,7 @@ function fetchTimeoutMs(env) {
 function configFromEnv(env = {}) {
   return {
     skillsJsonUrl: env.SKILLS_JSON_URL || "https://lawfirmskills.com/skills.json",
+    skillsJsonFallbackUrl: env.SKILLS_JSON_FALLBACK_URL || "",
     catalogJsonUrl: env.CATALOG_JSON_URL || "https://lawfirmskills.com/_data/catalog.json",
     catalogJsonFallbackUrl: env.CATALOG_JSON_FALLBACK_URL || "",
     skillMdBaseUrl: env.SKILL_MD_BASE_URL || "https://lawfirmskills.com/.well-known/agent-skills",
@@ -396,7 +397,7 @@ async function readSkillsArrayJson(urls, label, cfg, ctx, fetchImpl) {
 
 async function loadCatalog(cfg, ctx, fetchImpl) {
   const [skillsDoc, catalogDoc] = await Promise.all([
-    readSkillsArrayJson([cfg.skillsJsonUrl], "skills.json", cfg, ctx, fetchImpl),
+    readSkillsArrayJson([cfg.skillsJsonUrl, cfg.skillsJsonFallbackUrl], "skills.json", cfg, ctx, fetchImpl),
     readSkillsArrayJson([cfg.catalogJsonUrl, cfg.catalogJsonFallbackUrl], "catalog.json", cfg, ctx, fetchImpl)
   ]);
   const catalogByName = new Map(catalogDoc.skills.map((entry) => [entry.name, entry]));
@@ -694,8 +695,18 @@ async function handleRpc(message, cfg, ctx, fetchImpl) {
       try {
         payload = await callTool(name, args, cfg, ctx, fetchImpl);
       } catch (error) {
-        if (!error || !error.upstream) throw error;
-        console.error(JSON.stringify({ message: "mcp upstream unavailable", tool: name, error: error.message }));
+        // Errors meant for the caller (bad arguments, unknown tool or slug)
+        // pass through. Anything else, expected or not, is the same retry
+        // message: no internal detail reaches the client.
+        if (error && error.rpc) throw error;
+        const detail = error instanceof Error ? error.message : String(error);
+        console.error(
+          JSON.stringify({
+            message: error && error.upstream ? "mcp upstream unavailable" : "mcp tool call failed",
+            tool: name,
+            error: detail
+          })
+        );
         return rpcResult(id, unavailableResult());
       }
       return rpcResult(id, toolResult(payload));

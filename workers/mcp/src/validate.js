@@ -22,8 +22,35 @@ export function isSkillMarkdown(text, slug) {
   return lines.slice(close + 1).some((line) => line.trim() !== "");
 }
 
-// Both catalog files are an object with a skills array whose every entry is
-// an object with a non-empty string name.
+const STRING_FIELDS = [
+  "category", "title", "description", "page", "markdown", "skill_md", "source", "version",
+  "updated", "audience", "when", "example", "privacy"
+];
+const STRING_LIST_FIELDS = ["roles", "lookFor", "willNot", "related"];
+
+function present(value) {
+  return value !== undefined && value !== null;
+}
+
+// One catalog entry: an object with a non-empty string name. Every other
+// field the Worker reads is optional, but when present it must have the type
+// the Worker expects, so no later step can fail on its shape.
+function isCatalogEntry(entry) {
+  if (!entry || typeof entry !== "object" || Array.isArray(entry)) return false;
+  if (typeof entry.name !== "string" || !entry.name) return false;
+  for (const field of STRING_FIELDS) {
+    if (present(entry[field]) && typeof entry[field] !== "string") return false;
+  }
+  for (const field of STRING_LIST_FIELDS) {
+    if (!present(entry[field])) continue;
+    if (!Array.isArray(entry[field]) || entry[field].some((item) => typeof item !== "string")) return false;
+  }
+  if (present(entry.estimated_minutes) && !Number.isFinite(entry.estimated_minutes)) return false;
+  return true;
+}
+
+// Both catalog files are an object with a non-empty skills array of valid
+// entries. One bad entry rejects the whole file.
 export function parseSkillsArrayJson(text) {
   let doc;
   try {
@@ -31,10 +58,8 @@ export function parseSkillsArrayJson(text) {
   } catch {
     return null;
   }
-  if (!doc || typeof doc !== "object" || !Array.isArray(doc.skills) || doc.skills.length === 0) return null;
-  for (const entry of doc.skills) {
-    if (!entry || typeof entry !== "object" || Array.isArray(entry)) return null;
-    if (typeof entry.name !== "string" || !entry.name) return null;
-  }
-  return doc;
+  if (!doc || typeof doc !== "object" || Array.isArray(doc)) return null;
+  if (!Array.isArray(doc.skills) || doc.skills.length === 0) return null;
+  if (present(doc.version) && typeof doc.version !== "string") return null;
+  return doc.skills.every(isCatalogEntry) ? doc : null;
 }

@@ -657,6 +657,85 @@ describe("upstream failures never become skill content", () => {
     assert.equal(result.isError, false);
   });
 
+  test("a catalog entry with a field of the wrong type rejects the file", async () => {
+    const catalogUrl = "https://fixtures.local/catalog.json";
+    const skillsUrl = "https://fixtures.local/skills.json";
+    const wrong = [
+      { name: "fix", roles: {} },
+      { name: "fix", roles: "solo" },
+      { name: "fix", roles: [1] },
+      { name: "fix", title: 5 },
+      { name: "fix", description: {} },
+      { name: "fix", category: [] },
+      { name: "fix", when: 1 },
+      { name: "fix", example: [] },
+      { name: "fix", lookFor: "x" },
+      { name: "fix", willNot: [null] },
+      { name: "fix", estimated_minutes: "15" },
+      { name: "fix", page: {} },
+      { name: "fix", source: 7 }
+    ];
+    for (const entry of wrong) {
+      const body = JSON.stringify({ skills: [entry] });
+      for (const url of [catalogUrl, skillsUrl]) {
+        const cache = fakeCache();
+        for (const tool of [["search_skills", {}], ["list_by_role", {}], ["get_skill", { slug: "fix" }], ["get_fictional_example", { slug: "fix" }]]) {
+          const result = await withCache(cache, () =>
+            callTool(tool[0], tool[1], fetchWith({ [url]: () => new Response(body, { status: 200 }) }))
+          );
+          assert.equal(result.isError, true, `${url} ${body} ${tool[0]}`);
+        }
+        assert.equal(cache.store.has(url), false, `${url} ${body}`);
+      }
+    }
+    for (const body of ['{"skills":[{"name":"fix"}],"version":5}', '[{"name":"fix"}]']) {
+      const result = await callTool("search_skills", {}, fetchWith({ [skillsUrl]: () => new Response(body, { status: 200 }) }));
+      assert.equal(result.isError, true, body);
+    }
+    // null means absent, and is accepted.
+    const sparse = JSON.stringify({ skills: [{ name: "fix", roles: null, title: null, estimated_minutes: null }] });
+    const ok = await callTool(
+      "search_skills",
+      {},
+      fetchWith({ [skillsUrl]: () => new Response(sparse, { status: 200 }), [catalogUrl]: () => new Response(sparse, { status: 200 }) })
+    );
+    assert.equal(ok.isError, false);
+    assert.equal(ok.structuredContent.count, 1);
+  });
+
+  test("skills.json falls back to its second source", async () => {
+    const skillsUrl = "https://fixtures.local/skills.json";
+    const good = readFileSync(join(repoRoot, "docs/skills.json"), "utf8");
+    const result = await callTool(
+      "search_skills",
+      {},
+      fetchWith({
+        [skillsUrl]: () => new Response('{"skills":[]}', { status: 200 }),
+        "https://fixtures.local/skills-fallback.json": () => new Response(good, { status: 200 })
+      }),
+      { ...env, SKILLS_JSON_FALLBACK_URL: "https://fixtures.local/skills-fallback.json" }
+    );
+    assert.equal(result.isError, false);
+    assert.equal(result.structuredContent.count, 24);
+  });
+
+  test("an unexpected failure inside a tool is the retry message, with no detail", async () => {
+    const response = await handleRequest(
+      new Request("https://mcp.example/mcp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 9, method: "tools/call", params: { name: "get_skill", arguments: { slug: "fix" } } })
+      }),
+      { ...env, SKILL_MD_BASE_URL: "not a url ::" },
+      {},
+      fixtureFetch
+    );
+    const payload = await response.json();
+    assert.equal(payload.error, undefined);
+    assert.equal(payload.result.isError, true);
+    assert.doesNotMatch(JSON.stringify(payload), /not a url|Invalid URL/);
+  });
+
   test("a bad call gets its own error even while every source is down", async () => {
     const down = async () => new Response(ERROR_PAGE, { status: 503 });
     async function rpcDown(params) {
