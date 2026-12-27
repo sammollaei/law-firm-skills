@@ -457,6 +457,96 @@ describe("upstream failures never become skill content", () => {
     }
   });
 
+  test("a source that never answers is given up on in bounded time", async () => {
+    const never = () => new Promise(() => {});
+    const fastEnv = { ...env, FETCH_TIMEOUT_MS: "80" };
+    const started = Date.now();
+    const result = await callTool("get_skill", { slug: "fix" }, fetchWith({ [fixUrl]: never }), fastEnv);
+    assert.equal(result.isError, true);
+    assert.ok(Date.now() - started < 2000, "gave up within the limit");
+
+    // A stalled primary still falls back to the second source.
+    const viaFallback = await callTool(
+      "get_skill",
+      { slug: "fix" },
+      fetchWith({ [fixUrl]: never }),
+      { ...fallbackEnv, FETCH_TIMEOUT_MS: "80" }
+    );
+    assert.equal(viaFallback.isError, false);
+    assert.equal(viaFallback.structuredContent.skill_md, fixDisk);
+
+    // Headers arrive but the body never does.
+    const stalledBody = () => ({ ok: true, status: 200, headers: new Headers(), text: never });
+    const startedBody = Date.now();
+    const bodyResult = await callTool("get_skill", { slug: "fix" }, fetchWith({ [fixUrl]: stalledBody }), fastEnv);
+    assert.equal(bodyResult.isError, true);
+    assert.ok(Date.now() - startedBody < 2000);
+
+    // A stalled catalog is bounded too.
+    const startedCatalog = Date.now();
+    const catalogResult = await callTool(
+      "search_skills",
+      {},
+      fetchWith({ "https://fixtures.local/skills.json": never }),
+      fastEnv
+    );
+    assert.equal(catalogResult.isError, true);
+    assert.ok(Date.now() - startedCatalog < 2000);
+  });
+
+  test("a slow answer that arrives after the deadline is not cached", async () => {
+    const cache = fakeCache();
+    const late = () => new Promise((resolve) => setTimeout(() => resolve(new Response(fixDisk, { status: 200 })), 300));
+    const result = await withCache(cache, () =>
+      callTool("get_skill", { slug: "fix" }, fetchWith({ [fixUrl]: late }), { ...env, FETCH_TIMEOUT_MS: "60" })
+    );
+    assert.equal(result.isError, true);
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    assert.equal(cache.store.has(fixUrl), false);
+  });
+
+  test("a 200 with missing or wrong content is not treated as a skill", async () => {
+    const otherSkill = readFileSync(join(repoRoot, "skills", "verify", "SKILL.md"), "utf8");
+    const bodies = {
+      "an empty body": "",
+      "frontmatter with no name": "---\ndescription: something\n---\nBody\n",
+      "another skill's file": otherSkill,
+      "markdown with no frontmatter": "# fix\n\nname: fix\n",
+      "JSON null": "null"
+    };
+    for (const [label, body] of Object.entries(bodies)) {
+      const cache = fakeCache();
+      const result = await withCache(cache, () =>
+        callTool("get_skill", { slug: "fix" }, fetchWith({ [fixUrl]: () => new Response(body, { status: 200 }) }))
+      );
+      assert.equal(result.isError, true, label);
+      assert.equal(cache.store.has(fixUrl), false, label);
+    }
+  });
+
+  test("skills.json with fields absent is a tool error, never an empty catalog", async () => {
+    const skillsUrl = "https://fixtures.local/skills.json";
+    for (const body of ["{}", "null", "[]", JSON.stringify({ skills: null }), JSON.stringify({ skills: "24" }), ""]) {
+      const result = await callTool("list_by_role", {}, fetchWith({ [skillsUrl]: () => new Response(body, { status: 200 }) }));
+      assert.equal(result.isError, true, body);
+    }
+  });
+
+  test("two calls at once for the same skill both get the real text", async () => {
+    const cache = fakeCache();
+    const results = await withCache(cache, () =>
+      Promise.all([
+        callTool("get_skill", { slug: "fix" }, fixtureFetch),
+        callTool("get_skill", { slug: "fix" }, fixtureFetch),
+        callTool("get_fictional_example", { slug: "fix" }, fixtureFetch)
+      ])
+    );
+    for (const result of results) assert.equal(result.isError, false);
+    assert.equal(results[0].structuredContent.skill_md, fixDisk);
+    assert.equal(results[1].structuredContent.skill_md, fixDisk);
+    assert.equal(cache.store.get(fixUrl), fixDisk);
+  });
+
   test("a network failure is a tool error", async () => {
     const result = await callTool(
       "get_skill",

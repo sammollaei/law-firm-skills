@@ -183,6 +183,14 @@ function ttlSeconds(env) {
   return Math.min(Math.max(Math.floor(parsed), 60), 900);
 }
 
+// How long one upstream read (headers and body) may take before the Worker
+// gives up on that source. Clamped so a bad setting cannot remove the limit.
+function fetchTimeoutMs(env) {
+  const parsed = Number(env.FETCH_TIMEOUT_MS);
+  if (!Number.isFinite(parsed)) return 4000;
+  return Math.min(Math.max(Math.floor(parsed), 50), 10000);
+}
+
 function configFromEnv(env = {}) {
   return {
     skillsJsonUrl: env.SKILLS_JSON_URL || "https://lawfirmskills.com/skills.json",
@@ -192,7 +200,8 @@ function configFromEnv(env = {}) {
     skillMdFallbackBaseUrl: env.SKILL_MD_FALLBACK_BASE_URL || "",
     siteOrigin: (env.SITE_ORIGIN || "https://lawfirmskills.com").replace(/\/$/, ""),
     githubRepo: (env.GITHUB_REPO || "https://github.com/sammollaei/law-firm-skills").replace(/\/$/, ""),
-    cacheTtl: ttlSeconds(env)
+    cacheTtl: ttlSeconds(env),
+    fetchTimeoutMs: fetchTimeoutMs(env)
   };
 }
 
@@ -264,28 +273,56 @@ async function cachedText(url, cfg, ctx, fetchImpl, isValid) {
       else await drop;
     }
   }
-  let response;
+  // One deadline covers the request and the body read. The abort signal stops
+  // a real fetch; the race also bounds a source that ignores the signal.
+  const controller = new AbortController();
+  let timer;
+  const deadline = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      controller.abort();
+      reject(upstreamError(`Upstream timed out after ${cfg.fetchTimeoutMs} ms for ${url}`));
+    }, cfg.fetchTimeoutMs);
+  });
+  const read = (async () => {
+    let response;
+    try {
+      response = await fetchImpl(url, {
+        method: "GET",
+        headers: { Accept: "application/json, text/plain, text/markdown;q=0.9, */*;q=0.8" },
+        signal: controller.signal
+      });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      throw upstreamError(`Upstream fetch failed for ${url}: ${message}`);
+    }
+    if (!response.ok) {
+      throw upstreamError(`Upstream ${response.status} for ${url}`, { upstreamStatus: response.status });
+    }
+    let text;
+    try {
+      text = await response.text();
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      throw upstreamError(`Upstream body read failed for ${url}: ${message}`);
+    }
+    return { text, contentType: response.headers.get("Content-Type") };
+  })();
+  read.catch(() => {});
+  let body;
+  let contentType;
   try {
-    response = await fetchImpl(url, {
-      method: "GET",
-      headers: { Accept: "application/json, text/plain, text/markdown;q=0.9, */*;q=0.8" }
-    });
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    throw upstreamError(`Upstream fetch failed for ${url}: ${message}`);
+    ({ text: body, contentType } = await Promise.race([read, deadline]));
+  } finally {
+    clearTimeout(timer);
   }
-  if (!response.ok) {
-    throw upstreamError(`Upstream ${response.status} for ${url}`, { upstreamStatus: response.status });
-  }
-  const body = await response.text();
   if (!isValid(body)) {
-    throw upstreamError(`Upstream body was not valid for ${url}`, { upstreamStatus: response.status });
+    throw upstreamError(`Upstream body was not valid for ${url}`);
   }
   if (cache) {
     const stored = new Response(body, {
       status: 200,
       headers: {
-        "Content-Type": response.headers.get("Content-Type") || "text/plain; charset=utf-8",
+        "Content-Type": contentType || "text/plain; charset=utf-8",
         "Cache-Control": `public, max-age=${cacheTtl}`
       }
     });

@@ -19,6 +19,8 @@ SKILL_MD_FALLBACK_BASE_URL = "https://raw.githubusercontent.com/sammollaei/law-f
 SITE_ORIGIN = "https://lawfirmskills.com"
 GITHUB_REPO = "https://github.com/sammollaei/law-firm-skills"
 CACHE_TTL_SECONDS = "600"
+# One upstream read may take this long before that source is given up on.
+FETCH_TIMEOUT_MS = "4000"
 
 [observability]
 enabled = true
