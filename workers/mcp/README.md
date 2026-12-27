@@ -10,6 +10,8 @@ This Worker is live at `https://mcp.lawfirmskills.com` as a Cloudflare Workers C
 
 The server stores no prompts, cookies, accounts, or client files. It reads published catalog files and `SKILL.md` sources, then returns them.
 
+Skill text and both catalog files are read from `https://lawfirmskills.com` (the published site). `raw.githubusercontent.com` is only a fallback. Every body is validated before it is used or cached: a skill must be frontmatter whose `name` is the requested slug, and a catalog file must be JSON with a `skills` array. If no source returns a valid body, the tool call returns `isError: true` with a retry message.
+
 ## Local development
 
 From this directory:

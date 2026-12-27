@@ -3,7 +3,9 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { handleRequest, REVIEW_NOTICE } from "../src/index.js";
+import { REVIEW_NOTICE } from "../src/constants.js";
+import { handleRequest } from "../src/index.js";
+import { isSkillMarkdown } from "../src/validate.js";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "../../..");
 const skillsJson = JSON.parse(readFileSync(join(repoRoot, "docs/skills.json"), "utf8"));
@@ -289,5 +291,183 @@ describe("Law Firm Skills MCP worker", () => {
 
     const unknownTool = await rpc("tools/call", { name: "delete_skill", arguments: { slug: "morning" } });
     assert.equal(unknownTool.payload.error.code, -32601);
+  });
+});
+
+// Upstream failures seen live on 2026-12-27: raw.githubusercontent.com answered
+// 503, and one HTML error page was returned as the text of the fix skill.
+describe("upstream failures never become skill content", () => {
+  const ERROR_PAGE =
+    "\n<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<html><head><title>503 Backend.max_conn reached</title></head>" +
+    "<body><h1>Error 503 Backend.max_conn reached</h1></body></html>\n";
+  const fallbackEnv = { ...env, SKILL_MD_FALLBACK_BASE_URL: "https://fixtures.local/fallback" };
+
+  function fakeCache(seed = {}) {
+    const store = new Map(Object.entries(seed));
+    const puts = [];
+    const deletes = [];
+    return {
+      store,
+      puts,
+      deletes,
+      async match(key) {
+        return store.has(key.url) ? new Response(store.get(key.url), { status: 200 }) : undefined;
+      },
+      async put(key, response) {
+        const body = await response.text();
+        puts.push({ url: key.url, body });
+        store.set(key.url, body);
+      },
+      async delete(key) {
+        deletes.push(key.url);
+        return store.delete(key.url);
+      }
+    };
+  }
+
+  async function withCache(cache, run) {
+    const previous = globalThis.caches;
+    globalThis.caches = { default: cache };
+    try {
+      return await run();
+    } finally {
+      if (previous === undefined) delete globalThis.caches;
+      else globalThis.caches = previous;
+    }
+  }
+
+  // overrides: url -> Response factory. Fallback URLs map onto the same fixtures.
+  function fetchWith(overrides) {
+    return async (url) => {
+      const key = String(url);
+      if (overrides[key]) return overrides[key]();
+      return fixtureFetch(key.replace("https://fixtures.local/fallback/", "https://fixtures.local/skills/"));
+    };
+  }
+
+  async function callTool(name, args, fetchImpl, useEnv = env) {
+    const response = await handleRequest(
+      new Request("https://mcp.example/mcp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 9, method: "tools/call", params: { name, arguments: args } })
+      }),
+      useEnv,
+      {},
+      fetchImpl
+    );
+    return (await response.json()).result;
+  }
+
+  const fixUrl = "https://fixtures.local/skills/fix/SKILL.md";
+  const fixDisk = readFileSync(join(repoRoot, "skills", "fix", "SKILL.md"), "utf8");
+
+  test("isSkillMarkdown accepts only frontmatter that names the slug", () => {
+    assert.equal(isSkillMarkdown(fixDisk, "fix"), true);
+    assert.equal(isSkillMarkdown(fixDisk, "verify"), false);
+    assert.equal(isSkillMarkdown(ERROR_PAGE, "fix"), false);
+    assert.equal(isSkillMarkdown("", "fix"), false);
+    assert.equal(isSkillMarkdown("---\nname: fix\n", "fix"), false);
+    assert.equal(isSkillMarkdown(undefined, "fix"), false);
+    for (const slug of SKILL_NAMES) {
+      const disk = readFileSync(join(repoRoot, "skills", slug, "SKILL.md"), "utf8");
+      assert.equal(isSkillMarkdown(disk, slug), true, slug);
+    }
+  });
+
+  for (const [label, status] of [
+    ["a 503 error page", 503],
+    ["an error page served with status 200", 200]
+  ]) {
+    test(`get_skill returns a tool error for ${label} and caches nothing bad`, async () => {
+      const cache = fakeCache();
+      const result = await withCache(cache, () =>
+        callTool("get_skill", { slug: "fix" }, fetchWith({ [fixUrl]: () => new Response(ERROR_PAGE, { status }) }))
+      );
+      assert.equal(result.isError, true);
+      assert.equal(result.structuredContent.error, "upstream_unavailable");
+      assert.equal(result.structuredContent.skill_md, undefined);
+      assert.doesNotMatch(JSON.stringify(result), /Backend\.max_conn|<html/);
+      assert.equal(cache.store.has(fixUrl), false);
+      for (const put of cache.puts) assert.doesNotMatch(put.body, /<html/);
+    });
+
+    test(`get_fictional_example returns a tool error for ${label}`, async () => {
+      const result = await callTool(
+        "get_fictional_example",
+        { slug: "fix" },
+        fetchWith({ [fixUrl]: () => new Response(ERROR_PAGE, { status }) })
+      );
+      assert.equal(result.isError, true);
+      assert.doesNotMatch(JSON.stringify(result), /Backend\.max_conn|<html/);
+    });
+  }
+
+  test("a failed primary source falls back to the second source", async () => {
+    const cache = fakeCache();
+    const result = await withCache(cache, () =>
+      callTool(
+        "get_skill",
+        { slug: "fix" },
+        fetchWith({ [fixUrl]: () => new Response(ERROR_PAGE, { status: 503 }) }),
+        fallbackEnv
+      )
+    );
+    assert.equal(result.isError, false);
+    assert.equal(result.structuredContent.skill_md, fixDisk);
+    assert.equal(cache.store.has(fixUrl), false);
+    assert.equal(cache.store.get("https://fixtures.local/fallback/fix/SKILL.md"), fixDisk);
+  });
+
+  test("an error page already in the cache is dropped and refetched", async () => {
+    const cache = fakeCache({ [fixUrl]: ERROR_PAGE });
+    const result = await withCache(cache, () => callTool("get_skill", { slug: "fix" }, fixtureFetch));
+    assert.equal(result.isError, false);
+    assert.equal(result.structuredContent.skill_md, fixDisk);
+    assert.deepEqual(cache.deletes, [fixUrl]);
+    assert.equal(cache.store.get(fixUrl), fixDisk);
+  });
+
+  test("a valid cached skill is served without a new fetch", async () => {
+    const cache = fakeCache({ [fixUrl]: fixDisk });
+    let fetchedFix = 0;
+    const result = await withCache(cache, () =>
+      callTool("get_skill", { slug: "fix" }, async (url) => {
+        if (String(url) === fixUrl) fetchedFix += 1;
+        return fixtureFetch(url);
+      })
+    );
+    assert.equal(result.structuredContent.skill_md, fixDisk);
+    assert.equal(fetchedFix, 0);
+  });
+
+  test("an unavailable or malformed catalog is a tool error, not a crash", async () => {
+    const catalogUrl = "https://fixtures.local/catalog.json";
+    for (const bad of [
+      () => new Response(ERROR_PAGE, { status: 503 }),
+      () => new Response(ERROR_PAGE, { status: 200 }),
+      () => new Response(JSON.stringify({ nope: [] }), { status: 200 })
+    ]) {
+      const cache = fakeCache();
+      const result = await withCache(cache, () =>
+        callTool("search_skills", {}, fetchWith({ [catalogUrl]: bad }))
+      );
+      assert.equal(result.isError, true);
+      assert.equal(cache.store.has(catalogUrl), false);
+    }
+  });
+
+  test("a network failure is a tool error", async () => {
+    const result = await callTool(
+      "get_skill",
+      { slug: "fix" },
+      fetchWith({
+        [fixUrl]: () => {
+          throw new Error("connection reset");
+        }
+      })
+    );
+    assert.equal(result.isError, true);
+    assert.doesNotMatch(JSON.stringify(result), /connection reset/);
   });
 });

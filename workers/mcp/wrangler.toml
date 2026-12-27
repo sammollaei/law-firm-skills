@@ -10,8 +10,12 @@ workers_dev = true
 [vars]
 # Upstream published artifacts. Tests override these with local fixture URLs.
 SKILLS_JSON_URL = "https://lawfirmskills.com/skills.json"
-CATALOG_JSON_URL = "https://raw.githubusercontent.com/sammollaei/law-firm-skills/main/docs/_data/catalog.json"
-SKILL_MD_BASE_URL = "https://raw.githubusercontent.com/sammollaei/law-firm-skills/main/skills"
+# Primary source is the published site. raw.githubusercontent.com is only a
+# fallback: on 2026-12-27 it returned 503 to this Worker for 5 of 24 skills.
+CATALOG_JSON_URL = "https://lawfirmskills.com/_data/catalog.json"
+CATALOG_JSON_FALLBACK_URL = "https://raw.githubusercontent.com/sammollaei/law-firm-skills/main/docs/_data/catalog.json"
+SKILL_MD_BASE_URL = "https://lawfirmskills.com/.well-known/agent-skills"
+SKILL_MD_FALLBACK_BASE_URL = "https://raw.githubusercontent.com/sammollaei/law-firm-skills/main/skills"
 SITE_ORIGIN = "https://lawfirmskills.com"
 GITHUB_REPO = "https://github.com/sammollaei/law-firm-skills"
 CACHE_TTL_SECONDS = "600"

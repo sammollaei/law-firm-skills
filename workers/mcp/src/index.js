@@ -4,11 +4,9 @@
  * Zero-auth, read-only, stateless Streamable HTTP JSON-RPC 2.0.
  */
 
-export const REVIEW_NOTICE =
-  "Output is AI-generated and is not legal advice. A licensed attorney must review it before anyone relies on it.";
+import { isSkillMarkdown, parseSkillsArrayJson } from "./validate.js";
 
-export const PUBLISHER_LINE =
-  "Published by Sam Mollaei. Law Firm Skills is not a law firm and doesn't provide legal services.";
+import { PUBLISHER_LINE, REVIEW_NOTICE } from "./constants.js";
 
 const SERVER_NAME = "law-firm-skills-mcp";
 const SERVER_VERSION = "0.5.9";
@@ -188,12 +186,10 @@ function ttlSeconds(env) {
 function configFromEnv(env = {}) {
   return {
     skillsJsonUrl: env.SKILLS_JSON_URL || "https://lawfirmskills.com/skills.json",
-    catalogJsonUrl:
-      env.CATALOG_JSON_URL ||
-      "https://raw.githubusercontent.com/sammollaei/law-firm-skills/main/docs/_data/catalog.json",
-    skillMdBaseUrl:
-      env.SKILL_MD_BASE_URL ||
-      "https://raw.githubusercontent.com/sammollaei/law-firm-skills/main/skills",
+    catalogJsonUrl: env.CATALOG_JSON_URL || "https://lawfirmskills.com/_data/catalog.json",
+    catalogJsonFallbackUrl: env.CATALOG_JSON_FALLBACK_URL || "",
+    skillMdBaseUrl: env.SKILL_MD_BASE_URL || "https://lawfirmskills.com/.well-known/agent-skills",
+    skillMdFallbackBaseUrl: env.SKILL_MD_FALLBACK_BASE_URL || "",
     siteOrigin: (env.SITE_ORIGIN || "https://lawfirmskills.com").replace(/\/$/, ""),
     githubRepo: (env.GITHUB_REPO || "https://github.com/sammollaei/law-firm-skills").replace(/\/$/, ""),
     cacheTtl: ttlSeconds(env)
@@ -247,66 +243,87 @@ function skillSummary(skill, catalogEntry, cfg) {
   };
 }
 
-async function cachedFetch(url, cfg, ctx, fetchImpl) {
+function upstreamError(message, extra = {}) {
+  return Object.assign(new Error(message), { status: 502, upstream: true, ...extra });
+}
+
+// Fetch text and return it only when isValid accepts it. Only a validated
+// body is cached, and a cached body is validated again before it is used, so
+// an upstream error page can never be stored or served as content.
+async function cachedText(url, cfg, ctx, fetchImpl, isValid) {
   const cacheTtl = cfg.cacheTtl;
   const cache = typeof caches !== "undefined" ? caches.default : null;
   const cacheKey = new Request(url, { method: "GET" });
   if (cache) {
     const hit = await cache.match(cacheKey);
-    if (hit) return hit;
+    if (hit) {
+      const cachedBody = await hit.text();
+      if (isValid(cachedBody)) return cachedBody;
+      const drop = cache.delete(cacheKey);
+      if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(drop);
+      else await drop;
+    }
   }
   let response;
   try {
     response = await fetchImpl(url, {
       method: "GET",
-      headers: { Accept: "application/json, text/plain, text/markdown;q=0.9, */*;q=0.8" },
-      cf: { cacheTtl, cacheEverything: true }
+      headers: { Accept: "application/json, text/plain, text/markdown;q=0.9, */*;q=0.8" }
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    throw Object.assign(new Error(`Upstream fetch failed for ${url}: ${message}`), { status: 502 });
+    throw upstreamError(`Upstream fetch failed for ${url}: ${message}`);
   }
   if (!response.ok) {
-    throw Object.assign(new Error(`Upstream ${response.status} for ${url}`), {
-      status: 502,
-      upstreamStatus: response.status
-    });
+    throw upstreamError(`Upstream ${response.status} for ${url}`, { upstreamStatus: response.status });
+  }
+  const body = await response.text();
+  if (!isValid(body)) {
+    throw upstreamError(`Upstream body was not valid for ${url}`, { upstreamStatus: response.status });
   }
   if (cache) {
-    const stored = new Response(response.clone().body, response);
-    stored.headers.set("Cache-Control", `public, max-age=${cacheTtl}`);
+    const stored = new Response(body, {
+      status: 200,
+      headers: {
+        "Content-Type": response.headers.get("Content-Type") || "text/plain; charset=utf-8",
+        "Cache-Control": `public, max-age=${cacheTtl}`
+      }
+    });
     const put = cache.put(cacheKey, stored);
     if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(put);
     else await put;
   }
-  return response;
+  return body;
 }
 
-async function readJson(url, cfg, ctx, fetchImpl) {
-  const response = await cachedFetch(url, cfg, ctx, fetchImpl);
-  try {
-    return await response.json();
-  } catch {
-    throw Object.assign(new Error(`Upstream JSON was invalid for ${url}`), { status: 502 });
+// Try each source in order and return the first validated body.
+async function firstValidText(urls, cfg, ctx, fetchImpl, isValid) {
+  let lastError;
+  for (const url of urls.filter(Boolean)) {
+    try {
+      return await cachedText(url, cfg, ctx, fetchImpl, isValid);
+    } catch (error) {
+      lastError = error;
+    }
   }
+  throw lastError || upstreamError("No upstream source is configured");
 }
 
-async function readText(url, cfg, ctx, fetchImpl) {
-  const response = await cachedFetch(url, cfg, ctx, fetchImpl);
-  return response.text();
+async function readSkillsArrayJson(urls, label, cfg, ctx, fetchImpl) {
+  let text;
+  try {
+    text = await firstValidText(urls, cfg, ctx, fetchImpl, (body) => parseSkillsArrayJson(body) !== null);
+  } catch (error) {
+    throw upstreamError(`${label} is unavailable: ${error instanceof Error ? error.message : String(error)}`);
+  }
+  return parseSkillsArrayJson(text);
 }
 
 async function loadCatalog(cfg, ctx, fetchImpl) {
   const [skillsDoc, catalogDoc] = await Promise.all([
-    readJson(cfg.skillsJsonUrl, cfg, ctx, fetchImpl),
-    readJson(cfg.catalogJsonUrl, cfg, ctx, fetchImpl)
+    readSkillsArrayJson([cfg.skillsJsonUrl], "skills.json", cfg, ctx, fetchImpl),
+    readSkillsArrayJson([cfg.catalogJsonUrl, cfg.catalogJsonFallbackUrl], "catalog.json", cfg, ctx, fetchImpl)
   ]);
-  if (!skillsDoc || !Array.isArray(skillsDoc.skills)) {
-    throw Object.assign(new Error("skills.json is missing a skills array"), { status: 502 });
-  }
-  if (!catalogDoc || !Array.isArray(catalogDoc.skills)) {
-    throw Object.assign(new Error("catalog.json is missing a skills array"), { status: 502 });
-  }
   const catalogByName = new Map(catalogDoc.skills.map((entry) => [entry.name, entry]));
   return { skillsDoc, catalogDoc, catalogByName };
 }
@@ -375,13 +392,10 @@ function unknownSlugError(slug) {
 }
 
 async function loadSkillText(slug, cfg, ctx, fetchImpl) {
-  const url = `${cfg.skillMdBaseUrl.replace(/\/$/, "")}/${slug}/SKILL.md`;
-  try {
-    return await readText(url, cfg, ctx, fetchImpl);
-  } catch (error) {
-    if (error.upstreamStatus === 404) throw unknownSlugError(slug);
-    throw error;
-  }
+  const urls = [cfg.skillMdBaseUrl, cfg.skillMdFallbackBaseUrl]
+    .filter(Boolean)
+    .map((base) => `${base.replace(/\/$/, "")}/${slug}/SKILL.md`);
+  return firstValidText(urls, cfg, ctx, fetchImpl, (body) => isSkillMarkdown(body, slug));
 }
 
 async function callTool(name, args, cfg, ctx, fetchImpl) {
@@ -533,6 +547,17 @@ function toolResult(payload) {
   };
 }
 
+// A published file could not be loaded or failed validation. The caller gets
+// a tool error it can read and retry, never a failed body presented as content.
+function unavailableResult() {
+  const message = "Law Firm Skills content is temporarily unavailable. Try again in a minute.";
+  return {
+    content: [{ type: "text", text: message }],
+    structuredContent: { error: "upstream_unavailable", message, retryable: true },
+    isError: true
+  };
+}
+
 async function handleRpc(message, cfg, ctx, fetchImpl) {
   if (!message || typeof message !== "object" || Array.isArray(message)) {
     return rpcError(null, -32600, "Invalid Request");
@@ -577,7 +602,14 @@ async function handleRpc(message, cfg, ctx, fetchImpl) {
 
     if (message.method === "tools/call") {
       const { name, args } = toolArgs(message.params);
-      const payload = await callTool(name, args, cfg, ctx, fetchImpl);
+      let payload;
+      try {
+        payload = await callTool(name, args, cfg, ctx, fetchImpl);
+      } catch (error) {
+        if (!error || !error.upstream) throw error;
+        console.error(JSON.stringify({ message: "mcp upstream unavailable", tool: name, error: error.message }));
+        return rpcResult(id, unavailableResult());
+      }
       return rpcResult(id, toolResult(payload));
     }
 
