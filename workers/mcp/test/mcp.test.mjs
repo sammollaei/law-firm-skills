@@ -792,9 +792,9 @@ describe("upstream failures never become skill content", () => {
   });
 });
 
-// Items 2 to 4 of the 2026-12-28 spec: short list answers, typed outputs, and
-// the preview-only switch for where get_skill puts the SKILL.md text.
-describe("list size, output schemas and the skill body switch", () => {
+// Items 2 to 4 of the 2026-12-28 spec: short list answers and typed outputs.
+// Item 3 (send the SKILL.md once) was tested and closed: both copies stay.
+describe("list size and output schemas", () => {
   // Small JSON Schema checker covering exactly the keywords the output
   // schemas use. An unknown keyword fails the test instead of passing quietly.
   const KEYWORDS = new Set([
@@ -860,8 +860,8 @@ describe("list size, output schemas and the skill body switch", () => {
     );
     return response.json();
   }
-  async function schemas(useEnv = env) {
-    const listed = await rpcWith(useEnv, "tools/list", {});
+  async function schemas() {
+    const listed = await rpcWith(env, "tools/list", {});
     return new Map(listed.result.tools.map((tool) => [tool.name, tool.outputSchema]));
   }
   const tokens = (payload) => Math.ceil(JSON.stringify(payload).length / 4);
@@ -995,37 +995,53 @@ describe("list size, output schemas and the skill body switch", () => {
     assert.equal(other.result.structuredContent.count, 24);
   });
 
-  test("get_skill body switch: default sends both, the two preview modes send one copy", async () => {
-    const args = { name: "get_skill", arguments: { slug: "morning" } };
+  test("get_skill sends the SKILL.md in both blocks, and no env setting can drop one", async () => {
+    // Checked on previews 2026-12-28: Claude Code gives the model only
+    // structuredContent and Codex only the text block.
     const body = readFileSync(join(repoRoot, "skills/morning/SKILL.md"), "utf8");
-
-    for (const mode of [undefined, "both", "nonsense", ""]) {
-      const useEnv = mode === undefined ? env : { ...env, SKILL_BODY_MODE: mode };
-      const payload = await rpcWith(useEnv, "tools/call", args);
+    for (const useEnv of [env, { ...env, SKILL_BODY_MODE: "text" }, { ...env, SKILL_BODY_MODE: "structured" }]) {
+      const payload = await rpcWith(useEnv, "tools/call", { name: "get_skill", arguments: { slug: "morning" } });
       assert.equal(payload.result.structuredContent.skill_md, body);
       assert.equal(JSON.parse(payload.result.content[0].text).skill_md, body);
     }
+  });
 
-    const textOnly = { ...env, SKILL_BODY_MODE: "text" };
-    const inText = await rpcWith(textOnly, "tools/call", args);
-    assert.equal(inText.result.content[0].text, body);
-    assert.equal("skill_md" in inText.result.structuredContent, false);
-    assert.equal(inText.result.structuredContent.slug, "morning");
-    assert.deepEqual(violations((await schemas(textOnly)).get("get_skill"), inText.result.structuredContent), []);
-
-    const structuredOnly = { ...env, SKILL_BODY_MODE: "structured" };
-    const inStructured = await rpcWith(structuredOnly, "tools/call", args);
-    assert.equal(inStructured.result.structuredContent.skill_md, body);
-    assert.ok(!inStructured.result.content[0].text.includes(body.slice(200, 400)));
-    assert.deepEqual(
-      violations((await schemas(structuredOnly)).get("get_skill"), inStructured.result.structuredContent),
-      []
-    );
-
-    // The switch touches get_skill only.
-    for (const useEnv of [textOnly, structuredOnly]) {
-      const example = await rpcWith(useEnv, "tools/call", { name: "get_fictional_example", arguments: { slug: "morning" } });
-      assert.deepEqual(JSON.parse(example.result.content[0].text), example.result.structuredContent);
+  test("a catalog with optional fields missing still produces answers that match the schemas", async () => {
+    const bare = (skill) => (skill.name === "morning" ? { name: "morning" } : skill);
+    const fetchBare = async (url) => {
+      const target = String(url);
+      if (target.endsWith("/skills.json")) {
+        const { version: _v, license: _l, publisher: _p, ...rest } = skillsJson;
+        return new Response(JSON.stringify({ ...rest, skills: skillsJson.skills.map(bare) }), { status: 200 });
+      }
+      if (target.endsWith("/catalog.json")) {
+        return new Response(JSON.stringify({ ...catalogJson, skills: catalogJson.skills.map(bare) }), { status: 200 });
+      }
+      return fixtureFetch(url);
+    };
+    const bySchema = await schemas();
+    for (const [name, args] of [
+      ["search_skills", {}],
+      ["list_by_role", {}],
+      ["get_skill", { slug: "morning" }],
+      ["get_fictional_example", { slug: "morning" }]
+    ]) {
+      const payload = await rpcWith(env, "tools/call", { name, arguments: args }, fetchBare);
+      assert.equal(payload.result.isError, false, name);
+      assert.deepEqual(violations(bySchema.get(name), payload.result.structuredContent), [], name);
     }
+    const row = (await rpcWith(env, "tools/call", { name: "search_skills", arguments: {} }, fetchBare)).result
+      .structuredContent.skills.find((item) => item.slug === "morning");
+    assert.deepEqual(row, { slug: "morning", title: "morning", summary: "", roles: [], estimated_minutes: null, category: null });
+  });
+
+  test("a summary cut never ends on half an emoji", async () => {
+    const emoji = { ...skillsJson, skills: skillsJson.skills.map((skill) =>
+      skill.name === "morning" ? { ...skill, description: `${"x".repeat(156)}\u{1F600}${"y".repeat(50)}` } : skill) };
+    const fetchEmoji = async (url) =>
+      String(url).endsWith("/skills.json") ? new Response(JSON.stringify(emoji), { status: 200 }) : fixtureFetch(url);
+    const payload = await rpcWith(env, "tools/call", { name: "search_skills", arguments: {} }, fetchEmoji);
+    const summary = payload.result.structuredContent.skills.find((row) => row.slug === "morning").summary;
+    assert.equal(summary, `${"x".repeat(156)}...`);
   });
 });

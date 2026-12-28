@@ -53,7 +53,6 @@ const READ_ONLY_ANNOTATIONS = {
 
 const MAX_LIST_ROWS = 24;
 const SUMMARY_MAX_CHARS = 160;
-const SKILL_BODY_MODES = new Set(["both", "text", "structured"]);
 
 const STRING = { type: "string" };
 const STRING_LIST = { type: "array", items: STRING };
@@ -103,14 +102,14 @@ const UNAVAILABLE_SCHEMA = {
   additionalProperties: false
 };
 
-function outputSchema(properties, optional = []) {
+function outputSchema(properties) {
   return {
     type: "object",
     anyOf: [
       {
         type: "object",
         properties,
-        required: Object.keys(properties).filter((key) => !optional.includes(key)),
+        required: Object.keys(properties),
         additionalProperties: false
       },
       UNAVAILABLE_SCHEMA
@@ -270,18 +269,6 @@ const TOOLS = [
   }
 ];
 
-// Preview-only switch for the get_skill body (SKILL_BODY_MODE): "text" puts
-// the SKILL.md only in the text block, "structured" only in
-// structuredContent. The default, "both", is what production serves.
-function toolsFor(cfg) {
-  if (cfg.skillBodyMode !== "text") return TOOLS;
-  return TOOLS.map((tool) =>
-    tool.name === "get_skill"
-      ? { ...tool, outputSchema: outputSchema(GET_SKILL_OUTPUT_PROPERTIES, ["skill_md"]) }
-      : tool
-  );
-}
-
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
@@ -348,7 +335,6 @@ function configFromEnv(env = {}) {
     siteOrigin: (env.SITE_ORIGIN || "https://lawfirmskills.com").replace(/\/$/, ""),
     githubRepo: (env.GITHUB_REPO || "https://github.com/sammollaei/law-firm-skills").replace(/\/$/, ""),
     cacheTtl: ttlSeconds(env),
-    skillBodyMode: SKILL_BODY_MODES.has(env.SKILL_BODY_MODE) ? env.SKILL_BODY_MODE : "both",
     fetchTimeoutMs: fetchTimeoutMs(env)
   };
 }
@@ -414,7 +400,8 @@ function shortSummary(text) {
   const cut = clean.slice(0, SUMMARY_MAX_CHARS - 3);
   const space = cut.lastIndexOf(" ");
   const base = space >= SUMMARY_MAX_CHARS / 2 ? cut.slice(0, space) : cut;
-  return `${base.replace(/[\s,;:.]+$/, "")}...`;
+  // Never end on half of a two-unit character such as an emoji.
+  return `${base.replace(/[\uD800-\uDBFF]$/, "").replace(/[\s,;:.]+$/, "")}...`;
 }
 
 function listRow(skill, catalogEntry) {
@@ -802,22 +789,10 @@ async function callTool(name, args, cfg, ctx, fetchImpl) {
   throw error;
 }
 
-// The text block is the same JSON as structuredContent, for clients that read
-// only text. It is compact: indentation added about a third to every answer.
-function toolResult(payload, name, cfg) {
-  if (name === "get_skill" && cfg.skillBodyMode === "text") {
-    const { skill_md: body, ...rest } = payload;
-    return { content: [{ type: "text", text: body }], structuredContent: rest, isError: false };
-  }
-  if (name === "get_skill" && cfg.skillBodyMode === "structured") {
-    const { skill_md: _body, ...rest } = payload;
-    const pointer = { ...rest, skill_md: "The SKILL.md text is in structuredContent.skill_md." };
-    return {
-      content: [{ type: "text", text: JSON.stringify(pointer) }],
-      structuredContent: payload,
-      isError: false
-    };
-  }
+// The text block is the same JSON as structuredContent, compact. Both stay:
+// tested 2026-12-28, Claude Code hands the model only structuredContent and
+// Codex only the text block, so dropping either copy hides the skill from one.
+function toolResult(payload) {
   return {
     content: [{ type: "text", text: JSON.stringify(payload) }],
     structuredContent: payload,
@@ -875,7 +850,7 @@ async function handleRpc(message, cfg, ctx, fetchImpl) {
     }
 
     if (message.method === "tools/list") {
-      return rpcResult(id, { tools: toolsFor(cfg) });
+      return rpcResult(id, { tools: TOOLS });
     }
 
     if (message.method === "tools/call") {
@@ -898,7 +873,7 @@ async function handleRpc(message, cfg, ctx, fetchImpl) {
         );
         return rpcResult(id, unavailableResult());
       }
-      return rpcResult(id, toolResult(payload, name, cfg));
+      return rpcResult(id, toolResult(payload));
     }
 
     return rpcError(id, -32601, "Method not found", { method: message.method });
