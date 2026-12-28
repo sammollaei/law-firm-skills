@@ -33,10 +33,12 @@ npx wrangler dev
 
 | Tool | Purpose |
 |---|---|
-| `search_skills` | Search by optional `query`, `role` (`solo`, `managing-partner`, `legal-ops`), or `category` / `workflow`. |
+| `search_skills` | Search by optional `query`, `role` (`solo`, `managing-partner`, `legal-ops`), or `category` / `workflow`. Optional `limit` (1 to 24). Returns `count`, `total` and short rows: `slug`, `title`, `summary`, `roles`, `estimated_minutes`, `category`. |
 | `get_skill` | Fetch one skill by `slug`, including full `SKILL.md` text. `meeting` and `meeting-review` both resolve to the meeting skill. |
 | `get_fictional_example` | Return the fictional sample input, what good output looks like, and a ready-to-paste combined prompt. |
-| `list_by_role` | List skills for `solo`, `managing-partner`, `legal-ops`, or `all`. |
+| `list_by_role` | List skills for `solo`, `managing-partner`, `legal-ops`, or `all`. Each skill appears once with its roles, in the same short rows. |
+
+List rows carry no links. Call `get_skill` for the full text, `web_url` and `github_url`. Every tool declares an `outputSchema`, and each answer is sent as a text block plus matching `structuredContent`.
 
 ## Verify with curl
 
@@ -58,7 +60,7 @@ curl -sS https://mcp.lawfirmskills.com/mcp \
 
 curl -sS https://mcp.lawfirmskills.com/mcp \
   -H 'Content-Type: application/json' \
-  -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"search_skills","arguments":{"query":"morning","role":"solo"}}}'
+  -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"search_skills","arguments":{"query":"morning","role":"solo","limit":3}}}'
 
 curl -sS https://mcp.lawfirmskills.com/mcp \
   -H 'Content-Type: application/json' \
