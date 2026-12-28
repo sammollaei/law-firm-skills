@@ -51,12 +51,136 @@ const READ_ONLY_ANNOTATIONS = {
   openWorldHint: false
 };
 
+const MAX_LIST_ROWS = 24;
+const SUMMARY_MAX_CHARS = 160;
+const SKILL_BODY_MODES = new Set(["both", "text", "structured"]);
+
+const STRING = { type: "string" };
+const STRING_LIST = { type: "array", items: STRING };
+const NULLABLE_STRING = { type: ["string", "null"] };
+const NULLABLE_NUMBER = { type: ["number", "null"] };
+
+// One row of a list answer. Lists stay short: the long description and the
+// two URLs are in get_skill.
+const LIST_ROW_PROPERTIES = {
+  slug: STRING,
+  title: STRING,
+  summary: { type: "string", maxLength: SUMMARY_MAX_CHARS },
+  roles: STRING_LIST,
+  estimated_minutes: NULLABLE_NUMBER,
+  category: NULLABLE_STRING
+};
+const LIST_ROW_SCHEMA = {
+  type: "object",
+  properties: LIST_ROW_PROPERTIES,
+  required: Object.keys(LIST_ROW_PROPERTIES),
+  additionalProperties: false
+};
+
+// The full header get_skill and get_fictional_example share.
+const SKILL_HEADER_PROPERTIES = {
+  slug: STRING,
+  title: STRING,
+  summary: STRING,
+  roles: STRING_LIST,
+  estimated_minutes: NULLABLE_NUMBER,
+  category: NULLABLE_STRING,
+  web_url: STRING,
+  github_url: STRING
+};
+
+// What a tool returns with isError true when a published file cannot be
+// loaded. It is part of every output schema because clients built on the
+// official SDKs check an error result's structuredContent against the schema.
+const UNAVAILABLE_SCHEMA = {
+  type: "object",
+  properties: {
+    error: { type: "string", enum: ["upstream_unavailable"] },
+    message: STRING,
+    retryable: { type: "boolean" }
+  },
+  required: ["error", "message", "retryable"],
+  additionalProperties: false
+};
+
+function outputSchema(properties, optional = []) {
+  return {
+    type: "object",
+    anyOf: [
+      {
+        type: "object",
+        properties,
+        required: Object.keys(properties).filter((key) => !optional.includes(key)),
+        additionalProperties: false
+      },
+      UNAVAILABLE_SCHEMA
+    ]
+  };
+}
+
+const SEARCH_OUTPUT_PROPERTIES = {
+  count: { type: "integer" },
+  total: { type: "integer" },
+  skills: { type: "array", items: LIST_ROW_SCHEMA },
+  notice: STRING
+};
+
+const LIST_BY_ROLE_OUTPUT_PROPERTIES = {
+  role: { type: "string", enum: ["all", "solo", "managing-partner", "legal-ops"] },
+  count: { type: "integer" },
+  skills: { type: "array", items: LIST_ROW_SCHEMA },
+  notice: STRING
+};
+
+const GET_SKILL_OUTPUT_PROPERTIES = {
+  ...SKILL_HEADER_PROPERTIES,
+  skill_md: STRING,
+  metadata: {
+    type: "object",
+    properties: {
+      name: STRING,
+      title: STRING,
+      category: NULLABLE_STRING,
+      version: NULLABLE_STRING,
+      roles: STRING_LIST,
+      estimated_minutes: NULLABLE_NUMBER,
+      sensitive_data_warning: { type: "boolean" },
+      license: STRING,
+      publisher: STRING
+    },
+    required: [
+      "name",
+      "title",
+      "category",
+      "version",
+      "roles",
+      "estimated_minutes",
+      "sensitive_data_warning",
+      "license",
+      "publisher"
+    ],
+    additionalProperties: false
+  },
+  notice: STRING,
+  publisher: STRING
+};
+
+const FICTIONAL_EXAMPLE_OUTPUT_PROPERTIES = {
+  ...SKILL_HEADER_PROPERTIES,
+  fictional_example: STRING,
+  what_good_output_looks_like: STRING_LIST,
+  will_not: STRING_LIST,
+  combined_prompt: STRING,
+  notice: STRING,
+  sensitive_data_warning: STRING
+};
+
 const TOOLS = [
   {
     name: "search_skills",
     title: "Search Law Firm Skills",
     description:
-      "Search the 24 Law Firm Skills by optional keyword, role, or category. Returns slug, title, summary, roles, estimated minutes, web URL, and GitHub source URL.",
+      "Search the 24 Law Firm Skills by optional keyword, role, or category. Returns slug, title, a short summary, roles, estimated minutes, and category. Call get_skill for the full text and links.",
     annotations: READ_ONLY_ANNOTATIONS,
     inputSchema: {
       type: "object",
@@ -76,10 +200,17 @@ const TOOLS = [
         workflow: {
           type: "string",
           description: "Alias for category."
+        },
+        limit: {
+          type: "integer",
+          minimum: 1,
+          maximum: MAX_LIST_ROWS,
+          description: "Optional maximum number of skills to return. Defaults to 24."
         }
       },
       additionalProperties: false
-    }
+    },
+    outputSchema: outputSchema(SEARCH_OUTPUT_PROPERTIES)
   },
   {
     name: "get_skill",
@@ -97,7 +228,8 @@ const TOOLS = [
       },
       required: ["slug"],
       additionalProperties: false
-    }
+    },
+    outputSchema: outputSchema(GET_SKILL_OUTPUT_PROPERTIES)
   },
   {
     name: "get_fictional_example",
@@ -115,13 +247,14 @@ const TOOLS = [
       },
       required: ["slug"],
       additionalProperties: false
-    }
+    },
+    outputSchema: outputSchema(FICTIONAL_EXAMPLE_OUTPUT_PROPERTIES)
   },
   {
     name: "list_by_role",
     title: "List Skills by Role",
     description:
-      "List Law Firm Skills grouped or filtered by role: solo, managing-partner, legal-ops, or all.",
+      "List Law Firm Skills for one role (solo, managing-partner, or legal-ops) or all of them. Each skill appears once with its roles.",
     annotations: READ_ONLY_ANNOTATIONS,
     inputSchema: {
       type: "object",
@@ -132,9 +265,22 @@ const TOOLS = [
         }
       },
       additionalProperties: false
-    }
+    },
+    outputSchema: outputSchema(LIST_BY_ROLE_OUTPUT_PROPERTIES)
   }
 ];
+
+// Preview-only switch for the get_skill body (SKILL_BODY_MODE): "text" puts
+// the SKILL.md only in the text block, "structured" only in
+// structuredContent. The default, "both", is what production serves.
+function toolsFor(cfg) {
+  if (cfg.skillBodyMode !== "text") return TOOLS;
+  return TOOLS.map((tool) =>
+    tool.name === "get_skill"
+      ? { ...tool, outputSchema: outputSchema(GET_SKILL_OUTPUT_PROPERTIES, ["skill_md"]) }
+      : tool
+  );
+}
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -202,6 +348,7 @@ function configFromEnv(env = {}) {
     siteOrigin: (env.SITE_ORIGIN || "https://lawfirmskills.com").replace(/\/$/, ""),
     githubRepo: (env.GITHUB_REPO || "https://github.com/sammollaei/law-firm-skills").replace(/\/$/, ""),
     cacheTtl: ttlSeconds(env),
+    skillBodyMode: SKILL_BODY_MODES.has(env.SKILL_BODY_MODE) ? env.SKILL_BODY_MODE : "both",
     fetchTimeoutMs: fetchTimeoutMs(env)
   };
 }
@@ -251,6 +398,42 @@ function skillSummary(skill, catalogEntry, cfg) {
     web_url: skill.page || webUrl(cfg.siteOrigin, skill.name),
     github_url: skill.source || sourceUrl(cfg.githubRepo, skill.name)
   };
+}
+
+// A list summary: whole sentences when one ends between half and the full
+// limit, otherwise cut at a word with "...". Never longer than the limit.
+function shortSummary(text) {
+  const clean = String(text || "").replace(/\s+/g, " ").trim();
+  if (clean.length <= SUMMARY_MAX_CHARS) return clean;
+  const window = clean.slice(0, SUMMARY_MAX_CHARS + 1);
+  let sentenceEnd = -1;
+  for (const match of window.matchAll(/[.!?](?=\s)/g)) {
+    if (match.index + 1 <= SUMMARY_MAX_CHARS) sentenceEnd = match.index + 1;
+  }
+  if (sentenceEnd >= SUMMARY_MAX_CHARS / 2) return clean.slice(0, sentenceEnd);
+  const cut = clean.slice(0, SUMMARY_MAX_CHARS - 3);
+  const space = cut.lastIndexOf(" ");
+  const base = space >= SUMMARY_MAX_CHARS / 2 ? cut.slice(0, space) : cut;
+  return `${base.replace(/[\s,;:.]+$/, "")}...`;
+}
+
+function listRow(skill, catalogEntry) {
+  return {
+    slug: skill.name,
+    title: skill.title || catalogEntry?.title || skill.name,
+    summary: shortSummary(skill.description || catalogEntry?.when || ""),
+    roles: publicRoles(skill.roles || catalogEntry?.roles || []),
+    estimated_minutes: skill.estimated_minutes ?? catalogEntry?.estimated_minutes ?? null,
+    category: skill.category || catalogEntry?.category || null
+  };
+}
+
+// undefined means the caller sent something that is not a count.
+function resolveLimit(raw) {
+  if (raw === undefined || raw === null || raw === "") return MAX_LIST_ROWS;
+  const value = typeof raw === "string" && /^\d{1,6}$/.test(raw.trim()) ? Number(raw.trim()) : raw;
+  if (typeof value !== "number" || !Number.isInteger(value) || value < 1) return undefined;
+  return Math.min(value, MAX_LIST_ROWS);
 }
 
 function upstreamError(message, extra = {}) {
@@ -487,6 +670,16 @@ async function callTool(name, args, cfg, ctx, fetchImpl) {
   if ((name === "get_skill" || name === "get_fictional_example") && (typeof args.slug !== "string" || !args.slug.trim())) {
     throw missingSlugError();
   }
+  const limit = name === "search_skills" ? resolveLimit(args.limit) : MAX_LIST_ROWS;
+  if (limit === undefined) {
+    const error = new Error("Invalid limit");
+    error.rpc = {
+      code: -32602,
+      message: "Invalid params",
+      data: { limit: args.limit, allowed: `a whole number from 1 to ${MAX_LIST_ROWS}` }
+    };
+    throw error;
+  }
 
   const { skillsDoc, catalogByName } = await loadCatalog(cfg, ctx, fetchImpl);
 
@@ -510,10 +703,12 @@ async function callTool(name, args, cfg, ctx, fetchImpl) {
         if (category && String(skill.category || "").toLowerCase() !== category) return false;
         return matchesQuery(skill, catalogEntry, query);
       })
-      .map((skill) => skillSummary(skill, catalogByName.get(skill.name), cfg));
+      .map((skill) => listRow(skill, catalogByName.get(skill.name)));
+    const skills = matches.slice(0, limit);
     return {
-      count: matches.length,
-      skills: matches,
+      count: skills.length,
+      total: matches.length,
+      skills,
       notice: REVIEW_NOTICE
     };
   }
@@ -530,11 +725,11 @@ async function callTool(name, args, cfg, ctx, fetchImpl) {
       skill_md: text,
       metadata: {
         name: skill.name,
-        title: skill.title,
-        category: skill.category,
-        version: skill.version || skillsDoc.version,
+        title: skill.title || catalogEntry?.title || skill.name,
+        category: skill.category || catalogEntry?.category || null,
+        version: skill.version || skillsDoc.version || null,
         roles: publicRoles(skill.roles),
-        estimated_minutes: skill.estimated_minutes,
+        estimated_minutes: skill.estimated_minutes ?? catalogEntry?.estimated_minutes ?? null,
         sensitive_data_warning: skill.sensitive_data_warning === true,
         license: skillsDoc.license || "MIT",
         publisher: skillsDoc.publisher || "Sam Mollaei"
@@ -589,36 +784,15 @@ async function callTool(name, args, cfg, ctx, fetchImpl) {
       };
       throw error;
     }
-    const summaries = skillsDoc.skills.map((skill) =>
-      skillSummary(skill, catalogByName.get(skill.name), cfg)
-    );
-    if (role !== "all") {
-      const catalogRole = role;
-      const skills = summaries.filter((skill) =>
-        (skillsDoc.skills.find((item) => item.name === skill.slug)?.roles || []).includes(catalogRole)
-      );
-      return {
-        role: PUBLIC_ROLES[catalogRole],
-        count: skills.length,
-        skills,
-        notice: REVIEW_NOTICE
-      };
-    }
-    const groups = {
-      solo: [],
-      "managing-partner": [],
-      "legal-ops": []
-    };
-    for (const skill of skillsDoc.skills) {
-      const summary = skillSummary(skill, catalogByName.get(skill.name), cfg);
-      for (const catalogRole of skill.roles || []) {
-        const publicRole = PUBLIC_ROLES[catalogRole];
-        if (publicRole) groups[publicRole].push(summary);
-      }
-    }
+    // Each skill once, with its roles. "all" used to repeat a skill under
+    // every role it has, which tripled the answer.
+    const skills = skillsDoc.skills
+      .filter((skill) => role === "all" || (skill.roles || []).includes(role))
+      .map((skill) => listRow(skill, catalogByName.get(skill.name)));
     return {
-      role: "all",
-      groups,
+      role: role === "all" ? "all" : PUBLIC_ROLES[role],
+      count: skills.length,
+      skills,
       notice: REVIEW_NOTICE
     };
   }
@@ -628,9 +802,24 @@ async function callTool(name, args, cfg, ctx, fetchImpl) {
   throw error;
 }
 
-function toolResult(payload) {
+// The text block is the same JSON as structuredContent, for clients that read
+// only text. It is compact: indentation added about a third to every answer.
+function toolResult(payload, name, cfg) {
+  if (name === "get_skill" && cfg.skillBodyMode === "text") {
+    const { skill_md: body, ...rest } = payload;
+    return { content: [{ type: "text", text: body }], structuredContent: rest, isError: false };
+  }
+  if (name === "get_skill" && cfg.skillBodyMode === "structured") {
+    const { skill_md: _body, ...rest } = payload;
+    const pointer = { ...rest, skill_md: "The SKILL.md text is in structuredContent.skill_md." };
+    return {
+      content: [{ type: "text", text: JSON.stringify(pointer) }],
+      structuredContent: payload,
+      isError: false
+    };
+  }
   return {
-    content: [{ type: "text", text: JSON.stringify(payload, null, 2) }],
+    content: [{ type: "text", text: JSON.stringify(payload) }],
     structuredContent: payload,
     isError: false
   };
@@ -686,7 +875,7 @@ async function handleRpc(message, cfg, ctx, fetchImpl) {
     }
 
     if (message.method === "tools/list") {
-      return rpcResult(id, { tools: TOOLS });
+      return rpcResult(id, { tools: toolsFor(cfg) });
     }
 
     if (message.method === "tools/call") {
@@ -709,7 +898,7 @@ async function handleRpc(message, cfg, ctx, fetchImpl) {
         );
         return rpcResult(id, unavailableResult());
       }
-      return rpcResult(id, toolResult(payload));
+      return rpcResult(id, toolResult(payload, name, cfg));
     }
 
     return rpcError(id, -32601, "Method not found", { method: message.method });
