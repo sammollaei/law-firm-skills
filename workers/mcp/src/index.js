@@ -18,31 +18,37 @@ const KNOWN_PROTOCOLS = new Set([
   "2025-11-25"
 ]);
 
-const PAGE_EXCEPTIONS = {
+// Lookup tables have no prototype, so a name such as "constructor" or
+// "__proto__" from a caller or a catalog file is simply not found.
+function table(entries) {
+  return Object.freeze(Object.assign(Object.create(null), entries));
+}
+
+const PAGE_EXCEPTIONS = table({
   "meeting-prep": "meeting.html",
   meeting: "meeting-review.html"
-};
+});
 
-const SLUG_ALIASES = {
+const SLUG_ALIASES = table({
   "meeting-review": "meeting",
   "meeting-review.html": "meeting",
   "meeting.html": "meeting-prep"
-};
+});
 
-const ROLE_ALIASES = {
+const ROLE_ALIASES = table({
   solo: "solo",
   "managing-partner": "partner",
   partner: "partner",
   "legal-ops": "staff",
   staff: "staff",
   all: "all"
-};
+});
 
-const PUBLIC_ROLES = {
+const PUBLIC_ROLES = table({
   solo: "solo",
   partner: "managing-partner",
   staff: "legal-ops"
-};
+});
 
 const READ_ONLY_ANNOTATIONS = {
   readOnlyHint: true,

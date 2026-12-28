@@ -1044,4 +1044,47 @@ describe("list size and output schemas", () => {
     const summary = payload.result.structuredContent.skills.find((row) => row.slug === "morning").summary;
     assert.equal(summary, `${"x".repeat(156)}...`);
   });
+
+  test("names of built-in object properties are never treated as roles, slugs or pages", async () => {
+    const odd = ["constructor", "__proto__", "toString", "hasOwnProperty", "valueOf"];
+    for (const value of odd) {
+      for (const name of ["list_by_role", "search_skills"]) {
+        const payload = await rpcWith(env, "tools/call", { name, arguments: { role: value } });
+        assert.equal(payload.error?.code, -32602, `${name} role ${value}`);
+      }
+      for (const name of ["get_skill", "get_fictional_example"]) {
+        const payload = await rpcWith(env, "tools/call", { name, arguments: { slug: value } });
+        assert.equal(payload.error?.code, -32602, `${name} slug ${value}`);
+        assert.equal(payload.error.message, "Unknown skill slug");
+      }
+    }
+    // The same names arriving as roles in a published catalog file stay strings.
+    const withOddRoles = (skill) => (skill.name === "morning" ? { ...skill, roles: [...odd, "solo"] } : skill);
+    const fetchOdd = async (url) => {
+      const target = String(url);
+      if (target.endsWith("/skills.json")) {
+        return new Response(JSON.stringify({ ...skillsJson, skills: skillsJson.skills.map(withOddRoles) }), { status: 200 });
+      }
+      if (target.endsWith("/catalog.json")) {
+        return new Response(JSON.stringify({ ...catalogJson, skills: catalogJson.skills.map(withOddRoles) }), { status: 200 });
+      }
+      return fixtureFetch(url);
+    };
+    const bySchema = await schemas();
+    for (const [name, args] of [
+      ["search_skills", {}],
+      ["list_by_role", {}],
+      ["list_by_role", { role: "solo" }],
+      ["get_skill", { slug: "morning" }],
+      ["get_fictional_example", { slug: "morning" }]
+    ]) {
+      const payload = await rpcWith(env, "tools/call", { name, arguments: args }, fetchOdd);
+      assert.equal(payload.result.isError, false, name);
+      assert.deepEqual(violations(bySchema.get(name), payload.result.structuredContent), [], name);
+    }
+    const morning = (await rpcWith(env, "tools/call", { name: "get_skill", arguments: { slug: "morning" } }, fetchOdd)).result
+      .structuredContent;
+    assert.deepEqual(morning.roles, [...odd, "solo"]);
+    assert.deepEqual(morning.metadata.roles, [...odd, "solo"]);
+  });
 });
