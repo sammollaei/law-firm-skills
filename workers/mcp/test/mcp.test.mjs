@@ -166,12 +166,9 @@ describe("Law Firm Skills MCP worker", () => {
       (await rpc("tools/call", { name: "search_skills", arguments: { query: "morning" } })).payload
     );
     assert.ok(morning.skills.some((skill) => skill.slug === "morning"));
-    assert.ok(morning.skills.every((skill) => skill.web_url.startsWith("https://lawfirmskills.com/")));
-    assert.ok(
-      morning.skills.every((skill) =>
-        skill.github_url.startsWith("https://github.com/sammollaei/law-firm-skills/blob/main/skills/")
-      )
-    );
+    // Changed on purpose 2026-12-28: list rows no longer carry web_url and
+    // github_url (get_skill still does, asserted below in its own test).
+    assert.ok(morning.skills.every((skill) => !("web_url" in skill) && !("github_url" in skill)));
 
     const solo = parseTool(
       (await rpc("tools/call", { name: "search_skills", arguments: { role: "solo" } })).payload
@@ -246,9 +243,15 @@ describe("Law Firm Skills MCP worker", () => {
       (await rpc("tools/call", { name: "list_by_role", arguments: { role: "all" } })).payload
     );
     assert.equal(all.role, "all");
-    assert.ok(all.groups.solo.length > 0);
-    assert.ok(all.groups["managing-partner"].length > 0);
-    assert.ok(all.groups["legal-ops"].length > 0);
+    // Changed on purpose 2026-12-28: "all" used to return groups that repeated
+    // a skill under each of its roles. It now lists each skill once; every
+    // role must still be findable from the rows.
+    assert.equal(all.groups, undefined);
+    assert.equal(all.count, 24);
+    assert.deepEqual([...new Set(all.skills.map((skill) => skill.slug))].sort(), [...SKILL_NAMES].sort());
+    for (const role of ["solo", "managing-partner", "legal-ops"]) {
+      assert.ok(all.skills.some((skill) => skill.roles.includes(role)), `no skill lists ${role}`);
+    }
 
     const legalOps = parseTool(
       (await rpc("tools/call", { name: "list_by_role", arguments: { role: "legal-ops" } })).payload
@@ -786,5 +789,302 @@ describe("upstream failures never become skill content", () => {
     );
     assert.equal(result.isError, true);
     assert.doesNotMatch(JSON.stringify(result), /connection reset/);
+  });
+});
+
+// Items 2 to 4 of the 2026-12-28 spec: short list answers and typed outputs.
+// Item 3 (send the SKILL.md once) was tested and closed: both copies stay.
+describe("list size and output schemas", () => {
+  // Small JSON Schema checker covering exactly the keywords the output
+  // schemas use. An unknown keyword fails the test instead of passing quietly.
+  const KEYWORDS = new Set([
+    "type", "properties", "required", "additionalProperties", "items", "enum", "anyOf", "maxLength", "description"
+  ]);
+  function typeOf(value) {
+    if (value === null) return "null";
+    if (Array.isArray(value)) return "array";
+    if (typeof value === "number") return Number.isInteger(value) ? "integer" : "number";
+    return typeof value;
+  }
+  function violations(schema, value, path = "$") {
+    const out = [];
+    for (const key of Object.keys(schema)) {
+      if (!KEYWORDS.has(key)) out.push(`${path}: schema keyword ${key} is not checked by this test`);
+    }
+    if (schema.type !== undefined) {
+      const allowed = Array.isArray(schema.type) ? schema.type : [schema.type];
+      const actual = typeOf(value);
+      if (!allowed.includes(actual) && !(actual === "integer" && allowed.includes("number"))) {
+        out.push(`${path}: expected ${allowed.join("|")}, got ${actual}`);
+        return out;
+      }
+    }
+    if (schema.enum && !schema.enum.includes(value)) out.push(`${path}: ${JSON.stringify(value)} not in enum`);
+    if (schema.maxLength !== undefined && typeof value === "string" && value.length > schema.maxLength) {
+      out.push(`${path}: longer than ${schema.maxLength}`);
+    }
+    if (schema.anyOf) {
+      const branches = schema.anyOf.map((branch) => violations(branch, value, path));
+      if (!branches.some((found) => found.length === 0)) {
+        out.push(`${path}: matches no anyOf branch (${branches.map((found) => found[0]).join(" / ")})`);
+      }
+    }
+    if (typeOf(value) === "object") {
+      for (const key of schema.required || []) {
+        if (!(key in value)) out.push(`${path}: missing ${key}`);
+      }
+      for (const [key, item] of Object.entries(value)) {
+        if (schema.properties && key in schema.properties) {
+          out.push(...violations(schema.properties[key], item, `${path}.${key}`));
+        } else if (schema.additionalProperties === false) {
+          out.push(`${path}: unexpected property ${key}`);
+        }
+      }
+    }
+    if (typeOf(value) === "array" && schema.items) {
+      value.forEach((item, index) => out.push(...violations(schema.items, item, `${path}[${index}]`)));
+    }
+    return out;
+  }
+
+  async function rpcWith(useEnv, method, params, fetchImpl = fixtureFetch) {
+    const response = await handleRequest(
+      new Request("https://mcp.example/mcp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params })
+      }),
+      useEnv,
+      {},
+      fetchImpl
+    );
+    return response.json();
+  }
+  async function schemas() {
+    const listed = await rpcWith(env, "tools/list", {});
+    return new Map(listed.result.tools.map((tool) => [tool.name, tool.outputSchema]));
+  }
+  const tokens = (payload) => Math.ceil(JSON.stringify(payload).length / 4);
+
+  test("the schema checker itself rejects wrong shapes", () => {
+    const schema = { type: "object", properties: { a: { type: "string" } }, required: ["a"], additionalProperties: false };
+    assert.deepEqual(violations(schema, { a: "x" }), []);
+    assert.ok(violations(schema, {}).length > 0);
+    assert.ok(violations(schema, { a: 1 }).length > 0);
+    assert.ok(violations(schema, { a: "x", b: 1 }).length > 0);
+    assert.ok(violations({ type: "object", format: "x" }, {}).length > 0);
+    assert.ok(violations({ anyOf: [{ type: "string" }, { type: "null" }] }, 3).length > 0);
+  });
+
+  test("every tool declares an output schema and every answer matches its own", async () => {
+    const bySchema = await schemas();
+    assert.equal(bySchema.size, 4);
+    for (const [name, schema] of bySchema) {
+      assert.equal(schema.type, "object", `${name} output schema must be an object schema`);
+    }
+    const calls = [
+      ["search_skills", {}],
+      ["search_skills", { query: "morning", limit: 1 }],
+      ["search_skills", { query: "no-such-skill-anywhere" }],
+      ["list_by_role", {}],
+      ["list_by_role", { role: "solo" }],
+      ...SKILL_NAMES.flatMap((slug) => [
+        ["get_skill", { slug }],
+        ["get_fictional_example", { slug }]
+      ])
+    ];
+    for (const [name, args] of calls) {
+      const payload = await rpcWith(env, "tools/call", { name, arguments: args });
+      assert.equal(payload.result.isError, false, `${name} ${JSON.stringify(args)}`);
+      assert.deepEqual(violations(bySchema.get(name), payload.result.structuredContent), [], `${name} ${JSON.stringify(args)}`);
+      // The text block is the same data, compact.
+      assert.deepEqual(JSON.parse(payload.result.content[0].text), payload.result.structuredContent);
+      assert.ok(!payload.result.content[0].text.includes("\n  "), `${name} text block is indented`);
+    }
+  });
+
+  test("the retry error also matches every tool's output schema, unchanged", async () => {
+    const bySchema = await schemas();
+    const down = async () => new Response("down", { status: 503 });
+    for (const [name, args] of [
+      ["search_skills", {}],
+      ["list_by_role", {}],
+      ["get_skill", { slug: "morning" }],
+      ["get_fictional_example", { slug: "morning" }]
+    ]) {
+      const payload = await rpcWith(env, "tools/call", { name, arguments: args }, down);
+      assert.equal(payload.result.isError, true);
+      assert.deepEqual(payload.result.structuredContent, {
+        error: "upstream_unavailable",
+        message: "Law Firm Skills content is temporarily unavailable. Try again in a minute.",
+        retryable: true
+      });
+      assert.deepEqual(violations(bySchema.get(name), payload.result.structuredContent), []);
+    }
+  });
+
+  test("list answers are short: one row per skill, capped summaries, under the size budget", async () => {
+    const all = await rpcWith(env, "tools/call", { name: "list_by_role", arguments: {} });
+    const search = await rpcWith(env, "tools/call", { name: "search_skills", arguments: {} });
+    for (const payload of [all, search]) {
+      const rows = payload.result.structuredContent.skills;
+      assert.equal(rows.length, 24);
+      for (const row of rows) {
+        assert.deepEqual(Object.keys(row), ["slug", "title", "summary", "roles", "estimated_minutes", "category"]);
+        assert.ok(row.summary.length > 0 && row.summary.length <= 160, `${row.slug} summary is ${row.summary.length}`);
+        assert.ok(!/\s$/.test(row.summary));
+      }
+    }
+    // Before this change: about 15,900 and 7,400 tokens (whole answer, chars / 4).
+    assert.ok(tokens(all) < 5000, `list_by_role all is ${tokens(all)} tokens`);
+    assert.ok(tokens(search) < 5000, `search_skills is ${tokens(search)} tokens`);
+    // One copy, which is what a client that reads a single block hands the model.
+    assert.ok(tokens(all.result.structuredContent) < 2500);
+    assert.ok(tokens(search.result.structuredContent) < 2500);
+  });
+
+  test("a long description is cut at a sentence or a word, never mid-word", async () => {
+    const long = {
+      ...skillsJson,
+      skills: skillsJson.skills.map((skill) =>
+        skill.name === "morning"
+          ? { ...skill, description: `${"Reviewing ".repeat(30)}the inbox.` }
+          : skill.name === "email"
+            ? { ...skill, description: `${"A".repeat(100)}. ${"B".repeat(100)}.` }
+            : skill.name === "decide"
+              ? { ...skill, description: "X".repeat(400) }
+              : skill.name === "next"
+                ? { ...skill, description: "Short one." }
+                : skill
+      )
+    };
+    const fetchLong = async (url) =>
+      String(url).endsWith("/skills.json")
+        ? new Response(JSON.stringify(long), { status: 200 })
+        : fixtureFetch(url);
+    const payload = await rpcWith(env, "tools/call", { name: "search_skills", arguments: {} }, fetchLong);
+    const bySlug = new Map(payload.result.structuredContent.skills.map((row) => [row.slug, row.summary]));
+    assert.ok(bySlug.get("morning").endsWith("Reviewing...") && bySlug.get("morning").length <= 160);
+    assert.equal(bySlug.get("email"), `${"A".repeat(100)}.`);
+    assert.equal(bySlug.get("decide"), `${"X".repeat(157)}...`);
+    assert.equal(bySlug.get("next"), "Short one.");
+    // The full text still drives search and get_skill.
+    const found = await rpcWith(env, "tools/call", { name: "search_skills", arguments: { query: "BBBBBBBBBB" } }, fetchLong);
+    assert.deepEqual(found.result.structuredContent.skills.map((row) => row.slug), ["email"]);
+    const full = await rpcWith(env, "tools/call", { name: "get_skill", arguments: { slug: "decide" } }, fetchLong);
+    assert.equal(full.result.structuredContent.summary.length, 400);
+  });
+
+  test("search_skills limit: default 24, capped at 24, bad values rejected even while sources are down", async () => {
+    const two = await rpcWith(env, "tools/call", { name: "search_skills", arguments: { limit: 2 } });
+    assert.equal(two.result.structuredContent.count, 2);
+    assert.equal(two.result.structuredContent.total, 24);
+    assert.equal(two.result.structuredContent.skills.length, 2);
+    for (const limit of [24, 25, 1000, "3", null, ""]) {
+      const payload = await rpcWith(env, "tools/call", { name: "search_skills", arguments: { limit } });
+      const expected = limit === "3" ? 3 : 24;
+      assert.equal(payload.result.structuredContent.count, expected, `limit ${JSON.stringify(limit)}`);
+    }
+    const down = async () => new Response("down", { status: 503 });
+    for (const limit of [0, -1, 1.5, "abc", "1e3", true, [], {}, "99999999999"]) {
+      const payload = await rpcWith(env, "tools/call", { name: "search_skills", arguments: { limit } }, down);
+      assert.equal(payload.error?.code, -32602, `limit ${JSON.stringify(limit)}`);
+    }
+    // A limit on another tool is ignored, as before.
+    const other = await rpcWith(env, "tools/call", { name: "list_by_role", arguments: { limit: "abc" } });
+    assert.equal(other.result.structuredContent.count, 24);
+  });
+
+  test("get_skill sends the SKILL.md in both blocks, and no env setting can drop one", async () => {
+    // Checked on previews 2026-12-28: Claude Code gives the model only
+    // structuredContent and Codex only the text block.
+    const body = readFileSync(join(repoRoot, "skills/morning/SKILL.md"), "utf8");
+    for (const useEnv of [env, { ...env, SKILL_BODY_MODE: "text" }, { ...env, SKILL_BODY_MODE: "structured" }]) {
+      const payload = await rpcWith(useEnv, "tools/call", { name: "get_skill", arguments: { slug: "morning" } });
+      assert.equal(payload.result.structuredContent.skill_md, body);
+      assert.equal(JSON.parse(payload.result.content[0].text).skill_md, body);
+    }
+  });
+
+  test("a catalog with optional fields missing still produces answers that match the schemas", async () => {
+    const bare = (skill) => (skill.name === "morning" ? { name: "morning" } : skill);
+    const fetchBare = async (url) => {
+      const target = String(url);
+      if (target.endsWith("/skills.json")) {
+        const { version: _v, license: _l, publisher: _p, ...rest } = skillsJson;
+        return new Response(JSON.stringify({ ...rest, skills: skillsJson.skills.map(bare) }), { status: 200 });
+      }
+      if (target.endsWith("/catalog.json")) {
+        return new Response(JSON.stringify({ ...catalogJson, skills: catalogJson.skills.map(bare) }), { status: 200 });
+      }
+      return fixtureFetch(url);
+    };
+    const bySchema = await schemas();
+    for (const [name, args] of [
+      ["search_skills", {}],
+      ["list_by_role", {}],
+      ["get_skill", { slug: "morning" }],
+      ["get_fictional_example", { slug: "morning" }]
+    ]) {
+      const payload = await rpcWith(env, "tools/call", { name, arguments: args }, fetchBare);
+      assert.equal(payload.result.isError, false, name);
+      assert.deepEqual(violations(bySchema.get(name), payload.result.structuredContent), [], name);
+    }
+    const row = (await rpcWith(env, "tools/call", { name: "search_skills", arguments: {} }, fetchBare)).result
+      .structuredContent.skills.find((item) => item.slug === "morning");
+    assert.deepEqual(row, { slug: "morning", title: "morning", summary: "", roles: [], estimated_minutes: null, category: null });
+  });
+
+  test("a summary cut never ends on half an emoji", async () => {
+    const emoji = { ...skillsJson, skills: skillsJson.skills.map((skill) =>
+      skill.name === "morning" ? { ...skill, description: `${"x".repeat(156)}\u{1F600}${"y".repeat(50)}` } : skill) };
+    const fetchEmoji = async (url) =>
+      String(url).endsWith("/skills.json") ? new Response(JSON.stringify(emoji), { status: 200 }) : fixtureFetch(url);
+    const payload = await rpcWith(env, "tools/call", { name: "search_skills", arguments: {} }, fetchEmoji);
+    const summary = payload.result.structuredContent.skills.find((row) => row.slug === "morning").summary;
+    assert.equal(summary, `${"x".repeat(156)}...`);
+  });
+
+  test("names of built-in object properties are never treated as roles, slugs or pages", async () => {
+    const odd = ["constructor", "__proto__", "toString", "hasOwnProperty", "valueOf"];
+    for (const value of odd) {
+      for (const name of ["list_by_role", "search_skills"]) {
+        const payload = await rpcWith(env, "tools/call", { name, arguments: { role: value } });
+        assert.equal(payload.error?.code, -32602, `${name} role ${value}`);
+      }
+      for (const name of ["get_skill", "get_fictional_example"]) {
+        const payload = await rpcWith(env, "tools/call", { name, arguments: { slug: value } });
+        assert.equal(payload.error?.code, -32602, `${name} slug ${value}`);
+        assert.equal(payload.error.message, "Unknown skill slug");
+      }
+    }
+    // The same names arriving as roles in a published catalog file stay strings.
+    const withOddRoles = (skill) => (skill.name === "morning" ? { ...skill, roles: [...odd, "solo"] } : skill);
+    const fetchOdd = async (url) => {
+      const target = String(url);
+      if (target.endsWith("/skills.json")) {
+        return new Response(JSON.stringify({ ...skillsJson, skills: skillsJson.skills.map(withOddRoles) }), { status: 200 });
+      }
+      if (target.endsWith("/catalog.json")) {
+        return new Response(JSON.stringify({ ...catalogJson, skills: catalogJson.skills.map(withOddRoles) }), { status: 200 });
+      }
+      return fixtureFetch(url);
+    };
+    const bySchema = await schemas();
+    for (const [name, args] of [
+      ["search_skills", {}],
+      ["list_by_role", {}],
+      ["list_by_role", { role: "solo" }],
+      ["get_skill", { slug: "morning" }],
+      ["get_fictional_example", { slug: "morning" }]
+    ]) {
+      const payload = await rpcWith(env, "tools/call", { name, arguments: args }, fetchOdd);
+      assert.equal(payload.result.isError, false, name);
+      assert.deepEqual(violations(bySchema.get(name), payload.result.structuredContent), [], name);
+    }
+    const morning = (await rpcWith(env, "tools/call", { name: "get_skill", arguments: { slug: "morning" } }, fetchOdd)).result
+      .structuredContent;
+    assert.deepEqual(morning.roles, [...odd, "solo"]);
+    assert.deepEqual(morning.metadata.roles, [...odd, "solo"]);
   });
 });
