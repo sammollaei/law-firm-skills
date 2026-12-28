@@ -64,6 +64,9 @@ export function parseSkillsArrayJson(text) {
   }
   if (!doc || typeof doc !== "object" || Array.isArray(doc)) return null;
   if (!Array.isArray(doc.skills) || doc.skills.length === 0) return null;
-  if (present(doc.version) && typeof doc.version !== "string") return null;
+  // Top-level fields the Worker passes into get_skill metadata.
+  for (const field of ["version", "license", "publisher"]) {
+    if (present(doc[field]) && typeof doc[field] !== "string") return null;
+  }
   return doc.skills.every(isCatalogEntry) ? doc : null;
 }

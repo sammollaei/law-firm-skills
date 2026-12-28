@@ -691,7 +691,14 @@ describe("upstream failures never become skill content", () => {
         assert.equal(cache.store.has(url), false, `${url} ${body}`);
       }
     }
-    for (const body of ['{"skills":[{"name":"fix"}],"version":5}', '[{"name":"fix"}]']) {
+    for (const body of [
+      '{"skills":[{"name":"fix"}],"version":5}',
+      '{"skills":[{"name":"fix"}],"license":7}',
+      '{"skills":[{"name":"fix"}],"license":["MIT"]}',
+      '{"skills":[{"name":"fix"}],"publisher":{"name":"x"}}',
+      '{"skills":[{"name":"fix"}],"publisher":false}',
+      '[{"name":"fix"}]'
+    ]) {
       const result = await callTool("search_skills", {}, fetchWith({ [skillsUrl]: () => new Response(body, { status: 200 }) }));
       assert.equal(result.isError, true, body);
     }
