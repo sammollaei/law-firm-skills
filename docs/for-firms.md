@@ -113,6 +113,22 @@ Output is AI-generated and is not legal advice. A licensed attorney must review 
 
 - Write down what staff may paste, who reviews output, and who may approve a later live-system trial.
 
+## After the pilot: redesign one process
+
+If the pilot was useful, pick one internal process and rethink how it runs before you add AI to more of the firm's work.
+
+- Measure how the process runs today. Use weekend (weekend.html) to find where time goes and record a starting number, such as hours per week or items waiting.
+
+- Use decide (decide.html) to choose which steps AI drafts, which role checks each draft, and which steps the firm can drop.
+
+- Ask whether any time saved should change staffing or fees. Leave those decisions to the firm's owners.
+
+- Once an owner approves the new process, use playbook (playbook.html) to write it down with an owner for each step.
+
+- After 90 days, use ship-or-kill (ship-or-kill.html) to compare the results with your starting number and decide whether to continue, pause, or stop.
+
+Fictional example: Example Practice spends several hours a week writing up notes from its internal staff meetings. AI now drafts the notes, the office manager checks them against the recording, and a second round of retyping is dropped. The owners decide to use the time saved for intake follow-up and to review the change in 90 days.
+Before anyone relies on AI output, have a person open the original source and check it. A review by another AI does not replace that check.
 Start with the catalog on the home page (./) or the skills page (skills.html). Solo lawyers can use the same fictional trial.
 
 Skills (skills.html)
