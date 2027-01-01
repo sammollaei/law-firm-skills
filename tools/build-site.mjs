@@ -31,6 +31,8 @@ const directoryListings = Object.freeze([
   })
 ]);
 const mcpUrl = "https://mcp.lawfirmskills.com/mcp";
+const mcpClaudeCodeCommand = "claude mcp add --transport http law-firm-skills https://mcp.lawfirmskills.com/mcp";
+const mcpCodexCommand = "codex mcp add law-firm-skills --url https://mcp.lawfirmskills.com/mcp";
 const glamaConnectorUrl = "https://glama.ai/mcp/connectors/io.github.sammollaei/law-firm-skills";
 const gaMeasurementId = "G-VVSKYK6M86";
 const gaTagSrc = `https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`;
@@ -847,6 +849,28 @@ ${rows(model.grouped.get(group.id))}
 </div>
 <a class="byline" href="${publisherProfile}" target="_blank" rel="me noopener"><img src="sam-mollaei.jpg" width="48" height="48" alt="Sam Mollaei"><span>${esc(bylineText)}</span></a>
 </section>
+<section class="section mcp" id="mcp">
+<h2>Or connect your AI to the skill catalog</h2>
+<p>Look up a skill without installing. No login and no API key. Read-only public skill catalog. Tools: <code>search_skills</code>, <code>get_skill</code>, <code>get_fictional_example</code>, and <code>list_by_role</code>. It does not receive client files or private data. This lookup is optional.</p>
+<div class="install-line">
+<pre id="home-mcp" class="prompt"><a href="${mcpUrl}">${mcpUrl}</a></pre>
+<button type="button" class="copy" data-copy="home-mcp" data-skill-name="law-firm-skills" data-copy-target="mcp_url">Copy</button>
+</div>
+<p class="fine"><span class="copy-status" id="home-mcp-status" role="status"></span></p>
+<p class="fine">Claude Code 2.1.357. Tested Jan 1, 2027.</p>
+<div class="install-line">
+<pre id="home-mcp-claude" class="prompt">${esc(mcpClaudeCodeCommand)}</pre>
+<button type="button" class="copy" data-copy="home-mcp-claude" data-skill-name="law-firm-skills" data-copy-target="mcp_claude_code">Copy</button>
+</div>
+<p class="fine"><span class="copy-status" id="home-mcp-claude-status" role="status"></span></p>
+<p class="fine">Codex CLI 0.180.0. Tested Jan 1, 2027.</p>
+<div class="install-line">
+<pre id="home-mcp-codex" class="prompt">${esc(mcpCodexCommand)}</pre>
+<button type="button" class="copy" data-copy="home-mcp-codex" data-skill-name="law-firm-skills" data-copy-target="mcp_codex">Copy</button>
+</div>
+<p class="fine"><span class="copy-status" id="home-mcp-codex-status" role="status"></span></p>
+<p>Cursor, ChatGPT and other apps that accept a remote MCP URL: add the address above with no authentication (not yet tested). <a href="installation.md#connect-the-read-only-mcp-catalog">Connection steps</a>. <a href="privacy.html">Privacy</a>. <a href="${glamaConnectorUrl}">Listed on Glama</a>.</p>
+</section>
 <section class="section" id="skills">
 <h2>What you get</h2>
 <p class="fine"><a href="for-firms.html">Firm rollout and safety</a></p>
@@ -856,10 +880,6 @@ ${list}
 <section class="section faq" id="faq">
 <h2>Questions</h2>
 ${faqHtml}
-</section>
-<section class="section" id="mcp">
-<h2>Look up a skill without installing</h2>
-<p>Agents that can add a remote MCP server can use <a href="${mcpUrl}"><code>${mcpUrl}</code></a>. No login and no API key. The server is read-only and returns the public skill catalog. Tools: <code>search_skills</code>, <code>get_skill</code>, <code>get_fictional_example</code>, and <code>list_by_role</code>. It does not receive client files or private data. This lookup is optional. <a href="installation.md#connect-the-read-only-mcp-catalog">Connection steps</a>. <a href="privacy.html">Privacy</a>. <a href="${glamaConnectorUrl}">Listed on Glama</a>.</p>
 </section>`;
   const graph = {
     "@context": "https://schema.org",
@@ -1265,6 +1285,9 @@ function llmsText(model, full) {
     telemetry,
     `MCP: ${mcpUrl}`,
     "Zero-auth, read-only public skill catalog. No login and no API key. Tools: search_skills, get_skill, get_fictional_example, list_by_role. No client files or private data.",
+    `Claude Code 2.1.357, tested Jan 1, 2027: ${mcpClaudeCodeCommand}`,
+    `Codex CLI 0.180.0, tested Jan 1, 2027: ${mcpCodexCommand}`,
+    "Cursor, ChatGPT and other apps that accept a remote MCP URL: add the address above with no authentication (not yet tested).",
     "",
     "The file .well-known/agent-skills/index.json supports the draft Agent Skills discovery format, version 0.2.0. This site does not claim that a particular assistant uses it.",
     "",
@@ -1330,9 +1353,14 @@ In your agent's chat, send:
 
 Firm rollout and safety: ${origin}/for-firms.html
 
-Optional read-only MCP catalog: ${mcpUrl}
+Or connect your AI to the skill catalog: ${mcpUrl}
 Listed on Glama: ${glamaConnectorUrl}
-No login and no API key. Tools: search_skills, get_skill, get_fictional_example, list_by_role. No client files or private data. Connection steps: ${origin}/installation.md#connect-the-read-only-mcp-catalog
+No login and no API key. Read-only public skill catalog. Tools: search_skills, get_skill, get_fictional_example, list_by_role. No client files or private data.
+Claude Code 2.1.357. Tested Jan 1, 2027.
+    ${mcpClaudeCodeCommand}
+Codex CLI 0.180.0. Tested Jan 1, 2027.
+    ${mcpCodexCommand}
+Cursor, ChatGPT and other apps that accept a remote MCP URL: add the address above with no authentication (not yet tested). Connection steps: ${origin}/installation.md#connect-the-read-only-mcp-catalog
 
 ## What you get
 
@@ -1612,7 +1640,7 @@ function assertSite(model) {
   const indexMd = files.get("docs/index.md");
   const homeMain = home.slice(home.indexOf("<main"), home.indexOf("</main>"));
   const homeWords = homeMain.replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
-  if (homeWords > 780) fail(`home page is ${homeWords} words, over 780`);
+  if (homeWords > 820) fail(`home page is ${homeWords} words, over 820`);
   if (!home.includes(mcpUrl) || !home.includes("search_skills") || !home.includes("get_fictional_example")) fail("home page is missing the read-only MCP catalog");
   if (!home.includes(glamaConnectorUrl) || !home.includes("Listed on Glama")) fail("home page is missing the Glama connector listing");
   if (!indexMd.includes(glamaConnectorUrl) || !indexMd.includes("Listed on Glama")) fail("index.md is missing the Glama connector listing");
@@ -1892,6 +1920,7 @@ function assertSite(model) {
   if (card.mcp !== mcpUrl || card.mcp_auth !== "none" || card.mcp_read_only !== true) fail("agent-card.json must advertise the zero-auth read-only MCP endpoint");
   const installation = readFileSync(join(root, "docs/installation.md"), "utf8");
   if (!installation.includes(mcpUrl) || !installation.includes("search_skills") || !installation.includes("No login and no API key")) fail("installation.md is missing the read-only MCP connection steps");
+  if (!installation.includes(mcpClaudeCodeCommand) || !installation.includes(mcpCodexCommand) || !installation.includes("tested January 1, 2027")) fail("installation.md is missing the dated Claude Code and Codex MCP commands");
   if (!installation.includes(glamaConnectorUrl) || !installation.includes("Listed on Glama")) fail("installation.md is missing the Glama connector listing");
   const rss = files.get("docs/rss.xml");
   if (!rss.includes("<rss version=\"2.0\">") || !rss.includes(`${origin}/morning.html`) || !rss.includes(`${origin}/for-firms.html`)) fail("rss.xml is incomplete");

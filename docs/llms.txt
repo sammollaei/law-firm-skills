@@ -22,6 +22,9 @@ Manual install: npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill bl
 The skills CLI reports anonymous install telemetry unless you set DISABLE_TELEMETRY=1 or DO_NOT_TRACK=1. A ZIP download does not run that installer.
 MCP: https://mcp.lawfirmskills.com/mcp
 Zero-auth, read-only public skill catalog. No login and no API key. Tools: search_skills, get_skill, get_fictional_example, list_by_role. No client files or private data.
+Claude Code 2.1.357, tested Jan 1, 2027: claude mcp add --transport http law-firm-skills https://mcp.lawfirmskills.com/mcp
+Codex CLI 0.180.0, tested Jan 1, 2027: codex mcp add law-firm-skills --url https://mcp.lawfirmskills.com/mcp
+Cursor, ChatGPT and other apps that accept a remote MCP URL: add the address above with no authentication (not yet tested).
 
 The file .well-known/agent-skills/index.json supports the draft Agent Skills discovery format, version 0.2.0. This site does not claim that a particular assistant uses it.
 

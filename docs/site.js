@@ -13,7 +13,7 @@
       if (button.hasAttribute("data-copy-bundle")) copyTarget = "skill_and_example";
       else {
         var id = button.getAttribute("data-copy") || "";
-        copyTarget = (id === "install-cmd" || id === "home-install") ? "install_command" : "prompt";
+        copyTarget = (id === "install-cmd" || id === "home-install") ? "install_command" : (id === "home-mcp" ? "mcp_url" : (id === "home-mcp-claude" ? "mcp_claude_code" : (id === "home-mcp-codex" ? "mcp_codex" : "prompt")));
       }
     }
     return { skill_name: skillName, copy_target: copyTarget };
@@ -24,7 +24,7 @@
     if (href.indexOf("claude.ai/plugins/") !== -1) return href;
     if (href.indexOf("chatgpt.com/plugins/") !== -1) return href;
     if (href.indexOf("github.com/sammollaei/law-firm-skills/releases") !== -1) return href;
-    if (href.indexOf("mcp.lawfirmskills.com") !== -1) return href;
+    if (href.indexOf("mcp.lawfirmskills.com") !== -1) return "mcp_endpoint";
     if (href.indexOf("installation.md") !== -1 && href.indexOf("connect-the-read-only-mcp-catalog") !== -1) return href;
     return "";
   }

@@ -247,6 +247,76 @@ describe("analytics and privacy wording", () => {
     assert.match(morning, /data-copy-target="skill_and_example"/);
   });
 
+  test("homepage MCP catalog sits after the hero, with copy tracking and no unverified host claims", () => {
+    const home = readFileSync(join(toolsDir, "..", "docs", "index.html"), "utf8");
+    const siteJs = readFileSync(join(toolsDir, "..", "docs", "site.js"), "utf8");
+    const mcpAt = home.indexOf('id="mcp"');
+    const skillsAt = home.indexOf('id="skills"');
+    const whatYouGetAt = home.indexOf("What you get");
+    const faqAt = home.indexOf('id="faq"');
+    assert.ok(mcpAt !== -1, "homepage must keep id=\"mcp\"");
+    assert.ok(skillsAt !== -1 && mcpAt < skillsAt, "MCP section must come before What you get");
+    assert.ok(whatYouGetAt !== -1 && mcpAt < whatYouGetAt, "MCP section must come before the What you get heading");
+    assert.ok(faqAt !== -1 && skillsAt < faqAt, "What you get must stay before the FAQ");
+    assert.match(home, /<section class="section mcp" id="mcp">/);
+    assert.match(home, /Or connect your AI to the skill catalog/);
+    assert.match(home, /data-copy="home-mcp"/);
+    assert.match(home, /data-copy-target="mcp_url"/);
+    assert.match(home, /data-skill-name="law-firm-skills"/);
+    assert.match(home, /id="home-mcp-status"/);
+    assert.match(home, /https:\/\/mcp\.lawfirmskills\.com\/mcp/);
+    assert.match(home, /No login and no API key/);
+    assert.match(home, /Read-only public skill catalog/);
+    assert.match(home, /search_skills/);
+    assert.match(home, /get_skill/);
+    assert.match(home, /get_fictional_example/);
+    assert.match(home, /list_by_role/);
+    assert.match(home, /does not receive client files or private data/);
+    assert.match(home, /installation\.md#connect-the-read-only-mcp-catalog/);
+    assert.match(home, /privacy\.html/);
+    assert.match(home, /Listed on Glama/);
+    const mcpSection = home.slice(mcpAt, skillsAt);
+    assert.match(mcpSection, /Claude Code 2\.1\.357\. Tested Jan 1, 2027/);
+    assert.match(mcpSection, /Codex CLI 0\.180\.0\. Tested Jan 1, 2027/);
+    assert.match(mcpSection, /claude mcp add --transport http law-firm-skills https:\/\/mcp\.lawfirmskills\.com\/mcp/);
+    assert.match(mcpSection, /codex mcp add law-firm-skills --url https:\/\/mcp\.lawfirmskills\.com\/mcp/);
+    assert.match(mcpSection, /data-copy="home-mcp-claude"/);
+    assert.match(mcpSection, /data-copy="home-mcp-codex"/);
+    assert.match(mcpSection, /data-copy-target="mcp_claude_code"/);
+    assert.match(mcpSection, /data-copy-target="mcp_codex"/);
+    assert.match(mcpSection, /id="home-mcp-claude-status"/);
+    assert.match(mcpSection, /id="home-mcp-codex-status"/);
+    assert.match(mcpSection, /Cursor, ChatGPT and other apps that accept a remote MCP URL: add the address above with no authentication \(not yet tested\)/);
+    assert.doesNotMatch(mcpSection, /Claude Code, ChatGPT, Cursor, and Codex: MCP connection is not yet tested/);
+    assert.doesNotMatch(mcpSection, /Cursor.{0,40}Tested Jan 1, 2027|ChatGPT.{0,40}Tested Jan 1, 2027/);
+    assert.doesNotMatch(mcpSection, /official|approved by Anthropic|approved by OpenAI|endorsed/i);
+    assert.doesNotMatch(home, /<h2>Look up a skill without installing<\/h2>/);
+    assert.match(siteJs, /copy_target/);
+    assert.match(siteJs, /mcp_url/);
+    assert.match(siteJs, /mcp_claude_code/);
+    assert.match(siteJs, /mcp_codex/);
+    assert.match(siteJs, /destination: destination/);
+    assert.match(siteJs, /mcp_endpoint/);
+    assert.match(siteJs, /mcp\.lawfirmskills\.com/);
+    const css = readFileSync(join(toolsDir, "..", "docs", "styles.css"), "utf8");
+    assert.match(css, /\.section\.mcp \{[^}]*scroll-margin-top:/);
+    const installation = readFileSync(join(toolsDir, "..", "docs", "installation.md"), "utf8");
+    const compatibility = readFileSync(join(toolsDir, "..", "docs", "compatibility.md"), "utf8");
+    const indexMd = readFileSync(join(toolsDir, "..", "docs", "index.md"), "utf8");
+    const llms = readFileSync(join(toolsDir, "..", "docs", "llms.txt"), "utf8");
+    for (const text of [installation, compatibility, indexMd, llms]) {
+      assert.match(text, /claude mcp add --transport http law-firm-skills https:\/\/mcp\.lawfirmskills\.com\/mcp/);
+      assert.match(text, /codex mcp add law-firm-skills --url https:\/\/mcp\.lawfirmskills\.com\/mcp/);
+    }
+    assert.match(installation, /Claude Code 2\.1\.357, tested January 1, 2027/);
+    assert.match(installation, /Codex CLI 0\.180\.0, tested January 1, 2027/);
+    assert.match(installation, /Cursor and ChatGPT MCP connections were not tested/);
+    assert.match(compatibility, /Claude Code 2\.1\.357/);
+    assert.match(compatibility, /Codex CLI 0\.180\.0/);
+    assert.match(compatibility, /Cursor MCP connection was not tested/);
+    assert.match(compatibility, /ChatGPT MCP connection was not tested/);
+  });
+
   test("sitemap lists only canonical HTML pages", () => {
     const xml = readFileSync(join(toolsDir, "..", "docs", "sitemap.xml"), "utf8");
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
