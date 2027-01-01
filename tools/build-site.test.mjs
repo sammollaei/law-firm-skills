@@ -209,24 +209,36 @@ describe("analytics and privacy wording", () => {
     const firms = readFileSync(join(toolsDir, "..", "docs", "for-firms.html"), "utf8");
     const morning = readFileSync(join(toolsDir, "..", "docs", "morning.html"), "utf8");
     const gaSrc = "https://www.googletagmanager.com/gtag/js?id=G-VVSKYK6M86";
+    const clarityId = "1020k00k1ec";
     for (const [name, html] of [["index.html", home], ["privacy.html", privacy], ["for-firms.html", firms], ["morning.html", morning]]) {
       assert.equal(html.split(gaSrc).length - 1, 1, `${name} must load the Google tag once`);
       assert.match(html, /allow_google_signals: false, allow_ad_personalization_signals: false/);
+      assert.equal(html.split(`"${clarityId}"`).length - 1, 1, `${name} must load the Clarity tag once`);
+      assert.match(html, /https:\/\/www\.clarity\.ms\/tag\//);
+      assert.match(html, /window\.clarity\("consentv2",\{ad_Storage:"denied",analytics_Storage:analytics\}\)/);
     }
-    assert.match(home, /In the EEA, UK and Switzerland it sets no analytics cookies/);
-    assert.match(home, /Google may receive cookieless pings/);
+    assert.match(home, /In the EEA, UK and Switzerland neither sets analytics cookies/);
+    assert.match(home, /Microsoft Clarity/);
     assert.doesNotMatch(home, /sets no cookies|runs no analytics/);
     assert.match(privacy, /Updated December 31, 2026/);
     assert.match(privacy, /Google may still receive cookieless pings/);
     assert.match(privacy, /first-party cookies, including _ga and related cookies/);
     assert.match(privacy, /https:\/\/tools\.google\.com\/dlpage\/gaoptout/);
+    assert.match(privacy, /This website also uses Microsoft Clarity/);
+    assert.match(privacy, /anonymized session replays and heatmaps/);
+    assert.match(privacy, /first-party cookies, including _clck and _clsk/);
+    assert.match(privacy, /https:\/\/privacy\.microsoft\.com\/privacystatement/);
+    assert.match(privacy, /block clarity\.ms/);
     assert.doesNotMatch(privacy, /no project analytics|zero tracking/);
     assert.match(firms, /What the website measures and what it never sees/);
+    assert.match(firms, /Microsoft Clarity/);
     assert.doesNotMatch(firms, /sets no cookies|Zero tracking/);
     const regionAt = home.indexOf('analytics_storage: "denied"');
     const grantAt = home.indexOf('analytics_storage: "granted"');
     const configAt = home.indexOf('gtag("config", "G-VVSKYK6M86"');
+    const clarityAt = home.indexOf(`"${clarityId}"`);
     assert.ok(regionAt !== -1 && grantAt !== -1 && configAt !== -1 && regionAt < grantAt && grantAt < configAt);
+    assert.ok(configAt < clarityAt);
     assert.match(home, /"GB"/);
     assert.match(home, /"CH"/);
     assert.match(home, /rel="manifest" href="site.webmanifest"/);
