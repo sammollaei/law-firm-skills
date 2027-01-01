@@ -847,6 +847,16 @@ ${rows(model.grouped.get(group.id))}
 </div>
 <a class="byline" href="${publisherProfile}" target="_blank" rel="me noopener"><img src="sam-mollaei.jpg" width="48" height="48" alt="Sam Mollaei"><span>${esc(bylineText)}</span></a>
 </section>
+<section class="section mcp" id="mcp">
+<h2>Or connect your AI to the skill catalog</h2>
+<p>Look up a skill without installing. No login and no API key. Read-only public skill catalog. Tools: <code>search_skills</code>, <code>get_skill</code>, <code>get_fictional_example</code>, and <code>list_by_role</code>. It does not receive client files or private data. This lookup is optional.</p>
+<div class="install-line">
+<pre id="home-mcp" class="prompt"><a href="${mcpUrl}">${mcpUrl}</a></pre>
+<button type="button" class="copy" data-copy="home-mcp" data-skill-name="law-firm-skills" data-copy-target="mcp_url">Copy</button>
+</div>
+<p class="fine"><span class="copy-status" id="home-mcp-status" role="status"></span></p>
+<p>Claude Code, ChatGPT, Cursor, and Codex: MCP connection is not yet tested. In a host that accepts a remote MCP URL, add that address and leave authentication empty. <a href="installation.md#connect-the-read-only-mcp-catalog">Connection steps</a>. <a href="privacy.html">Privacy</a>. <a href="${glamaConnectorUrl}">Listed on Glama</a>.</p>
+</section>
 <section class="section" id="skills">
 <h2>What you get</h2>
 <p class="fine"><a href="for-firms.html">Firm rollout and safety</a></p>
@@ -856,10 +866,6 @@ ${list}
 <section class="section faq" id="faq">
 <h2>Questions</h2>
 ${faqHtml}
-</section>
-<section class="section" id="mcp">
-<h2>Look up a skill without installing</h2>
-<p>Agents that can add a remote MCP server can use <a href="${mcpUrl}"><code>${mcpUrl}</code></a>. No login and no API key. The server is read-only and returns the public skill catalog. Tools: <code>search_skills</code>, <code>get_skill</code>, <code>get_fictional_example</code>, and <code>list_by_role</code>. It does not receive client files or private data. This lookup is optional. <a href="installation.md#connect-the-read-only-mcp-catalog">Connection steps</a>. <a href="privacy.html">Privacy</a>. <a href="${glamaConnectorUrl}">Listed on Glama</a>.</p>
 </section>`;
   const graph = {
     "@context": "https://schema.org",
@@ -1330,9 +1336,9 @@ In your agent's chat, send:
 
 Firm rollout and safety: ${origin}/for-firms.html
 
-Optional read-only MCP catalog: ${mcpUrl}
+Or connect your AI to the skill catalog: ${mcpUrl}
 Listed on Glama: ${glamaConnectorUrl}
-No login and no API key. Tools: search_skills, get_skill, get_fictional_example, list_by_role. No client files or private data. Connection steps: ${origin}/installation.md#connect-the-read-only-mcp-catalog
+No login and no API key. Read-only public skill catalog. Tools: search_skills, get_skill, get_fictional_example, list_by_role. No client files or private data. Claude Code, ChatGPT, Cursor, and Codex: MCP connection is not yet tested. In a host that accepts a remote MCP URL, add that address and leave authentication empty. Connection steps: ${origin}/installation.md#connect-the-read-only-mcp-catalog
 
 ## What you get
 

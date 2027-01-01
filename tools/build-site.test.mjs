@@ -247,6 +247,47 @@ describe("analytics and privacy wording", () => {
     assert.match(morning, /data-copy-target="skill_and_example"/);
   });
 
+  test("homepage MCP catalog sits after the hero, with copy tracking and no unverified host claims", () => {
+    const home = readFileSync(join(toolsDir, "..", "docs", "index.html"), "utf8");
+    const siteJs = readFileSync(join(toolsDir, "..", "docs", "site.js"), "utf8");
+    const mcpAt = home.indexOf('id="mcp"');
+    const skillsAt = home.indexOf('id="skills"');
+    const whatYouGetAt = home.indexOf("What you get");
+    const faqAt = home.indexOf('id="faq"');
+    assert.ok(mcpAt !== -1, "homepage must keep id=\"mcp\"");
+    assert.ok(skillsAt !== -1 && mcpAt < skillsAt, "MCP section must come before What you get");
+    assert.ok(whatYouGetAt !== -1 && mcpAt < whatYouGetAt, "MCP section must come before the What you get heading");
+    assert.ok(faqAt !== -1 && skillsAt < faqAt, "What you get must stay before the FAQ");
+    assert.match(home, /<section class="section mcp" id="mcp">/);
+    assert.match(home, /Or connect your AI to the skill catalog/);
+    assert.match(home, /data-copy="home-mcp"/);
+    assert.match(home, /data-copy-target="mcp_url"/);
+    assert.match(home, /data-skill-name="law-firm-skills"/);
+    assert.match(home, /id="home-mcp-status"/);
+    assert.match(home, /https:\/\/mcp\.lawfirmskills\.com\/mcp/);
+    assert.match(home, /No login and no API key/);
+    assert.match(home, /Read-only public skill catalog/);
+    assert.match(home, /search_skills/);
+    assert.match(home, /get_skill/);
+    assert.match(home, /get_fictional_example/);
+    assert.match(home, /list_by_role/);
+    assert.match(home, /does not receive client files or private data/);
+    assert.match(home, /installation\.md#connect-the-read-only-mcp-catalog/);
+    assert.match(home, /privacy\.html/);
+    assert.match(home, /Listed on Glama/);
+    const mcpSection = home.slice(mcpAt, skillsAt);
+    assert.match(mcpSection, /Claude Code, ChatGPT, Cursor, and Codex: MCP connection is not yet tested/);
+    assert.doesNotMatch(mcpSection, /verified|official|approved by Anthropic|approved by OpenAI|endorsed/i);
+    assert.doesNotMatch(home, /<h2>Look up a skill without installing<\/h2>/);
+    assert.match(siteJs, /copy_target/);
+    assert.match(siteJs, /mcp_url/);
+    assert.match(siteJs, /destination: destination/);
+    assert.match(siteJs, /mcp_endpoint/);
+    assert.match(siteJs, /mcp\.lawfirmskills\.com/);
+    const css = readFileSync(join(toolsDir, "..", "docs", "styles.css"), "utf8");
+    assert.match(css, /\.section\.mcp \{[^}]*scroll-margin-top:/);
+  });
+
   test("sitemap lists only canonical HTML pages", () => {
     const xml = readFileSync(join(toolsDir, "..", "docs", "sitemap.xml"), "utf8");
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
