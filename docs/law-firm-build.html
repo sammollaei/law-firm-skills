@@ -39,6 +39,22 @@ gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied",
 gtag("js", new Date());
 gtag("config", "G-VVSKYK6M86", { allow_google_signals: false, allow_ad_personalization_signals: false });
 </script>
+<script>
+(function(c,l,a,r,i,t,y){
+c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "1020k00k1ec");
+(function(){
+var analytics="denied";
+try{
+var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";
+var extra=["Atlantic/Azores","Atlantic/Canary","Atlantic/Faroe","Atlantic/Madeira","Atlantic/Reykjavik","Arctic/Longyearbyen","Asia/Nicosia","Asia/Famagusta"];
+if(tz&&tz.indexOf("Europe/")!==0&&extra.indexOf(tz)===-1)analytics="granted";
+}catch(e){}
+window.clarity("consentv2",{ad_Storage:"denied",analytics_Storage:analytics});
+})();
+</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HowTo","name":"Specify a tool before you build it","description":"Turn a law firm's idea for a tool, workflow, document, or automation into a concrete specification, then implement and verify it after approval. Use when a request needs more than a simple edit or when the user wants to be interviewed first. The skill name is law-firm-build, not a generic build skill.","url":"https://lawfirmskills.com/law-firm-build.html","author":{"@type":"Person","name":"Sam Mollaei","url":"https://ai.tovlaw.com/","sameAs":["https://x.com/SamMollaeiEsq"]},"publisher":{"@type":"Person","name":"Sam Mollaei","url":"https://ai.tovlaw.com/","sameAs":["https://x.com/SamMollaeiEsq"]},"license":"https://opensource.org/licenses/MIT","step":[{"@type":"HowToStep","position":1,"name":"Copy a fictional example","text":"Paste the fictional example into a chat you already use."},{"@type":"HowToStep","position":2,"name":"Review the draft","text":"Read the draft and compare it with the checks on the page."},{"@type":"HowToStep","position":3,"name":"Install if you want the workflow in your assistant","text":"npx --yes skills@1.7.2 add sammollaei/law-firm-skills --skill law-firm-build --agent claude-code codex --copy"}]},{"@type":"SoftwareSourceCode","name":"law-firm-build","description":"Turn a law firm's idea for a tool, workflow, document, or automation into a concrete specification, then implement and verify it after approval. Use when a request needs more than a simple edit or when the user wants to be interviewed first. The skill name is law-firm-build, not a generic build skill.","url":"https://lawfirmskills.com/law-firm-build.html","codeRepository":"https://github.com/sammollaei/law-firm-skills/tree/main/skills/law-firm-build","programmingLanguage":"Markdown","license":"https://opensource.org/licenses/MIT","version":"0.5.9","author":{"@type":"Person","name":"Sam Mollaei","url":"https://ai.tovlaw.com/","sameAs":["https://x.com/SamMollaeiEsq"]},"publisher":{"@type":"Person","name":"Sam Mollaei","url":"https://ai.tovlaw.com/","sameAs":["https://x.com/SamMollaeiEsq"]}}]}</script>
 </head>
 <body>

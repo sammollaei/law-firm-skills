@@ -34,11 +34,19 @@ const mcpUrl = "https://mcp.lawfirmskills.com/mcp";
 const glamaConnectorUrl = "https://glama.ai/mcp/connectors/io.github.sammollaei/law-firm-skills";
 const gaMeasurementId = "G-VVSKYK6M86";
 const gaTagSrc = `https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`;
+const clarityProjectId = "1020k00k1ec";
+const clarityTagSrc = `https://www.clarity.ms/tag/${clarityProjectId}`;
 // ISO 3166-1 alpha-2. UK is GB; UK is also listed because some tags treat it as a region code.
 const consentDeniedRegions = Object.freeze([
   "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT",
   "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO",
   "GB", "UK", "CH"
+]);
+// Clarity consentv2 has no region parameter. Deny analytics cookies for these IANA zones,
+// which cover the EEA, UK, and Switzerland. Missing or unreadable time zones fail closed.
+const consentDeniedTimeZones = Object.freeze([
+  "Atlantic/Azores", "Atlantic/Canary", "Atlantic/Faroe", "Atlantic/Madeira", "Atlantic/Reykjavik",
+  "Arctic/Longyearbyen", "Asia/Nicosia", "Asia/Famagusta"
 ]);
 
 function directoryListingLabel(listing) {
@@ -478,6 +486,31 @@ gtag("config", "${gaMeasurementId}", { allow_google_signals: false, allow_ad_per
 </script>`;
 }
 
+function clarityTag() {
+  const deniedZones = JSON.stringify(consentDeniedTimeZones);
+  return `<script>
+(function(c,l,a,r,i,t,y){
+c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "${clarityProjectId}");
+(function(){
+var analytics="denied";
+try{
+var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";
+var extra=${deniedZones};
+if(tz&&tz.indexOf("Europe/")!==0&&extra.indexOf(tz)===-1)analytics="granted";
+}catch(e){}
+window.clarity("consentv2",{ad_Storage:"denied",analytics_Storage:analytics});
+})();
+</script>`;
+}
+
+function measurementTags() {
+  return `${googleTag()}
+${clarityTag()}`;
+}
+
 function header() {
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
@@ -543,7 +576,7 @@ function layout(opts) {
 ${robots}<link rel="stylesheet" href="styles.css">
 ${iconLinks()}
 <link rel="alternate" type="application/rss+xml" title="Law Firm Skills" href="rss.xml">
-${googleTag()}
+${measurementTags()}
 ${opts.jsonld || ""}
 </head>
 <body>
@@ -785,7 +818,7 @@ function skillMarkdown(skill, model) {
 function faqs() {
   return [
     ["Is it free?", "Yes. The skills are free to use, change and share under the MIT license. Your AI account may have its own charges."],
-    ["Does it see my client files?", "No. A skill is instruction text and connects no email, calendar or case system. This website uses Google Analytics 4. In the EEA, UK and Switzerland it sets no analytics cookies; Google may receive cookieless pings. Elsewhere it sets first-party cookies and records page views and Copy or outbound clicks. Ads stay off. It does not collect text you paste into a skill."],
+    ["Does it see my client files?", "No. A skill is instruction text and connects no email, calendar or case system. This website uses Google Analytics 4 and Microsoft Clarity. In the EEA, UK and Switzerland neither sets analytics cookies. Elsewhere they set first-party cookies. Clarity records anonymized session replays and heatmaps with inputs masked. Ads stay off. It does not collect text you paste into a skill."],
     ["Is it legal advice?", `No. ${reviewLine}`],
     ["What if I don't use Claude Code or Codex?", "Open any skill above and copy its example prompt into the AI chat you already use. Nothing gets installed that way."],
     ["How do I remove it?", "Tell your agent: remove Law Firm Skills. It deletes only the 24 skill folders it installed."]
@@ -923,7 +956,7 @@ function movedPage(name) {
 <meta property="og:url" content="${canonical}">
 <link rel="stylesheet" href="styles.css">
 ${iconLinks()}
-${googleTag()}
+${measurementTags()}
 </head>
 <body>
 <main class="wrap">
@@ -945,7 +978,7 @@ function forFirmsPage() {
 <h2>MIT open-source license</h2>
 <p>Law Firm Skills is free to use, change, and share under the <a href="${repo}/blob/main/LICENSE">MIT License</a>. Keep the copyright and permission notices if you redistribute the files. The license does not make the output legal advice.</p>
 <h2>What the website measures and what it never sees</h2>
-<p>This website is static GitHub Pages. It uses Google Analytics 4. Visitors in the EEA, UK and Switzerland get no analytics cookies; Google may receive cookieless pings. Elsewhere the site sets first-party cookies (_ga and related) and records page views, approximate location, device and browser, referrer, and Copy or outbound clicks. Ad cookies and ad personalization are off everywhere. There is no cookie banner. The website does not collect the prompts, files, or results you use with these skills, and it does not see the text staff paste into a skill. The read-only MCP server does not receive client files. Your AI host still processes what you paste under its own policy. To opt out of Analytics, install Google's Analytics opt-out browser add-on or block cookies for this site. Read the <a href="privacy.html">privacy notice</a>.</p>
+<p>This website is static GitHub Pages. It uses Google Analytics 4. Visitors in the EEA, UK and Switzerland get no analytics cookies; Google may receive cookieless pings. Elsewhere the site sets first-party cookies (_ga and related) and records page views, approximate location, device and browser, referrer, and Copy or outbound clicks. The site also uses Microsoft Clarity, which records anonymized session replays and heatmaps (clicks, scrolls, mouse movement, page layout). Masking is Balanced: inputs are always masked, and Clarity masks sensitive on-screen text such as numbers and email addresses. Clarity sets first-party cookies (_clck, _clsk) outside the EEA, UK and Switzerland. Microsoft processes Clarity data under its <a href="https://privacy.microsoft.com/privacystatement">privacy statement</a>. Ad cookies and ad personalization are off everywhere. There is no cookie banner. The website does not collect the prompts, files, or results you use with these skills, and it does not see the text staff paste into a skill. The read-only MCP server does not receive client files. Your AI host still processes what you paste under its own policy. To opt out of Analytics, install Google's Analytics opt-out browser add-on or block cookies for this site. To opt out of Clarity, block cookies or clarity.ms. Read the <a href="privacy.html">privacy notice</a>.</p>
 <h2>Sensitive-data rules</h2>
 <p>Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first. Do not paste a real client, employee, or firm record into a public chat or a trial. Use the fictional Example Practice prompts on each skill page. If sensitive data appears anyway, do not repeat it. Say which kind you saw and continue without it.</p>
 <h2>California and ABA attorney-review posture</h2>
@@ -997,16 +1030,16 @@ function privacyPage() {
 <p>Your AI provider processes the prompts and files you give it under its own settings and policies. If you authorize a connected service, that service may also process relevant information. A skill may direct your assistant to use approved tools; the host controls their availability and permissions. Review those providers' terms before supplying confidential information. This collection does not provide email, calendar, CRM, or other account connections.</p>
 <p>The verify workflow asks for an explicitly approved evidence packet to be reviewed in a separate AI provider session. That provider processes the supplied packet under its own policies. The package does not launch that session automatically or grant it filesystem or account access. Local transcription in watch does not make subsequent cloud analysis local; users must approve the processing destination for each stage.</p>
 <h2>How long data is kept</h2>
-<p>Sam Mollaei does not receive the prompts, files, or results you use with these skills, so this project keeps no copy of them and sets no retention period for them. Your AI host and any service you connect keep data for as long as their own settings and policies say; check and delete it there. Files a skill saves at your request stay under your control, in the storage you choose and under that storage's own rules; this project cannot see, keep, or delete them. GitHub sets how long public issues are kept. Google Analytics 4 keeps website measurement data for the retention period set on the Analytics property, under Google's policies. Sam Mollaei can see Analytics reports for this website.</p>
+<p>Sam Mollaei does not receive the prompts, files, or results you use with these skills, so this project keeps no copy of them and sets no retention period for them. Your AI host and any service you connect keep data for as long as their own settings and policies say; check and delete it there. Files a skill saves at your request stay under your control, in the storage you choose and under that storage's own rules; this project cannot see, keep, or delete them. GitHub sets how long public issues are kept. Google Analytics 4 keeps website measurement data for the retention period set on the Analytics property, under Google's policies. Microsoft Clarity keeps session replay and heatmap data under Microsoft's retention settings. Sam Mollaei can see Analytics and Clarity reports for this website.</p>
 <h2>Website and installation</h2>
-<p>This static website is hosted by GitHub Pages. It uses Google Analytics 4 with Consent Mode. For visitors in the EEA, the United Kingdom, and Switzerland, analytics storage is denied by default, so Google Analytics does not set or read analytics cookies; Google may still receive cookieless pings, which can include the user agent, screen resolution, and IP address. For visitors elsewhere, analytics storage is granted by default, so Google Analytics sets first-party cookies, including _ga and related cookies, and records page views, approximate location, device and browser information, the referring page, and clicks on Copy buttons and on outbound links to the Claude plugin listing, the ChatGPT plugin listing, GitHub releases, and the MCP endpoint documentation. Advertising storage, advertising user data, and advertising personalization are denied everywhere. Google signals and advertising personalization are turned off. This website does not load Google Ads, remarketing, or other advertising scripts, it has no forms, and it shows no cookie banner. To opt out, install Google's Analytics opt-out browser add-on at <a href="https://tools.google.com/dlpage/gaoptout">https://tools.google.com/dlpage/gaoptout</a> or block cookies for this site in your browser. GitHub receives ordinary web requests and handles them under its own privacy policy. Google processes Analytics data under Google's privacy policy. Downloads and repository activity are also hosted by GitHub. The optional skills CLI installer is a separate third-party tool that reports install telemetry by default; its supported opt-out is DISABLE_TELEMETRY=1 or DO_NOT_TRACK=1. Manual ZIP downloads do not run that installer. The skills themselves, the text people paste into a skill, and the read-only MCP server are not collected by this website.</p>
+<p>This static website is hosted by GitHub Pages. It uses Google Analytics 4 with Consent Mode. For visitors in the EEA, the United Kingdom, and Switzerland, analytics storage is denied by default, so Google Analytics does not set or read analytics cookies; Google may still receive cookieless pings, which can include the user agent, screen resolution, and IP address. For visitors elsewhere, analytics storage is granted by default, so Google Analytics sets first-party cookies, including _ga and related cookies, and records page views, approximate location, device and browser information, the referring page, and clicks on Copy buttons and on outbound links to the Claude plugin listing, the ChatGPT plugin listing, GitHub releases, and the MCP endpoint documentation. Advertising storage, advertising user data, and advertising personalization are denied everywhere. Google signals and advertising personalization are turned off. This website also uses Microsoft Clarity, which records anonymized session replays and heatmaps (clicks, scrolls, mouse movement, and page layout). Masking is set to Balanced: input fields and drop-down menus are always masked, and Clarity masks content it identifies as sensitive, including numbers and email addresses. For visitors in the EEA, the United Kingdom, and Switzerland, Clarity analytics storage is denied, so Clarity does not set cookies. Elsewhere analytics storage is granted and advertising storage is denied, so Clarity sets first-party cookies, including _clck and _clsk, and does not share data with Microsoft Ads. Microsoft processes Clarity data under its privacy statement at <a href="https://privacy.microsoft.com/privacystatement">https://privacy.microsoft.com/privacystatement</a>. This website does not load Google Ads, remarketing, or other advertising scripts, it has no forms, and it shows no cookie banner. To opt out of Analytics, install Google's Analytics opt-out browser add-on at <a href="https://tools.google.com/dlpage/gaoptout">https://tools.google.com/dlpage/gaoptout</a> or block cookies for this site in your browser. To opt out of Clarity, block cookies for this site or block clarity.ms. GitHub receives ordinary web requests and handles them under its own privacy policy. Google processes Analytics data under Google's privacy policy. Downloads and repository activity are also hosted by GitHub. The optional skills CLI installer is a separate third-party tool that reports install telemetry by default; its supported opt-out is DISABLE_TELEMETRY=1 or DO_NOT_TRACK=1. Manual ZIP downloads do not run that installer. The skills themselves, the text people paste into a skill, and the read-only MCP server are not collected by this website.</p>
 <h2>Optional remote MCP server</h2>
 <p>This repository includes source for an optional remote MCP server at <a href="${mcpUrl}">${mcpUrl}</a>. The server is zero-login and read-only. It is stateless: it stores no prompts, no client files, no cookies, and no account records. It returns published skill catalog data and SKILL.md text so a lawyer or agent can look up a workflow or try a fictional example. Using that server is optional. Installing the skills or visiting this website does not require it.</p>
-<p>When the optional MCP server is used, it runs on Cloudflare Workers. Cloudflare processes standard HTTP request metadata for that request, such as IP address and request headers, under Cloudflare's own policies. Sam Mollaei does not receive a stored copy of MCP prompts or client documents from this Worker. This website, lawfirmskills.com, is static GitHub Pages and uses Google Analytics 4 as described above. Visiting this website does not send MCP catalog requests, or the text you paste into a skill, to Google Analytics.</p>
+<p>When the optional MCP server is used, it runs on Cloudflare Workers. Cloudflare processes standard HTTP request metadata for that request, such as IP address and request headers, under Cloudflare's own policies. Sam Mollaei does not receive a stored copy of MCP prompts or client documents from this Worker. This website, lawfirmskills.com, is static GitHub Pages and uses Google Analytics 4 and Microsoft Clarity as described above. Visiting this website does not send MCP catalog requests, or the text you paste into a skill, to Google Analytics or Microsoft Clarity.</p>
 <h2>Support</h2>
 <p>GitHub issues for this public project are public. Share a fictional reproduction, platform version, and error message with sensitive details removed. Do not post client records, personal information, credentials, or actual financial data. Public support content is handled by GitHub under its policies and can be read by the maintainer and others. This package does not maintain a separate user-data database.</p>
 <p>For a privacy question, open a general issue without confidential details through the <a href="support.html">support page</a>. If information is already public on GitHub, use GitHub's reporting and account controls as appropriate. Changes to this project's data handling will be reflected in an updated notice.</p>
-<p>Provider references: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy</a>, <a href="https://policies.google.com/privacy">Google privacy</a>, <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out browser add-on</a>, and <a href="https://skills.sh/docs/cli">skills CLI documentation</a>.</p>
+<p>Provider references: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy</a>, <a href="https://policies.google.com/privacy">Google privacy</a>, <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out browser add-on</a>, <a href="https://privacy.microsoft.com/privacystatement">Microsoft privacy statement</a>, and <a href="https://skills.sh/docs/cli">skills CLI documentation</a>.</p>
 </article>`;
   return layout({
     path: "privacy.html",
@@ -1239,7 +1272,7 @@ function llmsText(model, full) {
     "",
     `- [Home](${origin}/): free AI skills to run, manage and grow a law firm`,
     `- [Skills](${origin}/skills.html): the catalog`,
-    `- [Firm Rollout and Safety Guide](${origin}/for-firms.html): MIT license, Google Analytics 4 on the website, sensitive-data rules, attorney review, and a fictional-data staff pilot`,
+    `- [Firm Rollout and Safety Guide](${origin}/for-firms.html): MIT license, Google Analytics 4 and Microsoft Clarity on the website, sensitive-data rules, attorney review, and a fictional-data staff pilot`,
     `- [Set up](${origin}/SKILL.md): the file an agent follows to install every skill`,
     `- [Agent card](${origin}/.well-known/agent-card.json)`,
     `- [RSS](${origin}/rss.xml)`,
@@ -1638,6 +1671,15 @@ function assertSite(model) {
     "Google signals and advertising personalization are turned off",
     "https://tools.google.com/dlpage/gaoptout",
     "block cookies for this site",
+    "This website also uses Microsoft Clarity",
+    "anonymized session replays and heatmaps",
+    "clicks, scrolls, mouse movement, and page layout",
+    "Masking is set to Balanced",
+    "input fields and drop-down menus are always masked",
+    "Clarity does not set cookies",
+    "first-party cookies, including _clck and _clsk",
+    "https://privacy.microsoft.com/privacystatement",
+    "block cookies for this site or block clarity.ms",
     "The skills themselves, the text people paste into a skill, and the read-only MCP server are not collected by this website.",
     "DISABLE_TELEMETRY=1 or DO_NOT_TRACK=1",
     "Do not post client records",
@@ -1650,7 +1692,7 @@ function assertSite(model) {
     "zero-login and read-only",
     "stores no prompts, no client files, no cookies, and no account records",
     "Cloudflare processes standard HTTP request metadata",
-    "is static GitHub Pages and uses Google Analytics 4 as described above",
+    "is static GitHub Pages and uses Google Analytics 4 and Microsoft Clarity as described above",
     "<h2>How long data is kept</h2>",
     "this project keeps no copy of them and sets no retention period for them",
     "intended for lawyers, law firm owners and their staff and is not intended for people under 18"
@@ -1693,13 +1735,25 @@ function assertSite(model) {
     if (/\bbest\b/i.test(withoutName)) fail(`${path} uses best`);
     const gaSrcCount = body.split(gaTagSrc).length - 1;
     const gaSnippet = googleTag();
+    const claritySnippet = clarityTag();
     if (gaSrcCount !== 1) fail(`${path}: expected the Google tag script once, found ${gaSrcCount}`);
     if (body.split(gaSnippet).length !== 2) fail(`${path}: Google tag snippet must appear once with signals and ad personalization off`);
+    const clarityIdCount = body.split(`"${clarityProjectId}"`).length - 1;
+    if (clarityIdCount !== 1) fail(`${path}: expected the Clarity project id once, found ${clarityIdCount}`);
+    if (body.split(claritySnippet).length !== 2) fail(`${path}: Clarity tag snippet must appear once with consentv2`);
+    if (body.indexOf(gaSnippet) === -1 || body.indexOf(claritySnippet) === -1 || body.indexOf(gaSnippet) > body.indexOf(claritySnippet)) {
+      fail(`${path}: Clarity tag must load after the Google tag so Consent Mode defaults are already set`);
+    }
+    if (!body.includes('window.clarity("consentv2",{ad_Storage:"denied",analytics_Storage:analytics})')) {
+      fail(`${path} is missing the Clarity consentv2 call`);
+    }
     if (/google-analytics\.com|googleadservices|googlesyndication|doubleclick\.net|adsbygoogle|fonts\.google|cdn\.|unpkg|jsdelivr|raw\.githubusercontent/i.test(body)) {
       fail(`${path} has a third-party request`);
     }
     const withoutGa = body.replace(gaSnippet, "");
     if (/googletagmanager|google-analytics|gtag\(/i.test(withoutGa)) fail(`${path} has an unexpected Google tag`);
+    const withoutClarity = body.replace(claritySnippet, "");
+    if (/www\.clarity\.ms\/tag\/|consentv2/i.test(withoutClarity)) fail(`${path} has an unexpected Clarity tag`);
     if (/localStorage|document\.cookie/.test(body)) fail(`${path} uses storage`);
     const hrefs = body.match(/(?:href|src)="([^"]+)"/g) || [];
     for (const token of hrefs) {
@@ -1807,18 +1861,18 @@ function assertSite(model) {
     if (skill.sensitive_data_warning !== true) fail(`skills.json sensitive_data_warning missing for ${skill.name}`);
   }
   const firms = files.get("docs/for-firms.html");
-  for (const phrase of ["MIT License", "What the website measures and what it never sees", "Google Analytics 4", "Visitors in the EEA, UK and Switzerland get no analytics cookies", "Google may receive cookieless pings", "does not see the text staff paste into a skill", "health records, Social Security numbers, card numbers or passwords", reviewLine, "10-minute fictional-data staff pilot"]) {
+  for (const phrase of ["MIT License", "What the website measures and what it never sees", "Google Analytics 4", "Visitors in the EEA, UK and Switzerland get no analytics cookies", "Google may receive cookieless pings", "Microsoft Clarity", "anonymized session replays and heatmaps", "_clck, _clsk", "https://privacy.microsoft.com/privacystatement", "block cookies or clarity.ms", "does not see the text staff paste into a skill", "health records, Social Security numbers, card numbers or passwords", reviewLine, "10-minute fictional-data staff pilot"]) {
     if (!firms.includes(phrase)) fail(`for-firms.html missing: ${phrase}`);
   }
   if (firms.includes("Zero tracking and zero data collection") || firms.includes("sets no cookies")) fail("for-firms.html still claims zero tracking");
-  if (!home.includes("In the EEA, UK and Switzerland it sets no analytics cookies")) fail("home FAQ must describe regional analytics cookies");
-  if (!home.includes("Google may receive cookieless pings")) fail("home FAQ must mention cookieless pings");
+  if (!home.includes("In the EEA, UK and Switzerland neither sets analytics cookies")) fail("home FAQ must describe regional analytics cookies");
+  if (!home.includes("Microsoft Clarity")) fail("home FAQ must mention Microsoft Clarity");
   if (!home.includes("does not collect text you paste into a skill") && !home.includes("It does not collect text you paste into a skill")) fail("home FAQ must say pasted skill text is not collected");
   if (home.includes("sets no cookies") || home.includes("runs no analytics")) fail("home page still claims no cookies or analytics");
   const llmsNow = files.get("docs/llms.txt");
   const llmsFullNow = files.get("docs/llms-full.txt");
   if (llmsNow.includes("no tracking") || llmsFullNow.includes("no tracking")) fail("llms files still say no tracking");
-  if (!llmsNow.includes("Google Analytics 4 on the website") || !llmsFullNow.includes("Google Analytics 4 on the website")) fail("llms files must describe website analytics");
+  if (!llmsNow.includes("Google Analytics 4 and Microsoft Clarity on the website") || !llmsFullNow.includes("Google Analytics 4 and Microsoft Clarity on the website")) fail("llms files must describe website analytics");
   const siteJs = readFileSync(join(root, "docs/site.js"), "utf8");
   if (!siteJs.includes('trackEvent("copy_skill"') || !siteJs.includes("skill_name") || !siteJs.includes("copy_target")) fail("site.js must send copy_skill with skill_name and copy_target");
   if (!siteJs.includes('trackEvent("install_click"') || !siteJs.includes("destination")) fail("site.js must send install_click with destination");
@@ -1859,7 +1913,7 @@ function assertSite(model) {
   }
   if (!sitemapXml.includes(`${origin}/privacy.html`) || !sitemapXml.includes("<lastmod>2026-12-31</lastmod>")) fail("sitemap privacy lastmod is stale");
   for (const path of ["docs/privacy.md", "docs/for-firms.md", "docs/terms.md", "docs/support.md"]) {
-    if (files.get(path).includes("gtag(") || files.get(path).includes("dataLayer")) fail(`${path} leaked the Google tag script`);
+    if (files.get(path).includes("gtag(") || files.get(path).includes("dataLayer") || files.get(path).includes("www.clarity.ms/tag") || files.get(path).includes("consentv2")) fail(`${path} leaked a measurement tag script`);
   }
   for (const [path, body] of files) {
     if (typeof body === "string" && /lawve/i.test(body)) fail(`${path} mentions Lawve`);

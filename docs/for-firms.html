@@ -39,6 +39,22 @@ gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied",
 gtag("js", new Date());
 gtag("config", "G-VVSKYK6M86", { allow_google_signals: false, allow_ad_personalization_signals: false });
 </script>
+<script>
+(function(c,l,a,r,i,t,y){
+c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "1020k00k1ec");
+(function(){
+var analytics="denied";
+try{
+var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";
+var extra=["Atlantic/Azores","Atlantic/Canary","Atlantic/Faroe","Atlantic/Madeira","Atlantic/Reykjavik","Arctic/Longyearbyen","Asia/Nicosia","Asia/Famagusta"];
+if(tz&&tz.indexOf("Europe/")!==0&&extra.indexOf(tz)===-1)analytics="granted";
+}catch(e){}
+window.clarity("consentv2",{ad_Storage:"denied",analytics_Storage:analytics});
+})();
+</script>
 
 </head>
 <body>
@@ -120,7 +136,7 @@ gtag("config", "G-VVSKYK6M86", { allow_google_signals: false, allow_ad_personali
 <h2>MIT open-source license</h2>
 <p>Law Firm Skills is free to use, change, and share under the <a href="https://github.com/sammollaei/law-firm-skills/blob/main/LICENSE">MIT License</a>. Keep the copyright and permission notices if you redistribute the files. The license does not make the output legal advice.</p>
 <h2>What the website measures and what it never sees</h2>
-<p>This website is static GitHub Pages. It uses Google Analytics 4. Visitors in the EEA, UK and Switzerland get no analytics cookies; Google may receive cookieless pings. Elsewhere the site sets first-party cookies (_ga and related) and records page views, approximate location, device and browser, referrer, and Copy or outbound clicks. Ad cookies and ad personalization are off everywhere. There is no cookie banner. The website does not collect the prompts, files, or results you use with these skills, and it does not see the text staff paste into a skill. The read-only MCP server does not receive client files. Your AI host still processes what you paste under its own policy. To opt out of Analytics, install Google's Analytics opt-out browser add-on or block cookies for this site. Read the <a href="privacy.html">privacy notice</a>.</p>
+<p>This website is static GitHub Pages. It uses Google Analytics 4. Visitors in the EEA, UK and Switzerland get no analytics cookies; Google may receive cookieless pings. Elsewhere the site sets first-party cookies (_ga and related) and records page views, approximate location, device and browser, referrer, and Copy or outbound clicks. The site also uses Microsoft Clarity, which records anonymized session replays and heatmaps (clicks, scrolls, mouse movement, page layout). Masking is Balanced: inputs are always masked, and Clarity masks sensitive on-screen text such as numbers and email addresses. Clarity sets first-party cookies (_clck, _clsk) outside the EEA, UK and Switzerland. Microsoft processes Clarity data under its <a href="https://privacy.microsoft.com/privacystatement">privacy statement</a>. Ad cookies and ad personalization are off everywhere. There is no cookie banner. The website does not collect the prompts, files, or results you use with these skills, and it does not see the text staff paste into a skill. The read-only MCP server does not receive client files. Your AI host still processes what you paste under its own policy. To opt out of Analytics, install Google's Analytics opt-out browser add-on or block cookies for this site. To opt out of Clarity, block cookies or clarity.ms. Read the <a href="privacy.html">privacy notice</a>.</p>
 <h2>Sensitive-data rules</h2>
 <p>Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first. Do not paste a real client, employee, or firm record into a public chat or a trial. Use the fictional Example Practice prompts on each skill page. If sensitive data appears anyway, do not repeat it. Say which kind you saw and continue without it.</p>
 <h2>California and ABA attorney-review posture</h2>
