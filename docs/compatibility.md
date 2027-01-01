@@ -1,9 +1,35 @@
 # Compatibility and evidence
 
-Documentation updated December 21, 2026. Current package: v0.5.9. A shared file format does not guarantee
+Documentation updated January 1, 2027. Current package: v0.5.9. A shared file format does not guarantee
 identical tool access, permissions, model behavior, or task completion.
 Each host below is dated and marked verified, partial, or untested from the
-checks already recorded on this page. No new host run is claimed here.
+checks already recorded on this page.
+
+## January 1, 2027 MCP checks
+
+These checks used the live read-only catalog at `https://mcp.lawfirmskills.com/mcp`.
+Each verified host added the server, then `search_skills("meeting")` returned
+`meeting-prep` and `meeting`.
+
+### Claude Code MCP
+
+Claude Code 2.1.357 added the server with
+`claude mcp add --transport http law-firm-skills https://mcp.lawfirmskills.com/mcp`.
+Status: verified.
+
+### Codex MCP
+
+Codex CLI 0.180.0 added the server with
+`codex mcp add law-firm-skills --url https://mcp.lawfirmskills.com/mcp`.
+Status: verified.
+
+### Cursor MCP
+
+Not tested.
+
+### ChatGPT MCP
+
+Not tested.
 
 ## December 6, 2026 checks
 
@@ -83,6 +109,10 @@ integrations, marketplace approval and real user adoption are outside their scop
 | OpenClaw | Workspace skill directory | Public v0.2.0 checks; isolated discovery of 17 skills | Discovery verified for that dated isolated run. Model execution and connected integrations untested. | 2026.10.3 discovered all 17 skills as eligible, model-visible, command-visible, and user-invocable in an isolated workspace. Model execution and connected integrations untested. |
 | Other chat assistants | Instructions plus supplied inputs | Documentation date December 6, 2026 | Untested as a native installation. | Portable text fallback; not a native-installation or integration claim. |
 | ChatGPT | Plugin directory listing | December 17, 2026 | Listing is live. Skills were not tested inside ChatGPT on this page. | The public ChatGPT plugin directory listing is linked from the site and README. That listing is not a recorded in-product skill test. |
+| Claude Code | Remote MCP catalog | January 1, 2027 | Verified. | Claude Code 2.1.357 added `https://mcp.lawfirmskills.com/mcp` with `claude mcp add --transport http law-firm-skills https://mcp.lawfirmskills.com/mcp`. `search_skills("meeting")` returned `meeting-prep` and `meeting`. |
+| Codex | Remote MCP catalog | January 1, 2027 | Verified. | Codex CLI 0.180.0 added `https://mcp.lawfirmskills.com/mcp` with `codex mcp add law-firm-skills --url https://mcp.lawfirmskills.com/mcp`. `search_skills("meeting")` returned `meeting-prep` and `meeting`. |
+| Cursor | Remote MCP catalog | January 1, 2027 | Not tested. | Cursor MCP connection was not tested. |
+| ChatGPT | Remote MCP catalog | January 1, 2027 | Not tested. | ChatGPT MCP connection was not tested. |
 
 See [installation](installation.md) for the official sources and verification
 steps. The library has not been tested end to end on every platform.

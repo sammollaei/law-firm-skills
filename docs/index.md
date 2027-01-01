@@ -13,7 +13,12 @@ Firm rollout and safety: https://lawfirmskills.com/for-firms.html
 
 Or connect your AI to the skill catalog: https://mcp.lawfirmskills.com/mcp
 Listed on Glama: https://glama.ai/mcp/connectors/io.github.sammollaei/law-firm-skills
-No login and no API key. Read-only public skill catalog. Tools: search_skills, get_skill, get_fictional_example, list_by_role. No client files or private data. Claude Code, ChatGPT, Cursor, and Codex: MCP connection is not yet tested. In a host that accepts a remote MCP URL, add that address and leave authentication empty. Connection steps: https://lawfirmskills.com/installation.md#connect-the-read-only-mcp-catalog
+No login and no API key. Read-only public skill catalog. Tools: search_skills, get_skill, get_fictional_example, list_by_role. No client files or private data.
+Claude Code 2.1.357. Tested Jan 1, 2027.
+    claude mcp add --transport http law-firm-skills https://mcp.lawfirmskills.com/mcp
+Codex CLI 0.180.0. Tested Jan 1, 2027.
+    codex mcp add law-firm-skills --url https://mcp.lawfirmskills.com/mcp
+Cursor, ChatGPT and other apps that accept a remote MCP URL: add the address above with no authentication (not yet tested). Connection steps: https://lawfirmskills.com/installation.md#connect-the-read-only-mcp-catalog
 
 ## What you get
 

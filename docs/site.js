@@ -13,7 +13,7 @@
       if (button.hasAttribute("data-copy-bundle")) copyTarget = "skill_and_example";
       else {
         var id = button.getAttribute("data-copy") || "";
-        copyTarget = (id === "install-cmd" || id === "home-install") ? "install_command" : (id === "home-mcp" ? "mcp_url" : "prompt");
+        copyTarget = (id === "install-cmd" || id === "home-install") ? "install_command" : (id === "home-mcp" ? "mcp_url" : (id === "home-mcp-claude" ? "mcp_claude_code" : (id === "home-mcp-codex" ? "mcp_codex" : "prompt")));
       }
     }
     return { skill_name: skillName, copy_target: copyTarget };

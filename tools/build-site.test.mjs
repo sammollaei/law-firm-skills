@@ -276,16 +276,45 @@ describe("analytics and privacy wording", () => {
     assert.match(home, /privacy\.html/);
     assert.match(home, /Listed on Glama/);
     const mcpSection = home.slice(mcpAt, skillsAt);
-    assert.match(mcpSection, /Claude Code, ChatGPT, Cursor, and Codex: MCP connection is not yet tested/);
-    assert.doesNotMatch(mcpSection, /verified|official|approved by Anthropic|approved by OpenAI|endorsed/i);
+    assert.match(mcpSection, /Claude Code 2\.1\.357\. Tested Jan 1, 2027/);
+    assert.match(mcpSection, /Codex CLI 0\.180\.0\. Tested Jan 1, 2027/);
+    assert.match(mcpSection, /claude mcp add --transport http law-firm-skills https:\/\/mcp\.lawfirmskills\.com\/mcp/);
+    assert.match(mcpSection, /codex mcp add law-firm-skills --url https:\/\/mcp\.lawfirmskills\.com\/mcp/);
+    assert.match(mcpSection, /data-copy="home-mcp-claude"/);
+    assert.match(mcpSection, /data-copy="home-mcp-codex"/);
+    assert.match(mcpSection, /data-copy-target="mcp_claude_code"/);
+    assert.match(mcpSection, /data-copy-target="mcp_codex"/);
+    assert.match(mcpSection, /id="home-mcp-claude-status"/);
+    assert.match(mcpSection, /id="home-mcp-codex-status"/);
+    assert.match(mcpSection, /Cursor, ChatGPT and other apps that accept a remote MCP URL: add the address above with no authentication \(not yet tested\)/);
+    assert.doesNotMatch(mcpSection, /Claude Code, ChatGPT, Cursor, and Codex: MCP connection is not yet tested/);
+    assert.doesNotMatch(mcpSection, /Cursor.{0,40}Tested Jan 1, 2027|ChatGPT.{0,40}Tested Jan 1, 2027/);
+    assert.doesNotMatch(mcpSection, /official|approved by Anthropic|approved by OpenAI|endorsed/i);
     assert.doesNotMatch(home, /<h2>Look up a skill without installing<\/h2>/);
     assert.match(siteJs, /copy_target/);
     assert.match(siteJs, /mcp_url/);
+    assert.match(siteJs, /mcp_claude_code/);
+    assert.match(siteJs, /mcp_codex/);
     assert.match(siteJs, /destination: destination/);
     assert.match(siteJs, /mcp_endpoint/);
     assert.match(siteJs, /mcp\.lawfirmskills\.com/);
     const css = readFileSync(join(toolsDir, "..", "docs", "styles.css"), "utf8");
     assert.match(css, /\.section\.mcp \{[^}]*scroll-margin-top:/);
+    const installation = readFileSync(join(toolsDir, "..", "docs", "installation.md"), "utf8");
+    const compatibility = readFileSync(join(toolsDir, "..", "docs", "compatibility.md"), "utf8");
+    const indexMd = readFileSync(join(toolsDir, "..", "docs", "index.md"), "utf8");
+    const llms = readFileSync(join(toolsDir, "..", "docs", "llms.txt"), "utf8");
+    for (const text of [installation, compatibility, indexMd, llms]) {
+      assert.match(text, /claude mcp add --transport http law-firm-skills https:\/\/mcp\.lawfirmskills\.com\/mcp/);
+      assert.match(text, /codex mcp add law-firm-skills --url https:\/\/mcp\.lawfirmskills\.com\/mcp/);
+    }
+    assert.match(installation, /Claude Code 2\.1\.357, tested January 1, 2027/);
+    assert.match(installation, /Codex CLI 0\.180\.0, tested January 1, 2027/);
+    assert.match(installation, /Cursor and ChatGPT MCP connections were not tested/);
+    assert.match(compatibility, /Claude Code 2\.1\.357/);
+    assert.match(compatibility, /Codex CLI 0\.180\.0/);
+    assert.match(compatibility, /Cursor MCP connection was not tested/);
+    assert.match(compatibility, /ChatGPT MCP connection was not tested/);
   });
 
   test("sitemap lists only canonical HTML pages", () => {

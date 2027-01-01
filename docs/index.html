@@ -149,7 +149,19 @@ window.clarity("consentv2",{ad_Storage:"denied",analytics_Storage:analytics});
 <button type="button" class="copy" data-copy="home-mcp" data-skill-name="law-firm-skills" data-copy-target="mcp_url">Copy</button>
 </div>
 <p class="fine"><span class="copy-status" id="home-mcp-status" role="status"></span></p>
-<p>Claude Code, ChatGPT, Cursor, and Codex: MCP connection is not yet tested. In a host that accepts a remote MCP URL, add that address and leave authentication empty. <a href="installation.md#connect-the-read-only-mcp-catalog">Connection steps</a>. <a href="privacy.html">Privacy</a>. <a href="https://glama.ai/mcp/connectors/io.github.sammollaei/law-firm-skills">Listed on Glama</a>.</p>
+<p class="fine">Claude Code 2.1.357. Tested Jan 1, 2027.</p>
+<div class="install-line">
+<pre id="home-mcp-claude" class="prompt">claude mcp add --transport http law-firm-skills https://mcp.lawfirmskills.com/mcp</pre>
+<button type="button" class="copy" data-copy="home-mcp-claude" data-skill-name="law-firm-skills" data-copy-target="mcp_claude_code">Copy</button>
+</div>
+<p class="fine"><span class="copy-status" id="home-mcp-claude-status" role="status"></span></p>
+<p class="fine">Codex CLI 0.180.0. Tested Jan 1, 2027.</p>
+<div class="install-line">
+<pre id="home-mcp-codex" class="prompt">codex mcp add law-firm-skills --url https://mcp.lawfirmskills.com/mcp</pre>
+<button type="button" class="copy" data-copy="home-mcp-codex" data-skill-name="law-firm-skills" data-copy-target="mcp_codex">Copy</button>
+</div>
+<p class="fine"><span class="copy-status" id="home-mcp-codex-status" role="status"></span></p>
+<p>Cursor, ChatGPT and other apps that accept a remote MCP URL: add the address above with no authentication (not yet tested). <a href="installation.md#connect-the-read-only-mcp-catalog">Connection steps</a>. <a href="privacy.html">Privacy</a>. <a href="https://glama.ai/mcp/connectors/io.github.sammollaei/law-firm-skills">Listed on Glama</a>.</p>
 </section>
 <section class="section" id="skills">
 <h2>What you get</h2>

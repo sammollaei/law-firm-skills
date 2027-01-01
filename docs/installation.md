@@ -20,6 +20,20 @@ URL: `https://mcp.lawfirmskills.com/mcp`
 
 In a host that accepts a remote MCP URL, add that address and leave authentication empty. Then ask the agent to search the catalog, open one skill, or return a fictional example. Connecting this server does not install the skills and does not grant mailbox, calendar, or case-system access.
 
+Claude Code 2.1.357, tested January 1, 2027:
+
+```sh
+claude mcp add --transport http law-firm-skills https://mcp.lawfirmskills.com/mcp
+```
+
+Codex CLI 0.180.0, tested January 1, 2027:
+
+```sh
+codex mcp add law-firm-skills --url https://mcp.lawfirmskills.com/mcp
+```
+
+On January 1, 2027, each of those hosts added the server and `search_skills("meeting")` returned `meeting-prep` and `meeting`. Cursor and ChatGPT MCP connections were not tested.
+
 This step is optional. The install paths below remain the way to add the skills to a project. The 10-minute start is still one fictional example, with no live mailbox. Read [privacy](privacy.html) for how the MCP server handles request metadata.
 
 ## Claude Code plugin
