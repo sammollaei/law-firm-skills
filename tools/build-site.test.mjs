@@ -201,3 +201,50 @@ function directoryListingsHtml(listings = directoryListings) {
     );
   });
 });
+
+describe("analytics and privacy wording", () => {
+  test("generated pages load GA4 once and privacy copy matches the live notice", () => {
+    const home = readFileSync(join(toolsDir, "..", "docs", "index.html"), "utf8");
+    const privacy = readFileSync(join(toolsDir, "..", "docs", "privacy.html"), "utf8");
+    const firms = readFileSync(join(toolsDir, "..", "docs", "for-firms.html"), "utf8");
+    const morning = readFileSync(join(toolsDir, "..", "docs", "morning.html"), "utf8");
+    const gaSrc = "https://www.googletagmanager.com/gtag/js?id=G-VVSKYK6M86";
+    for (const [name, html] of [["index.html", home], ["privacy.html", privacy], ["for-firms.html", firms], ["morning.html", morning]]) {
+      assert.equal(html.split(gaSrc).length - 1, 1, `${name} must load the Google tag once`);
+      assert.match(html, /allow_google_signals: false, allow_ad_personalization_signals: false/);
+    }
+    assert.match(home, /In the EEA, UK and Switzerland it sets no analytics cookies/);
+    assert.match(home, /Google may receive cookieless pings/);
+    assert.doesNotMatch(home, /sets no cookies|runs no analytics/);
+    assert.match(privacy, /Updated December 31, 2026/);
+    assert.match(privacy, /Google may still receive cookieless pings/);
+    assert.match(privacy, /first-party cookies, including _ga and related cookies/);
+    assert.match(privacy, /https:\/\/tools\.google\.com\/dlpage\/gaoptout/);
+    assert.doesNotMatch(privacy, /no project analytics|zero tracking/);
+    assert.match(firms, /What the website measures and what it never sees/);
+    assert.doesNotMatch(firms, /sets no cookies|Zero tracking/);
+    const regionAt = home.indexOf('analytics_storage: "denied"');
+    const grantAt = home.indexOf('analytics_storage: "granted"');
+    const configAt = home.indexOf('gtag("config", "G-VVSKYK6M86"');
+    assert.ok(regionAt !== -1 && grantAt !== -1 && configAt !== -1 && regionAt < grantAt && grantAt < configAt);
+    assert.match(home, /"GB"/);
+    assert.match(home, /"CH"/);
+    assert.match(home, /rel="manifest" href="site.webmanifest"/);
+    assert.match(morning, /data-copy-target="prompt"/);
+    assert.match(morning, /data-copy-target="install_command"/);
+    assert.match(morning, /data-copy-target="skill_and_example"/);
+  });
+
+  test("sitemap lists only canonical HTML pages", () => {
+    const xml = readFileSync(join(toolsDir, "..", "docs", "sitemap.xml"), "utf8");
+    const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+    assert.equal(locs.length, 32);
+    assert.ok(locs.includes("https://lawfirmskills.com/"));
+    assert.ok(locs.includes("https://lawfirmskills.com/privacy.html"));
+    assert.ok(locs.includes("https://lawfirmskills.com/morning.html"));
+    assert.equal(locs.every((loc) => loc === "https://lawfirmskills.com/" || loc.endsWith(".html")), true);
+    assert.equal(locs.some((loc) => /\.(md|txt|json|xml)$/.test(loc)), false);
+    assert.match(readFileSync(join(toolsDir, "..", "docs", "morning.md"), "utf8"), /Work through today's tasks/);
+    assert.match(readFileSync(join(toolsDir, "..", "docs", "llms.txt"), "utf8"), /https:\/\/lawfirmskills.com\/morning\.md/);
+  });
+});

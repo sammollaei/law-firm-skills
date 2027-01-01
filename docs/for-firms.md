@@ -82,9 +82,9 @@ Output is AI-generated and is not legal advice. A licensed attorney must review 
 
 Law Firm Skills is free to use, change, and share under the MIT License (https://github.com/sammollaei/law-firm-skills/blob/main/LICENSE). Keep the copyright and permission notices if you redistribute the files. The license does not make the output legal advice.
 
-## Zero tracking and zero data collection
+## What the website measures and what it never sees
 
-This website is static GitHub Pages. It sets no cookies, uses no local storage, and runs no analytics or advertising scripts. The project does not collect the prompts, files, or results you use with these skills. Your AI host still processes what you paste under its own policy. Read the privacy notice (privacy.html).
+This website is static GitHub Pages. It uses Google Analytics 4. Visitors in the EEA, UK and Switzerland get no analytics cookies; Google may receive cookieless pings. Elsewhere the site sets first-party cookies (_ga and related) and records page views, approximate location, device and browser, referrer, and Copy or outbound clicks. Ad cookies and ad personalization are off everywhere. There is no cookie banner. The website does not collect the prompts, files, or results you use with these skills, and it does not see the text staff paste into a skill. The read-only MCP server does not receive client files. Your AI host still processes what you paste under its own policy. To opt out of Analytics, install Google's Analytics opt-out browser add-on or block cookies for this site. Read the privacy notice (privacy.html).
 
 ## Sensitive-data rules
 

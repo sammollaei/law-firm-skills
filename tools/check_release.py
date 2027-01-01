@@ -28,7 +28,8 @@ DOCS = {"installation.md", "configuration.md", "compatibility.md", "releases.md"
         "launch-kit.md", "validation.md", "claude-submission.md",
         "_data/catalog.json", "_data/lines.json",
         "preview-home.png", "preview-morning.png", "preview-meeting.png", "preview-handoff.png",
-        "sam-mollaei.jpg"}
+        "sam-mollaei.jpg", "icon.svg", "icon.png", "apple-touch-icon.png",
+        "favicon-16.png", "favicon-32.png", "favicon-48.png", "site.webmanifest"}
 INTERNAL = {"launch-kit.md", "validation.md", "claude-submission.md"}
 MANIFEST = "docs/_data/generated-manifest.txt"
 PREVIEWS = {f"docs/{name}" for name in (
@@ -142,9 +143,16 @@ def check(root=ROOT):
                 errors.append(f"invalid PNG: {item}")
                 continue
             width, height = struct.unpack(">II", body[16:24])
-            if item.endswith("icon.png"):
+            if item == "docs/apple-touch-icon.png":
+                if (width, height) != (180, 180):
+                    errors.append(f"invalid PNG 180x180: {item}")
+            elif item.endswith("icon.png"):
                 if (width, height) != (512, 512):
                     errors.append(f"invalid PNG 512x512: {item}")
+            elif item in {"docs/favicon-16.png", "docs/favicon-32.png", "docs/favicon-48.png"}:
+                favicon_size = int(item.rsplit("-", 1)[1].split(".", 1)[0])
+                if (width, height) != (favicon_size, favicon_size):
+                    errors.append(f"invalid favicon PNG size: {item}")
             elif item in PREVIEWS:
                 if (width, height) != (1200, 630):
                     errors.append(f"invalid PNG 1200x630: {item}")
@@ -163,7 +171,7 @@ def check(root=ROOT):
             continue
         if item == "docs/favicon.ico":
             body = path.read_bytes()
-            if len(body) < 22 or body[2:4] != b"\x01\x00" or body[4:6] != b"\x01\x00":
+            if len(body) < 22 or body[2:4] != b"\x01\x00" or body[4:6] != b"\x03\x00":
                 errors.append(f"invalid favicon.ico: {item}")
             continue
         try:

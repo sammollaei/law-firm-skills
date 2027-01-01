@@ -33,6 +33,7 @@ docs/.well-known/agent-skills/weekend/SKILL.md
 docs/SKILL.md
 docs/_data/generated-manifest.txt
 docs/about.html
+docs/apple-touch-icon.png
 docs/assets/icon.png
 docs/blind-spot.html
 docs/blind-spot.md
@@ -44,6 +45,9 @@ docs/email.html
 docs/email.md
 docs/evaluate-team.html
 docs/evaluate-team.md
+docs/favicon-16.png
+docs/favicon-32.png
+docs/favicon-48.png
 docs/favicon.ico
 docs/fix.html
 docs/fix.md
@@ -96,6 +100,7 @@ docs/setup.html
 docs/setup.md
 docs/ship-or-kill.html
 docs/ship-or-kill.md
+docs/site.webmanifest
 docs/sitemap.xml
 docs/skills.html
 docs/skills.json

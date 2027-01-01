@@ -71,7 +71,7 @@ All 24 skills on one page
 For firms (for-firms.html)
 GitHub (https://github.com/sammollaei/law-firm-skills)
 
-Updated December 20, 2026
+Updated December 31, 2026
 # Privacy and data handling
 
 This notice describes Law Firm Skills, the open-source collection published by Sam Mollaei, and this project website.
@@ -90,22 +90,22 @@ The verify workflow asks for an explicitly approved evidence packet to be review
 
 ## How long data is kept
 
-Sam Mollaei does not receive the prompts, files, or results you use with these skills, so this project keeps no copy of them and sets no retention period for them. Your AI host and any service you connect keep data for as long as their own settings and policies say; check and delete it there. Files a skill saves at your request stay under your control, in the storage you choose and under that storage's own rules; this project cannot see, keep, or delete them. GitHub sets how long public issues are kept.
+Sam Mollaei does not receive the prompts, files, or results you use with these skills, so this project keeps no copy of them and sets no retention period for them. Your AI host and any service you connect keep data for as long as their own settings and policies say; check and delete it there. Files a skill saves at your request stay under your control, in the storage you choose and under that storage's own rules; this project cannot see, keep, or delete them. GitHub sets how long public issues are kept. Google Analytics 4 keeps website measurement data for the retention period set on the Analytics property, under Google's policies. Sam Mollaei can see Analytics reports for this website.
 
 ## Website and installation
 
-This static website is hosted by GitHub Pages. It contains no project analytics, advertising scripts, forms, or cookies set by this project. GitHub receives ordinary web requests and handles them under its own privacy policy. Downloads and repository activity are also hosted by GitHub. The optional skills CLI installer is a separate third-party tool that reports install telemetry by default; its supported opt-out is DISABLE_TELEMETRY=1 or DO_NOT_TRACK=1. Manual ZIP downloads do not run that installer.
+This static website is hosted by GitHub Pages. It uses Google Analytics 4 with Consent Mode. For visitors in the EEA, the United Kingdom, and Switzerland, analytics storage is denied by default, so Google Analytics does not set or read analytics cookies; Google may still receive cookieless pings, which can include the user agent, screen resolution, and IP address. For visitors elsewhere, analytics storage is granted by default, so Google Analytics sets first-party cookies, including _ga and related cookies, and records page views, approximate location, device and browser information, the referring page, and clicks on Copy buttons and on outbound links to the Claude plugin listing, the ChatGPT plugin listing, GitHub releases, and the MCP endpoint documentation. Advertising storage, advertising user data, and advertising personalization are denied everywhere. Google signals and advertising personalization are turned off. This website does not load Google Ads, remarketing, or other advertising scripts, it has no forms, and it shows no cookie banner. To opt out, install Google's Analytics opt-out browser add-on at https://tools.google.com/dlpage/gaoptout (https://tools.google.com/dlpage/gaoptout) or block cookies for this site in your browser. GitHub receives ordinary web requests and handles them under its own privacy policy. Google processes Analytics data under Google's privacy policy. Downloads and repository activity are also hosted by GitHub. The optional skills CLI installer is a separate third-party tool that reports install telemetry by default; its supported opt-out is DISABLE_TELEMETRY=1 or DO_NOT_TRACK=1. Manual ZIP downloads do not run that installer. The skills themselves, the text people paste into a skill, and the read-only MCP server are not collected by this website.
 
 ## Optional remote MCP server
 
 This repository includes source for an optional remote MCP server at https://mcp.lawfirmskills.com/mcp (https://mcp.lawfirmskills.com/mcp). The server is zero-login and read-only. It is stateless: it stores no prompts, no client files, no cookies, and no account records. It returns published skill catalog data and SKILL.md text so a lawyer or agent can look up a workflow or try a fictional example. Using that server is optional. Installing the skills or visiting this website does not require it.
-When the optional MCP server is used, it runs on Cloudflare Workers. Cloudflare processes standard HTTP request metadata for that request, such as IP address and request headers, under Cloudflare's own policies. Sam Mollaei does not receive a stored copy of MCP prompts or client documents from this Worker. This website, lawfirmskills.com, remains static GitHub Pages with zero tracking.
+When the optional MCP server is used, it runs on Cloudflare Workers. Cloudflare processes standard HTTP request metadata for that request, such as IP address and request headers, under Cloudflare's own policies. Sam Mollaei does not receive a stored copy of MCP prompts or client documents from this Worker. This website, lawfirmskills.com, is static GitHub Pages and uses Google Analytics 4 as described above. Visiting this website does not send MCP catalog requests, or the text you paste into a skill, to Google Analytics.
 
 ## Support
 
 GitHub issues for this public project are public. Share a fictional reproduction, platform version, and error message with sensitive details removed. Do not post client records, personal information, credentials, or actual financial data. Public support content is handled by GitHub under its policies and can be read by the maintainer and others. This package does not maintain a separate user-data database.
 For a privacy question, open a general issue without confidential details through the support page (support.html). If information is already public on GitHub, use GitHub's reporting and account controls as appropriate. Changes to this project's data handling will be reflected in an updated notice.
-Provider references: GitHub privacy (https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) and skills CLI documentation (https://skills.sh/docs/cli).
+Provider references: GitHub privacy (https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement), Google privacy (https://policies.google.com/privacy), Google Analytics opt-out browser add-on (https://tools.google.com/dlpage/gaoptout), and skills CLI documentation (https://skills.sh/docs/cli).
 
 Skills (skills.html)
 For firms (for-firms.html)

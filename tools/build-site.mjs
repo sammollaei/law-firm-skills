@@ -32,6 +32,14 @@ const directoryListings = Object.freeze([
 ]);
 const mcpUrl = "https://mcp.lawfirmskills.com/mcp";
 const glamaConnectorUrl = "https://glama.ai/mcp/connectors/io.github.sammollaei/law-firm-skills";
+const gaMeasurementId = "G-VVSKYK6M86";
+const gaTagSrc = `https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`;
+// ISO 3166-1 alpha-2. UK is GB; UK is also listed because some tags treat it as a region code.
+const consentDeniedRegions = Object.freeze([
+  "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT",
+  "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO",
+  "GB", "UK", "CH"
+]);
 
 function directoryListingLabel(listing) {
   return `Listed in the ${listing.name}`;
@@ -252,21 +260,57 @@ function putBytes(path, buf) {
   files.set(path, buf);
 }
 
-function pngToIco(png) {
+function pngsToIco(pngs) {
   const header = Buffer.alloc(6);
   header.writeUInt16LE(0, 0);
   header.writeUInt16LE(1, 2);
-  header.writeUInt16LE(1, 4);
-  const entry = Buffer.alloc(16);
-  entry[0] = 0;
-  entry[1] = 0;
-  entry[2] = 0;
-  entry[3] = 0;
-  entry.writeUInt16LE(1, 4);
-  entry.writeUInt16LE(32, 6);
-  entry.writeUInt32LE(png.length, 8);
-  entry.writeUInt32LE(22, 12);
-  return Buffer.concat([header, entry, png]);
+  header.writeUInt16LE(pngs.length, 4);
+  const entries = [];
+  let offset = 6 + 16 * pngs.length;
+  for (const png of pngs) {
+    const width = png.readUInt32BE(16);
+    const height = png.readUInt32BE(20);
+    const entry = Buffer.alloc(16);
+    entry[0] = width >= 256 ? 0 : width;
+    entry[1] = height >= 256 ? 0 : height;
+    entry[2] = 0;
+    entry[3] = 0;
+    entry.writeUInt16LE(1, 4);
+    entry.writeUInt16LE(32, 6);
+    entry.writeUInt32LE(png.length, 8);
+    entry.writeUInt32LE(offset, 12);
+    entries.push(entry);
+    offset += png.length;
+  }
+  return Buffer.concat([header, ...entries, ...pngs]);
+}
+
+function siteFavicon() {
+  return pngsToIco([16, 32, 48].map((size) => readFileSync(join(root, "docs", `favicon-${size}.png`))));
+}
+
+function siteManifest() {
+  return `${JSON.stringify({
+    name: "Law Firm Skills",
+    short_name: "Law Firm Skills",
+    theme_color: "#153C43",
+    background_color: "#153C43",
+    display: "browser",
+    icons: [
+      { src: "favicon.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
+      { src: "icon.png", sizes: "512x512", type: "image/png" },
+      { src: "apple-touch-icon.png", sizes: "180x180", type: "image/png" }
+    ]
+  }, null, 2)}\n`;
+}
+
+function iconLinks() {
+  return `<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#153C43">`;
 }
 
 function parseFrontmatter(text) {
@@ -421,6 +465,19 @@ ${columns}
 </details>`;
 }
 
+function googleTag() {
+  const regions = JSON.stringify(consentDeniedRegions);
+  return `<script async src="${gaTagSrc}"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", region: ${regions} });
+gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+gtag("js", new Date());
+gtag("config", "${gaMeasurementId}", { allow_google_signals: false, allow_ad_personalization_signals: false });
+</script>`;
+}
+
 function header() {
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
@@ -484,10 +541,9 @@ function layout(opts) {
 <meta name="twitter:image" content="${origin}/${image}">
 <meta name="twitter:image:alt" content="${esc(imageAlt)}">
 ${robots}<link rel="stylesheet" href="styles.css">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="icon" href="icon.png" type="image/png" sizes="512x512">
+${iconLinks()}
 <link rel="alternate" type="application/rss+xml" title="Law Firm Skills" href="rss.xml">
+${googleTag()}
 ${opts.jsonld || ""}
 </head>
 <body>
@@ -504,8 +560,8 @@ ${footer()}
 `;
 }
 
-function copyBlock(id, label, text) {
-  return `<div class="toolbar"><button type="button" class="copy secondary" data-copy="${id}">${esc(label)}</button><span class="copy-status" id="${id}-status" role="status"></span></div>
+function copyBlock(id, label, text, skillName) {
+  return `<div class="toolbar"><button type="button" class="copy secondary" data-copy="${id}" data-skill-name="${esc(skillName)}" data-copy-target="install_command">${esc(label)}</button><span class="copy-status" id="${id}-status" role="status"></span></div>
 <pre id="${id}" class="prompt">${esc(text)}</pre>`;
 }
 
@@ -592,8 +648,8 @@ ${alias}
 <h2>A fictional example</h2>
 <p>Example Practice is made up. Do not paste a real client, employee, or firm record. Do not paste or upload health records, Social Security numbers, card numbers or passwords.</p>
 <div class="toolbar">
-<button type="button" class="copy" data-copy-bundle="${esc(skill.name)}" data-example="example-text">Copy skill + fictional example</button>
-<button type="button" class="copy secondary" data-copy="example-text">Copy example</button>
+<button type="button" class="copy" data-copy-bundle="${esc(skill.name)}" data-example="example-text" data-skill-name="${esc(skill.name)}" data-copy-target="skill_and_example">Copy skill + fictional example</button>
+<button type="button" class="copy secondary" data-copy="example-text" data-skill-name="${esc(skill.name)}" data-copy-target="prompt">Copy example</button>
 <span class="copy-status" id="skill-plus-example-status" role="status"></span>
 <span class="copy-status" id="example-text-status" role="status"></span>
 </div>
@@ -614,7 +670,7 @@ ${alias}
 <ul>${wont}</ul>
 <h2 id="install">Install</h2>
 <p>Node.js 22.20 or newer and Git. This installs ${esc(skill.name)} for Claude Code and Codex. Restart the host in that project, then use <code>/law-firm-skills:${esc(skill.name)}</code> in Claude Code or <code>$${esc(skill.name)}</code> in Codex. A standalone install uses <code>/${esc(skill.name)}</code>.</p>
-${copyBlock("install-cmd", "Copy install command", install)}
+${copyBlock("install-cmd", "Copy install command", install, skill.name)}
 <p class="fine">${esc(telemetry)} <a href="installation.md">Read the installation guide</a> for one host, a ZIP, and removal.</p>
 <pre class="prompt">/plugin marketplace add sammollaei/law-firm-skills
 /plugin install law-firm-skills@sam-mollaei</pre>
@@ -729,7 +785,7 @@ function skillMarkdown(skill, model) {
 function faqs() {
   return [
     ["Is it free?", "Yes. The skills are free to use, change and share under the MIT license. Your AI account may have its own charges."],
-    ["Does it see my client files?", "No. A skill is a text file of instructions. Installing it connects no email, calendar or case system. This site sets no cookies and runs no analytics. A skill only works with what you paste in or the tools you've already approved in your agent."],
+    ["Does it see my client files?", "No. A skill is instruction text and connects no email, calendar or case system. This website uses Google Analytics 4. In the EEA, UK and Switzerland it sets no analytics cookies; Google may receive cookieless pings. Elsewhere it sets first-party cookies and records page views and Copy or outbound clicks. Ads stay off. It does not collect text you paste into a skill."],
     ["Is it legal advice?", `No. ${reviewLine}`],
     ["What if I don't use Claude Code or Codex?", "Open any skill above and copy its example prompt into the AI chat you already use. Nothing gets installed that way."],
     ["How do I remove it?", "Tell your agent: remove Law Firm Skills. It deletes only the 24 skill folders it installed."]
@@ -746,14 +802,14 @@ ${rows(model.grouped.get(group.id))}
 </div>`).join("\n");
   const body = `<section class="hero">
 <h1>Free AI skills to run, manage and grow your law firm</h1>
-<p class="stand">${model.skillCount} skills for lawyers and law firm owners. Install in Claude Code or Codex with one line, or copy any skill's prompt into Claude, ChatGPT, Gemini or Grok.</p>
+<p class="stand">${model.skillCount} skills for lawyers and law firm owners. Install in Claude Code or Codex with one line, or copy a skill prompt into Claude, ChatGPT, Gemini or Grok.</p>
 <div class="install" id="install">
 <p class="install-label">In your agent's chat, send:</p>
 <div class="install-line">
 <pre id="home-install" class="prompt">${esc(setupLine)}</pre>
-<button type="button" class="copy" data-copy="home-install">Copy</button>
+<button type="button" class="copy" data-copy="home-install" data-skill-name="law-firm-skills" data-copy-target="install_command">Copy</button>
 </div>
-<p class="fine"><span class="copy-status" id="home-install-status" role="status"></span> Your agent installs all ${model.skillCount} skills. Codex may ask you to approve the install. Then type <code>/morning</code> in Claude Code or <code>$morning</code> in Codex.</p>
+<p class="fine"><span class="copy-status" id="home-install-status" role="status"></span> Your agent installs all ${model.skillCount} skills. Then type <code>/morning</code> in Claude Code or <code>$morning</code> in Codex.</p>
 <p class="fine">${directoryListingsHtml()}</p>
 </div>
 <a class="byline" href="${publisherProfile}" target="_blank" rel="me noopener"><img src="sam-mollaei.jpg" width="48" height="48" alt="Sam Mollaei"><span>${esc(bylineText)}</span></a>
@@ -770,7 +826,7 @@ ${faqHtml}
 </section>
 <section class="section" id="mcp">
 <h2>Look up a skill without installing</h2>
-<p>Agents that can add a remote MCP server can use <a href="${mcpUrl}"><code>${mcpUrl}</code></a>. No login and no API key. The server is read-only and returns the public skill catalog. It exposes four tools: <code>search_skills</code>, <code>get_skill</code>, <code>get_fictional_example</code>, and <code>list_by_role</code>. It does not receive client files or private data. This lookup is optional. To start in about 10 minutes, send the install line above or open one skill and copy its fictional example. <a href="installation.md#connect-the-read-only-mcp-catalog">Connection steps</a>. <a href="privacy.html">Privacy</a>. <a href="${glamaConnectorUrl}">Listed on Glama</a>.</p>
+<p>Agents that can add a remote MCP server can use <a href="${mcpUrl}"><code>${mcpUrl}</code></a>. No login and no API key. The server is read-only and returns the public skill catalog. Tools: <code>search_skills</code>, <code>get_skill</code>, <code>get_fictional_example</code>, and <code>list_by_role</code>. It does not receive client files or private data. This lookup is optional. <a href="installation.md#connect-the-read-only-mcp-catalog">Connection steps</a>. <a href="privacy.html">Privacy</a>. <a href="${glamaConnectorUrl}">Listed on Glama</a>.</p>
 </section>`;
   const graph = {
     "@context": "https://schema.org",
@@ -866,7 +922,8 @@ function movedPage(name) {
 <link rel="canonical" href="${canonical}">
 <meta property="og:url" content="${canonical}">
 <link rel="stylesheet" href="styles.css">
-<link rel="icon" href="favicon.ico" sizes="any">
+${iconLinks()}
+${googleTag()}
 </head>
 <body>
 <main class="wrap">
@@ -887,8 +944,8 @@ function forFirmsPage() {
 <p>${esc(reviewLine)}</p>
 <h2>MIT open-source license</h2>
 <p>Law Firm Skills is free to use, change, and share under the <a href="${repo}/blob/main/LICENSE">MIT License</a>. Keep the copyright and permission notices if you redistribute the files. The license does not make the output legal advice.</p>
-<h2>Zero tracking and zero data collection</h2>
-<p>This website is static GitHub Pages. It sets no cookies, uses no local storage, and runs no analytics or advertising scripts. The project does not collect the prompts, files, or results you use with these skills. Your AI host still processes what you paste under its own policy. Read the <a href="privacy.html">privacy notice</a>.</p>
+<h2>What the website measures and what it never sees</h2>
+<p>This website is static GitHub Pages. It uses Google Analytics 4. Visitors in the EEA, UK and Switzerland get no analytics cookies; Google may receive cookieless pings. Elsewhere the site sets first-party cookies (_ga and related) and records page views, approximate location, device and browser, referrer, and Copy or outbound clicks. Ad cookies and ad personalization are off everywhere. There is no cookie banner. The website does not collect the prompts, files, or results you use with these skills, and it does not see the text staff paste into a skill. The read-only MCP server does not receive client files. Your AI host still processes what you paste under its own policy. To opt out of Analytics, install Google's Analytics opt-out browser add-on or block cookies for this site. Read the <a href="privacy.html">privacy notice</a>.</p>
 <h2>Sensitive-data rules</h2>
 <p>Do not paste or upload health records, Social Security numbers, card numbers or passwords. Remove them first. Do not paste a real client, employee, or firm record into a public chat or a trial. Use the fictional Example Practice prompts on each skill page. If sensitive data appears anyway, do not repeat it. Say which kind you saw and continue without it.</p>
 <h2>California and ABA attorney-review posture</h2>
@@ -928,7 +985,7 @@ function forFirmsPage() {
 
 function privacyPage() {
   const body = `<article class="prose">
-<p class="meta">Updated December 20, 2026</p>
+<p class="meta">Updated December 31, 2026</p>
 <h1>Privacy and data handling</h1>
 <p>This notice describes Law Firm Skills, the open-source collection published by Sam Mollaei, and this project website.</p>
 <p>Law Firm Skills is intended for lawyers, law firm owners and their staff and is not intended for people under 18.</p>
@@ -940,16 +997,16 @@ function privacyPage() {
 <p>Your AI provider processes the prompts and files you give it under its own settings and policies. If you authorize a connected service, that service may also process relevant information. A skill may direct your assistant to use approved tools; the host controls their availability and permissions. Review those providers' terms before supplying confidential information. This collection does not provide email, calendar, CRM, or other account connections.</p>
 <p>The verify workflow asks for an explicitly approved evidence packet to be reviewed in a separate AI provider session. That provider processes the supplied packet under its own policies. The package does not launch that session automatically or grant it filesystem or account access. Local transcription in watch does not make subsequent cloud analysis local; users must approve the processing destination for each stage.</p>
 <h2>How long data is kept</h2>
-<p>Sam Mollaei does not receive the prompts, files, or results you use with these skills, so this project keeps no copy of them and sets no retention period for them. Your AI host and any service you connect keep data for as long as their own settings and policies say; check and delete it there. Files a skill saves at your request stay under your control, in the storage you choose and under that storage's own rules; this project cannot see, keep, or delete them. GitHub sets how long public issues are kept.</p>
+<p>Sam Mollaei does not receive the prompts, files, or results you use with these skills, so this project keeps no copy of them and sets no retention period for them. Your AI host and any service you connect keep data for as long as their own settings and policies say; check and delete it there. Files a skill saves at your request stay under your control, in the storage you choose and under that storage's own rules; this project cannot see, keep, or delete them. GitHub sets how long public issues are kept. Google Analytics 4 keeps website measurement data for the retention period set on the Analytics property, under Google's policies. Sam Mollaei can see Analytics reports for this website.</p>
 <h2>Website and installation</h2>
-<p>This static website is hosted by GitHub Pages. It contains no project analytics, advertising scripts, forms, or cookies set by this project. GitHub receives ordinary web requests and handles them under its own privacy policy. Downloads and repository activity are also hosted by GitHub. The optional skills CLI installer is a separate third-party tool that reports install telemetry by default; its supported opt-out is DISABLE_TELEMETRY=1 or DO_NOT_TRACK=1. Manual ZIP downloads do not run that installer.</p>
+<p>This static website is hosted by GitHub Pages. It uses Google Analytics 4 with Consent Mode. For visitors in the EEA, the United Kingdom, and Switzerland, analytics storage is denied by default, so Google Analytics does not set or read analytics cookies; Google may still receive cookieless pings, which can include the user agent, screen resolution, and IP address. For visitors elsewhere, analytics storage is granted by default, so Google Analytics sets first-party cookies, including _ga and related cookies, and records page views, approximate location, device and browser information, the referring page, and clicks on Copy buttons and on outbound links to the Claude plugin listing, the ChatGPT plugin listing, GitHub releases, and the MCP endpoint documentation. Advertising storage, advertising user data, and advertising personalization are denied everywhere. Google signals and advertising personalization are turned off. This website does not load Google Ads, remarketing, or other advertising scripts, it has no forms, and it shows no cookie banner. To opt out, install Google's Analytics opt-out browser add-on at <a href="https://tools.google.com/dlpage/gaoptout">https://tools.google.com/dlpage/gaoptout</a> or block cookies for this site in your browser. GitHub receives ordinary web requests and handles them under its own privacy policy. Google processes Analytics data under Google's privacy policy. Downloads and repository activity are also hosted by GitHub. The optional skills CLI installer is a separate third-party tool that reports install telemetry by default; its supported opt-out is DISABLE_TELEMETRY=1 or DO_NOT_TRACK=1. Manual ZIP downloads do not run that installer. The skills themselves, the text people paste into a skill, and the read-only MCP server are not collected by this website.</p>
 <h2>Optional remote MCP server</h2>
 <p>This repository includes source for an optional remote MCP server at <a href="${mcpUrl}">${mcpUrl}</a>. The server is zero-login and read-only. It is stateless: it stores no prompts, no client files, no cookies, and no account records. It returns published skill catalog data and SKILL.md text so a lawyer or agent can look up a workflow or try a fictional example. Using that server is optional. Installing the skills or visiting this website does not require it.</p>
-<p>When the optional MCP server is used, it runs on Cloudflare Workers. Cloudflare processes standard HTTP request metadata for that request, such as IP address and request headers, under Cloudflare's own policies. Sam Mollaei does not receive a stored copy of MCP prompts or client documents from this Worker. This website, lawfirmskills.com, remains static GitHub Pages with zero tracking.</p>
+<p>When the optional MCP server is used, it runs on Cloudflare Workers. Cloudflare processes standard HTTP request metadata for that request, such as IP address and request headers, under Cloudflare's own policies. Sam Mollaei does not receive a stored copy of MCP prompts or client documents from this Worker. This website, lawfirmskills.com, is static GitHub Pages and uses Google Analytics 4 as described above. Visiting this website does not send MCP catalog requests, or the text you paste into a skill, to Google Analytics.</p>
 <h2>Support</h2>
 <p>GitHub issues for this public project are public. Share a fictional reproduction, platform version, and error message with sensitive details removed. Do not post client records, personal information, credentials, or actual financial data. Public support content is handled by GitHub under its policies and can be read by the maintainer and others. This package does not maintain a separate user-data database.</p>
 <p>For a privacy question, open a general issue without confidential details through the <a href="support.html">support page</a>. If information is already public on GitHub, use GitHub's reporting and account controls as appropriate. Changes to this project's data handling will be reflected in an updated notice.</p>
-<p>Provider references: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy</a> and <a href="https://skills.sh/docs/cli">skills CLI documentation</a>.</p>
+<p>Provider references: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy</a>, <a href="https://policies.google.com/privacy">Google privacy</a>, <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out browser add-on</a>, and <a href="https://skills.sh/docs/cli">skills CLI documentation</a>.</p>
 </article>`;
   return layout({
     path: "privacy.html",
@@ -1009,6 +1066,7 @@ function supportPage() {
 
 function proseMarkdown(title, html) {
   const text = html
+    .replace(/<script[\s\S]*?<\/script>/g, "")
     .replace(/<h1>/g, "# ")
     .replace(/<h2>/g, "\n## ")
     .replace(/<h3>/g, "\n### ")
@@ -1181,7 +1239,7 @@ function llmsText(model, full) {
     "",
     `- [Home](${origin}/): free AI skills to run, manage and grow a law firm`,
     `- [Skills](${origin}/skills.html): the catalog`,
-    `- [Firm Rollout and Safety Guide](${origin}/for-firms.html): MIT license, no tracking, sensitive-data rules, attorney review, and a fictional-data staff pilot`,
+    `- [Firm Rollout and Safety Guide](${origin}/for-firms.html): MIT license, Google Analytics 4 on the website, sensitive-data rules, attorney review, and a fictional-data staff pilot`,
     `- [Set up](${origin}/SKILL.md): the file an agent follows to install every skill`,
     `- [Agent card](${origin}/.well-known/agent-card.json)`,
     `- [RSS](${origin}/rss.xml)`,
@@ -1212,18 +1270,8 @@ function sitemap(model) {
   const dated = [
     ["", model.siteUpdated],
     ...[...files.keys()]
-      .filter((path) => path.startsWith("docs/") && path !== "docs/index.html" && (path.endsWith(".html") || path.endsWith(".md")) && !path.includes("/.well-known/") && !path.startsWith("docs/_data/") && !movedPages.some((name) => path === `docs/${name}.html`) && path !== "docs/SKILL.md")
-      .map((path) => [path.slice(5), path.startsWith("docs/privacy.") ? "2026-12-20" : model.siteUpdated]),
-    ["installation.md", "2026-12-20"],
-    ["compatibility.md", "2026-12-20"],
-    ["configuration.md", model.packageDocumented],
-    ["releases.md", model.packageDocumented],
-    ["skills.json", model.siteUpdated],
-    ["llms.txt", model.siteUpdated],
-    ["llms-full.txt", model.siteUpdated],
-    ["rss.xml", model.siteUpdated],
-    [".well-known/agent-card.json", model.siteUpdated],
-    [".well-known/agent-skills/index.json", model.siteUpdated]
+      .filter((path) => path.startsWith("docs/") && path !== "docs/index.html" && path.endsWith(".html") && !path.includes("/.well-known/") && !path.startsWith("docs/_data/") && !movedPages.some((name) => path === `docs/${name}.html`))
+      .map((path) => [path.slice(5), path === "docs/privacy.html" ? "2026-12-31" : model.siteUpdated])
   ];
   const seen = new Set();
   const urls = [];
@@ -1497,11 +1545,15 @@ function build() {
   put("docs/.well-known/agent-card.json", agentCard(model));
   put("docs/rss.xml", rssFeed(model));
   publishSkillCopies(model.loaded);
-  putBytes("docs/icon.svg", readFileSync(join(root, "assets/icon.svg")));
-  const iconPng = readFileSync(join(root, "assets/icon.png"));
-  putBytes("docs/favicon.ico", pngToIco(iconPng));
+  put("docs/icon.svg", readFileSync(join(root, "docs/icon.svg"), "utf8"));
+  const iconPng = readFileSync(join(root, "docs/icon.png"));
   putBytes("docs/icon.png", iconPng);
   putBytes("docs/assets/icon.png", iconPng);
+  putBytes("docs/apple-touch-icon.png", readFileSync(join(root, "docs/apple-touch-icon.png")));
+  for (const size of [16, 32, 48]) putBytes(`docs/favicon-${size}.png`, readFileSync(join(root, "docs", `favicon-${size}.png`)));
+  putBytes("docs/favicon.ico", siteFavicon());
+  put("docs/site.webmanifest", siteManifest());
+  // Keep the packaged plugin icon on assets/icon.png. The public site uses the files above.
   for (const name of ["daily-plan.png", "meeting-next-steps.png", "skill-catalog.png"]) {
     putBytes(`docs/listings/${name}`, readFileSync(join(root, "assets/listings", name)));
   }
@@ -1576,19 +1628,29 @@ function assertSite(model) {
   const requiredPrivacy = [
     "These files do not implement a service endpoint",
     "The verify workflow asks for an explicitly approved evidence packet",
-    "no project analytics, advertising scripts, forms, or cookies",
+    "It uses Google Analytics 4 with Consent Mode",
+    "For visitors in the EEA, the United Kingdom, and Switzerland",
+    "Google may still receive cookieless pings",
+    "first-party cookies, including _ga and related cookies",
+    "page views, approximate location, device and browser information, the referring page",
+    "Advertising storage, advertising user data, and advertising personalization are denied everywhere",
+    "it shows no cookie banner",
+    "Google signals and advertising personalization are turned off",
+    "https://tools.google.com/dlpage/gaoptout",
+    "block cookies for this site",
+    "The skills themselves, the text people paste into a skill, and the read-only MCP server are not collected by this website.",
     "DISABLE_TELEMETRY=1 or DO_NOT_TRACK=1",
     "Do not post client records",
     publisherLine,
     reviewLine,
-    "Updated December 20, 2026",
+    "Updated December 31, 2026",
     "<h2>Optional remote MCP server</h2>",
     "mcp.lawfirmskills.com",
     mcpUrl,
     "zero-login and read-only",
     "stores no prompts, no client files, no cookies, and no account records",
     "Cloudflare processes standard HTTP request metadata",
-    "remains static GitHub Pages with zero tracking",
+    "is static GitHub Pages and uses Google Analytics 4 as described above",
     "<h2>How long data is kept</h2>",
     "this project keeps no copy of them and sets no retention period for them",
     "intended for lawyers, law firm owners and their staff and is not intended for people under 18"
@@ -1612,6 +1674,12 @@ function assertSite(model) {
     const h1 = body.match(/<h1[\s>]/g) || [];
     if (h1.length !== 1) fail(`${path} has ${h1.length} h1 elements`);
     if (!body.includes('rel="canonical" href="https://lawfirmskills.com/')) fail(`${path} canonical`);
+    if (!body.includes('rel="manifest" href="site.webmanifest"') || !body.includes('apple-touch-icon.png') || !body.includes('name="theme-color" content="#153C43"')) fail(`${path} is missing the site icon links`);
+    const consentRegion = 'gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", region:';
+    const consentGlobal = 'gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });';
+    const configAt = body.indexOf(`gtag("config", "${gaMeasurementId}"`);
+    if (body.indexOf(consentRegion) === -1 || body.indexOf(consentGlobal) === -1 || configAt === -1) fail(`${path} is missing Consent Mode defaults`);
+    if (!(body.indexOf(consentRegion) < body.indexOf(consentGlobal) && body.indexOf(consentGlobal) < configAt)) fail(`${path} Consent Mode defaults must come before gtag config`);
     const canonical = body.match(/rel="canonical" href="([^"]+)"/)[1];
     const ogUrl = body.match(/property="og:url" content="([^"]+)"/)[1];
     if (canonical !== ogUrl) fail(`${path} canonical and og:url differ`);
@@ -1623,9 +1691,15 @@ function assertSite(model) {
     for (const pattern of banned) if (pattern.test(body)) fail(`${path} matches ${pattern}`);
     const withoutName = body.replaceAll("learn-from-the-best", "");
     if (/\bbest\b/i.test(withoutName)) fail(`${path} uses best`);
-    if (/fonts\.google|googletagmanager|google-analytics|gtag\(|cdn\.|unpkg|jsdelivr|raw\.githubusercontent/i.test(body)) {
+    const gaSrcCount = body.split(gaTagSrc).length - 1;
+    const gaSnippet = googleTag();
+    if (gaSrcCount !== 1) fail(`${path}: expected the Google tag script once, found ${gaSrcCount}`);
+    if (body.split(gaSnippet).length !== 2) fail(`${path}: Google tag snippet must appear once with signals and ad personalization off`);
+    if (/google-analytics\.com|googleadservices|googlesyndication|doubleclick\.net|adsbygoogle|fonts\.google|cdn\.|unpkg|jsdelivr|raw\.githubusercontent/i.test(body)) {
       fail(`${path} has a third-party request`);
     }
+    const withoutGa = body.replace(gaSnippet, "");
+    if (/googletagmanager|google-analytics|gtag\(/i.test(withoutGa)) fail(`${path} has an unexpected Google tag`);
     if (/localStorage|document\.cookie/.test(body)) fail(`${path} uses storage`);
     const hrefs = body.match(/(?:href|src)="([^"]+)"/g) || [];
     for (const token of hrefs) {
@@ -1677,17 +1751,23 @@ function assertSite(model) {
     if (entry.digest !== `sha256:${hash}`) fail(`digest mismatch ${entry.name}`);
     if (entry.type !== "skill-md") fail(`type ${entry.name}`);
   }
-  if (files.get("docs/icon.svg").equals && false) return;
   const icon = files.get("docs/icon.svg");
-  const sourceIcon = readFileSync(join(root, "assets/icon.svg"));
+  const sourceIcon = readFileSync(join(root, "docs/icon.svg"));
   const iconBuf = Buffer.isBuffer(icon) ? icon : Buffer.from(icon);
-  if (!iconBuf.equals(sourceIcon)) fail("icon.svg does not match assets/icon.svg");
-  const sourcePng = readFileSync(join(root, "assets/icon.png"));
+  if (!iconBuf.equals(sourceIcon)) fail("icon.svg does not match docs/icon.svg");
+  if (!String(iconBuf).includes("#153C43") || !String(iconBuf).includes("#F7F5EE") || !String(iconBuf).includes("#A6C8BC")) fail("site icon must keep the existing palette");
+  const sourcePng = readFileSync(join(root, "docs/icon.png"));
+  if (sourcePng.readUInt32BE(16) !== 512 || sourcePng.readUInt32BE(20) !== 512) fail("docs/icon.png must be 512x512");
   for (const path of ["docs/icon.png", "docs/assets/icon.png"]) {
     const published = files.get(path);
     const body = Buffer.isBuffer(published) ? published : Buffer.from(published);
-    if (!body.equals(sourcePng)) fail(`${path} does not match assets/icon.png`);
+    if (!body.equals(sourcePng)) fail(`${path} does not match docs/icon.png`);
   }
+  const apple = files.get("docs/apple-touch-icon.png");
+  const appleBuf = Buffer.isBuffer(apple) ? apple : Buffer.from(apple || "");
+  if (appleBuf.readUInt32BE(16) !== 180 || appleBuf.readUInt32BE(20) !== 180) fail("apple-touch-icon.png must be 180x180");
+  const pluginIcon = readFileSync(join(root, "assets/icon.png"));
+  if (sourcePng.equals(pluginIcon)) fail("site icon.png must not replace the packaged plugin icon");
   for (const name of ["daily-plan.png", "meeting-next-steps.png", "skill-catalog.png"]) {
     const published = files.get(`docs/listings/${name}`);
     const body = Buffer.isBuffer(published) ? published : Buffer.from(published);
@@ -1697,9 +1777,11 @@ function assertSite(model) {
   }
   const favicon = files.get("docs/favicon.ico");
   const faviconBuf = Buffer.isBuffer(favicon) ? favicon : Buffer.from(favicon || "");
-  const expectedFavicon = pngToIco(readFileSync(join(root, "assets/icon.png")));
+  const expectedFavicon = siteFavicon();
   if (!faviconBuf.equals(expectedFavicon)) fail("favicon.ico does not match the generated icon");
-  if (faviconBuf.length < 22 || faviconBuf.readUInt16LE(2) !== 1) fail("favicon.ico is not a valid icon");
+  if (faviconBuf.length < 22 || faviconBuf.readUInt16LE(2) !== 1 || faviconBuf.readUInt16LE(4) !== 3) fail("favicon.ico must contain 16, 32 and 48 pixel images");
+  const manifest = files.get("docs/site.webmanifest");
+  if (!manifest.includes('"name": "Law Firm Skills"') || !manifest.includes('"theme_color": "#153C43"') || !manifest.includes("apple-touch-icon.png")) fail("site.webmanifest is incomplete");
   if (!home.includes('id="skill-filter"') || !home.includes('data-role="solo"') || !home.includes("for-firms.html")) {
     fail("home page is missing search, role filters, or the firm guide link");
   }
@@ -1725,8 +1807,26 @@ function assertSite(model) {
     if (skill.sensitive_data_warning !== true) fail(`skills.json sensitive_data_warning missing for ${skill.name}`);
   }
   const firms = files.get("docs/for-firms.html");
-  for (const phrase of ["MIT License", "sets no cookies", "health records, Social Security numbers, card numbers or passwords", reviewLine, "10-minute fictional-data staff pilot"]) {
+  for (const phrase of ["MIT License", "What the website measures and what it never sees", "Google Analytics 4", "Visitors in the EEA, UK and Switzerland get no analytics cookies", "Google may receive cookieless pings", "does not see the text staff paste into a skill", "health records, Social Security numbers, card numbers or passwords", reviewLine, "10-minute fictional-data staff pilot"]) {
     if (!firms.includes(phrase)) fail(`for-firms.html missing: ${phrase}`);
+  }
+  if (firms.includes("Zero tracking and zero data collection") || firms.includes("sets no cookies")) fail("for-firms.html still claims zero tracking");
+  if (!home.includes("In the EEA, UK and Switzerland it sets no analytics cookies")) fail("home FAQ must describe regional analytics cookies");
+  if (!home.includes("Google may receive cookieless pings")) fail("home FAQ must mention cookieless pings");
+  if (!home.includes("does not collect text you paste into a skill") && !home.includes("It does not collect text you paste into a skill")) fail("home FAQ must say pasted skill text is not collected");
+  if (home.includes("sets no cookies") || home.includes("runs no analytics")) fail("home page still claims no cookies or analytics");
+  const llmsNow = files.get("docs/llms.txt");
+  const llmsFullNow = files.get("docs/llms-full.txt");
+  if (llmsNow.includes("no tracking") || llmsFullNow.includes("no tracking")) fail("llms files still say no tracking");
+  if (!llmsNow.includes("Google Analytics 4 on the website") || !llmsFullNow.includes("Google Analytics 4 on the website")) fail("llms files must describe website analytics");
+  const siteJs = readFileSync(join(root, "docs/site.js"), "utf8");
+  if (!siteJs.includes('trackEvent("copy_skill"') || !siteJs.includes("skill_name") || !siteJs.includes("copy_target")) fail("site.js must send copy_skill with skill_name and copy_target");
+  if (!siteJs.includes('trackEvent("install_click"') || !siteJs.includes("destination")) fail("site.js must send install_click with destination");
+  for (const [path, body] of files) {
+    if (typeof body !== "string") continue;
+    if (/sets no cookies|runs no analytics|no project analytics|zero tracking|Zero tracking|no tracking/i.test(body)) {
+      fail(`${path} still claims the site has no tracking`);
+    }
   }
   if (!files.get("docs/for-firm-owners.html").includes("for-firms.html")) fail("for-firm-owners.html must redirect to for-firms.html");
   if (!files.get("docs/for-staff.html").includes("for-firms.html")) fail("for-staff.html must redirect to for-firms.html");
@@ -1744,6 +1844,23 @@ function assertSite(model) {
   const sitemapXml = files.get("docs/sitemap.xml");
   if (!sitemapXml.includes(`${origin}/for-firms.html`)) fail("sitemap is missing for-firms.html");
   if (!sitemapXml.includes(`<lastmod>${model.siteUpdated}</lastmod>`)) fail("sitemap lastmod is stale");
+  const sitemapLocs = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  const expectedHtml = [
+    `${origin}/`,
+    ...[...files.keys()]
+      .filter((path) => path.startsWith("docs/") && path !== "docs/index.html" && path.endsWith(".html") && !movedPages.some((name) => path === `docs/${name}.html`))
+      .map((path) => `${origin}/${path.slice(5)}`)
+  ];
+  if (sitemapLocs.length !== expectedHtml.length || expectedHtml.some((loc) => !sitemapLocs.includes(loc))) {
+    fail(`sitemap must list only the ${expectedHtml.length} canonical HTML pages, found ${sitemapLocs.length}`);
+  }
+  if (sitemapLocs.some((loc) => /\.(md|txt|json|xml)$/.test(loc) || loc.includes("/.well-known/"))) {
+    fail("sitemap must not list markdown, text, JSON, or feed URLs");
+  }
+  if (!sitemapXml.includes(`${origin}/privacy.html`) || !sitemapXml.includes("<lastmod>2026-12-31</lastmod>")) fail("sitemap privacy lastmod is stale");
+  for (const path of ["docs/privacy.md", "docs/for-firms.md", "docs/terms.md", "docs/support.md"]) {
+    if (files.get(path).includes("gtag(") || files.get(path).includes("dataLayer")) fail(`${path} leaked the Google tag script`);
+  }
   for (const [path, body] of files) {
     if (typeof body === "string" && /lawve/i.test(body)) fail(`${path} mentions Lawve`);
   }
