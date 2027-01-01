@@ -1,0 +1,24 @@
+{
+  "name": "Law Firm Skills",
+  "short_name": "Law Firm Skills",
+  "theme_color": "#153C43",
+  "background_color": "#153C43",
+  "display": "browser",
+  "icons": [
+    {
+      "src": "favicon.ico",
+      "sizes": "16x16 32x32 48x48",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

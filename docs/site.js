@@ -1,4 +1,34 @@
 (function () {
+  function trackEvent(name, params) {
+    if (typeof window.gtag === "function") window.gtag("event", name, params || {});
+  }
+
+  function copyMeta(button) {
+    var skillName = button.getAttribute("data-skill-name") || "";
+    var copyTarget = button.getAttribute("data-copy-target") || "";
+    if (!skillName && button.hasAttribute("data-copy-bundle")) {
+      skillName = button.getAttribute("data-copy-bundle") || "";
+    }
+    if (!copyTarget) {
+      if (button.hasAttribute("data-copy-bundle")) copyTarget = "skill_and_example";
+      else {
+        var id = button.getAttribute("data-copy") || "";
+        copyTarget = (id === "install-cmd" || id === "home-install") ? "install_command" : "prompt";
+      }
+    }
+    return { skill_name: skillName, copy_target: copyTarget };
+  }
+
+  function installDestination(href) {
+    if (!href) return "";
+    if (href.indexOf("claude.ai/plugins/") !== -1) return href;
+    if (href.indexOf("chatgpt.com/plugins/") !== -1) return href;
+    if (href.indexOf("github.com/sammollaei/law-firm-skills/releases") !== -1) return href;
+    if (href.indexOf("mcp.lawfirmskills.com") !== -1) return href;
+    if (href.indexOf("installation.md") !== -1 && href.indexOf("connect-the-read-only-mcp-catalog") !== -1) return href;
+    return "";
+  }
+
   function setStatus(id, message) {
     var status = document.getElementById(id + "-status");
     if (status) status.textContent = message;
@@ -24,6 +54,7 @@
       document.querySelectorAll(".copy-status").forEach(function (status) {
         status.textContent = "";
       });
+      trackEvent("copy_skill", copyMeta(button));
       copyText(id, text);
     });
   });
@@ -32,6 +63,7 @@
     button.addEventListener("click", function () {
       var name = button.getAttribute("data-copy-bundle");
       var exampleId = button.getAttribute("data-example");
+      trackEvent("copy_skill", copyMeta(button));
       var example = document.getElementById(exampleId);
       var exampleText = example ? example.textContent : "";
       document.querySelectorAll(".copy-status").forEach(function (status) {
@@ -47,6 +79,14 @@
         setStatus("skill-plus-example", "Open the skill file and paste the example below it.");
       });
     });
+  });
+
+  document.addEventListener("click", function (event) {
+    var node = event.target;
+    var link = node && node.closest ? node.closest("a[href]") : null;
+    if (!link) return;
+    var destination = installDestination(link.href || link.getAttribute("href") || "");
+    if (destination) trackEvent("install_click", { destination: destination });
   });
 
   var menu = document.querySelector("details.menu");
